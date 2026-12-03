@@ -130,6 +130,21 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </div>
+          <!-- Tombol Aksi Rename & Hapus Workspace -->
+          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+            <button id="open-rename-ws-btn" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <span>Rename</span>
+            </button>
+            <button id="open-delete-ws-btn" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>Hapus</span>
+            </button>
+          </div>
         </div>
 
         <!-- Menu Utama -->
@@ -782,6 +797,85 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 2B: RENAME & EDIT TARGET WORKSPACE ==================== -->
+  <div id="rename-ws-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Rename & Target Workspace</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Perbarui nama akun dan target jangkauan bulanan</p>
+        </div>
+        <button id="close-rename-ws-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="rename-ws-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
+          <input id="rename-ws-name" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
+            <input id="rename-ws-ig-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
+            <input id="rename-ws-tt-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-rename-ws-btn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit" id="submit-rename-ws-btn" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2C: KONFIRMASI HAPUS WORKSPACE ==================== -->
+  <div id="delete-ws-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Hapus Workspace?</h3>
+            <p class="text-xs text-slate-500">Tindakan ini permanen di database</p>
+          </div>
+        </div>
+        <button id="close-delete-ws-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Kamu akan menghapus workspace <strong id="delete-ws-target-name" class="text-slate-900"></strong> beserta seluruh jadwal konten dan data metrik di dalamnya. Lanjutkan?
+      </p>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="cancel-delete-ws-btn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+          Batal
+        </button>
+        <button type="button" id="confirm-delete-ws-btn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+          Ya, Hapus Permanen
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL 3: TAMBAH / EDIT KONTEN ==================== -->
   <div id="content-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4 fade-in max-h-[90vh] overflow-y-auto">
@@ -876,7 +970,7 @@
       // 1. KONFIGURASI SUPABASE (TEMPEL PROJECT URL & ANON/PUBLISHABLE KEY KAMU)
       // =========================================================================
       const SUPABASE_URL = "https://qcmxmdfjshvkxvzvuulo.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_DWyO4AJ9bbylmHP1nnAndg_KQpTHyAL";
+      const SUPABASE_ANON_KEY = "sb_publishable_DWyO4AJ9bby1mHP1nnAndg_KQpTHyAL";
 
       // Inisialisasi Supabase Client secara aman tanpa error jika kunci belum ditempel
       let supabaseClient = null;
@@ -1989,6 +2083,138 @@
         document.getElementById('workspace-modal').classList.remove('flex');
         showToast(`Workspace "${name}" berhasil dibuat!`);
         await selectWorkspace(data.id);
+      });
+
+      // Rename Workspace Modal
+      document.getElementById('open-rename-ws-btn').addEventListener('click', () => {
+        if (state.currentWorkspaceId === 'portfolio') {
+          showToast('Portfolio Demo bersifat Read-Only dan tidak dapat diubah namanya. Pilih workspace cloud milikmu terlebih dahulu.', 'warning');
+          return;
+        }
+        if (!state.user || !supabaseClient) {
+          showToast('Silakan login terlebih dahulu via tombol "Login Pemilik".', 'warning');
+          return;
+        }
+        const ws = getCurrentWorkspaceMeta();
+        document.getElementById('rename-ws-name').value = ws.name || '';
+        document.getElementById('rename-ws-ig-target').value = Number(ws.target_ig_reach) || 100000;
+        document.getElementById('rename-ws-tt-target').value = Number(ws.target_tt_reach) || 150000;
+        document.getElementById('rename-ws-modal').classList.remove('hidden');
+        document.getElementById('rename-ws-modal').classList.add('flex');
+      });
+
+      ['close-rename-ws-btn', 'cancel-rename-ws-btn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('rename-ws-modal').classList.add('hidden');
+          document.getElementById('rename-ws-modal').classList.remove('flex');
+        });
+      });
+
+      document.getElementById('rename-ws-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!guardEditable()) return;
+
+        const newName = document.getElementById('rename-ws-name').value.trim();
+        const newIgTarget = Number(document.getElementById('rename-ws-ig-target').value) || 100000;
+        const newTtTarget = Number(document.getElementById('rename-ws-tt-target').value) || 150000;
+        const submitBtn = document.getElementById('submit-rename-ws-btn');
+
+        if (!newName) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Menyimpan...';
+
+        const { data, error } = await supabaseClient
+          .from('workspaces')
+          .update({
+            name: newName,
+            target_ig_reach: newIgTarget,
+            target_tt_reach: newTtTarget
+          })
+          .eq('id', state.currentWorkspaceId)
+          .select('*')
+          .single();
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Simpan Perubahan';
+
+        if (error) {
+          showToast('Gagal mengubah workspace: ' + error.message, 'error');
+          return;
+        }
+
+        const idx = state.cloudWorkspaces.findIndex(w => w.id === state.currentWorkspaceId);
+        if (idx !== -1 && data) {
+          state.cloudWorkspaces[idx] = data;
+        }
+
+        populateWorkspaceDropdown();
+        document.getElementById('rename-ws-modal').classList.add('hidden');
+        document.getElementById('rename-ws-modal').classList.remove('flex');
+        showToast(`Workspace diperbarui menjadi "${newName}"!`);
+        renderAll();
+      });
+
+      // Delete Workspace Modal
+      document.getElementById('open-delete-ws-btn').addEventListener('click', () => {
+        if (state.currentWorkspaceId === 'portfolio') {
+          showToast('Portfolio Demo adalah mode bawaan (Read-Only) dan tidak bisa dihapus.', 'warning');
+          return;
+        }
+        if (!state.user || !supabaseClient) {
+          showToast('Silakan login terlebih dahulu via tombol "Login Pemilik".', 'warning');
+          return;
+        }
+        if (state.cloudWorkspaces.length <= 1) {
+          showToast('Minimal harus menyisakan 1 workspace cloud aktif. Buat workspace baru dulu sebelum menghapus yang ini.', 'warning');
+          return;
+        }
+        const ws = getCurrentWorkspaceMeta();
+        document.getElementById('delete-ws-target-name').textContent = `"${ws.name}"`;
+        document.getElementById('delete-ws-modal').classList.remove('hidden');
+        document.getElementById('delete-ws-modal').classList.add('flex');
+      });
+
+      ['close-delete-ws-btn', 'cancel-delete-ws-btn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('delete-ws-modal').classList.add('hidden');
+          document.getElementById('delete-ws-modal').classList.remove('flex');
+        });
+      });
+
+      document.getElementById('confirm-delete-ws-btn').addEventListener('click', async () => {
+        if (!guardEditable()) return;
+        if (state.cloudWorkspaces.length <= 1) {
+          showToast('Minimal harus menyisakan 1 workspace cloud aktif.', 'warning');
+          return;
+        }
+
+        const targetId = state.currentWorkspaceId;
+        const targetMeta = getCurrentWorkspaceMeta();
+        const confirmBtn = document.getElementById('confirm-delete-ws-btn');
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = 'Menghapus...';
+
+        const { error } = await supabaseClient
+          .from('workspaces')
+          .delete()
+          .eq('id', targetId);
+
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Ya, Hapus Permanen';
+
+        if (error) {
+          showToast('Gagal menghapus workspace: ' + error.message, 'error');
+          return;
+        }
+
+        state.cloudWorkspaces = state.cloudWorkspaces.filter(w => w.id !== targetId);
+        document.getElementById('delete-ws-modal').classList.add('hidden');
+        document.getElementById('delete-ws-modal').classList.remove('flex');
+
+        const nextWorkspaceId = state.cloudWorkspaces.length > 0 ? state.cloudWorkspaces[0].id : 'portfolio';
+        populateWorkspaceDropdown();
+        showToast(`Workspace "${targetMeta.name}" berhasil dihapus.`);
+        await selectWorkspace(nextWorkspaceId);
       });
 
       // Content Modal (Create / Update / Delete)

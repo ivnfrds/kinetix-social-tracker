@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix Social — Content Planner, AI Metrics & Analytics</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lime: '#a3e635',
+              limeBright: '#bef264',
+              emerald: '#059669',
+              dark: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar ringan untuk Kanban & tabel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-lime-200 selection:text-slate-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main App Shell -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-base shadow-sm">
+          K
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight text-base">Kinetix</span>
+          <span class="text-[11px] font-semibold bg-lime-300/70 text-slate-900 px-1.5 py-0.5 rounded-md ml-1">PRO</span>
+        </div>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Buka Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+      <div>
+        <!-- Brand Logo -->
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-lg shadow-sm">
+              K
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-slate-900 tracking-tight text-lg leading-none">Kinetix</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-lime-400 text-slate-900 px-1.5 py-0.5 rounded-md">Studio</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Content & Metrics OS</p>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Workspace Switcher Card in Sidebar -->
+        <div class="px-4 pt-4 pb-2">
+          <label for="workspace-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 mb-1.5">
+            Workspace Aktif
+          </label>
+          <div class="relative">
+            <select id="workspace-select" class="w-full appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 pr-8 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition cursor-pointer">
+              <option value="portfolio">Portfolio Demo — NaturaSkin ID</option>
+              <option value="active">Workspace Aktif — Studio Kreatif</option>
+            </select>
+            <svg class="w-4 h-4 text-slate-500 absolute right-2.5 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Menu Utama -->
+        <nav class="px-4 py-3 space-y-1">
+          <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Menu Utama</p>
+
+          <button type="button" data-view="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" data-view="planner" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <span>Content Planner</span>
+            </span>
+            <span id="nav-count-planner" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+          </button>
+
+          <button type="button" data-view="extractor" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>AI Metrics Extractor</span>
+            </span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-lime-300/80 text-slate-900">AI</span>
+          </button>
+
+          <p class="px-3 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Insight & Strategi</p>
+
+          <button type="button" data-view="analytics" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Analytics & Report</span>
+          </button>
+
+          <button type="button" data-view="strategist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>AI Script Generator</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Info / Architecture Readiness -->
+      <div class="p-4 border-t border-slate-100">
+        <div class="bg-slate-900 text-white rounded-2xl p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold text-lime-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+              Cloud-Ready Schema
+            </span>
+            <span class="text-[10px] text-slate-400">v1.0 MVP</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Data tersimpan lokal di browser. Siap dihubungkan ke Supabase & Gemini API.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Context Bar -->
+      <div class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sticky top-0 z-20">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 id="topbar-title" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+              Halo, NaturaSkin ID
+            </h1>
+            <!-- Recruiter Live Demo Badge -->
+            <span id="readonly-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              Recruiter Live Demo Mode (Read-Only)
+            </span>
+            <span id="editable-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Mode Kerja Aktif (Auto-Save)
+            </span>
+          </div>
+          <p id="topbar-subtitle" class="text-xs text-slate-500 mt-0.5">
+            Studi kasus portofolio teranonimisasi — Performa IG Reels & TikTok Bulan Berjalan
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button id="reset-dummy-btn" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+            Reset Dummy Data
+          </button>
+          <button id="open-new-modal-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-lime-400 hover:bg-lime-300 text-slate-900 shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Konten Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Views Container -->
+      <div class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="app-view space-y-6 fade-in">
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider">Total Konten</span>
+                <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-total" class="text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-xs text-slate-500 mt-1">Semua status di workspace ini</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider">Dipublikasikan</span>
+                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-published" class="text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-xs text-emerald-600 font-medium mt-1">Memiliki data metrik aktif</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider">Terjadwal</span>
+                <span class="p-2 rounded-xl bg-sky-50 text-sky-600">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-scheduled" class="text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-xs text-slate-500 mt-1">Siap tayang dalam antrean</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider">Rata-Rata Engagement</span>
+                <span class="p-2 rounded-xl bg-lime-100 text-emerald-800">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-er" class="text-3xl font-extrabold text-emerald-600">0.0%</div>
+              <p class="text-xs text-slate-500 mt-1">(Likes+Comm+Share+Save) / Reach</p>
+            </div>
+          </div>
+
+          <!-- Goal Health Section -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <span>Goal Health</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Target Bulanan</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">Progres publikasi konten & pencapaian total reach per platform</p>
+              </div>
+              <button type="button" data-goto="extractor" class="quick-nav-btn text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition self-start sm:self-auto">
+                + Update Metrik via Screen Record →
+              </button>
+            </div>
+
+            <div id="goal-health-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Engagement Trend Chart + Upcoming Schedule -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- SVG Line/Area Chart -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Tren Engagement Rate (%)</h2>
+                  <p class="text-xs text-slate-500">Performa kronologis konten yang sudah dipublikasikan</p>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                  Benchmark Industri: 4.5%
+                </span>
+              </div>
+              <div id="er-chart-container" class="w-full overflow-x-auto">
+                <!-- Custom SVG Chart rendered here -->
+              </div>
+            </div>
+
+            <!-- Upcoming / Terjadwal List -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Akan Datang</h2>
+                  <p class="text-xs text-slate-500">Antrean produksi & jadwal</p>
+                </div>
+                <button type="button" data-goto="planner" class="quick-nav-btn text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700">
+                  Planner
+                </button>
+              </div>
+              <div id="upcoming-list" class="space-y-3 flex-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: CONTENT PLANNER ==================== -->
+        <section id="view-planner" class="app-view hidden space-y-5 fade-in">
+          <!-- Planner Controls -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
+              <button id="toggle-kanban-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition">
+                Kanban Board
+              </button>
+              <button id="toggle-calendar-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                Kalender Bulanan
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-platform" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none">
+                <option value="ALL">Semua Platform</option>
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+              </select>
+              <select id="filter-pillar" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none">
+                <option value="ALL">Semua Pilar</option>
+                <option value="Edukasi">Edukasi</option>
+                <option value="Problem-Solution">Problem-Solution</option>
+                <option value="Product Demo">Product Demo</option>
+                <option value="Behind the Scenes">Behind the Scenes</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Kanban View -->
+          <div id="planner-kanban-view" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- 4 Kanban columns rendered by JS -->
+          </div>
+
+          <!-- Calendar View -->
+          <div id="planner-calendar-view" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs">
+            <div class="flex items-center justify-between mb-4">
+              <h3 id="calendar-month-label" class="text-base font-bold text-slate-900">Desember 2026</h3>
+              <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Instagram</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> TikTok</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 pb-2">
+              <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
+              <!-- Calendar days rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: AI METRICS EXTRACTOR ==================== -->
+        <section id="view-extractor" class="app-view hidden space-y-6 fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Upload / Screen Record Simulator -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-lime-300/70 text-slate-900">
+                  Zero-API Metrics Input
+                </span>
+                <h2 class="text-lg font-bold text-slate-900 mt-2">AI Metrics Extractor</h2>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Unggah rekaman layar (<em>screen record</em>) atau tangkapan layar halaman Insight IG/TikTok. AI mengekstrak angka metrik secara otomatis tanpa perlu menghubungkan password atau API akun.
+                </p>
+              </div>
+
+              <!-- Dropzone -->
+              <label for="media-upload-input" class="block border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl p-6 text-center cursor-pointer transition">
+                <input id="media-upload-input" type="file" accept="video/*,image/*" class="hidden" />
+                <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center mx-auto text-emerald-600 mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                </div>
+                <p class="text-sm font-bold text-slate-800">Pilih File Screen Record (.mp4) / Screenshot</p>
+                <p class="text-xs text-slate-500 mt-1">Klik untuk memilih file dari perangkatmu</p>
+              </label>
+
+              <!-- One-Click Instant Demo Simulators -->
+              <div class="pt-2 border-t border-slate-100 space-y-2.5">
+                <p class="text-xs font-bold text-slate-700">Atau uji instan dengan simulasi video rekaman:</p>
+                <button id="sim-ig-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-between transition cursor-pointer">
+                  <span>Simulasi Upload Screen Record IG Reels</span>
+                  <span class="text-lime-400 font-bold">Jalankan →</span>
+                </button>
+                <button id="sim-tt-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-between transition cursor-pointer">
+                  <span>Simulasi Upload Insight TikTok</span>
+                  <span class="text-lime-200 font-bold">Jalankan →</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Extraction Verification & Database Sync -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">Hasil Pembacaan AI & Verifikasi</h3>
+                    <p id="extractor-status-text" class="text-xs text-slate-500 mt-0.5">
+                      Menunggu unggahan rekaman layar atau klik tombol simulasi di samping.
+                    </p>
+                  </div>
+                  <span id="extractor-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                    Idle
+                  </span>
+                </div>
+
+                <!-- Simulated Processing Bar -->
+                <div id="extractor-progress-wrap" class="hidden my-4 bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                  <div class="flex items-center justify-between text-xs font-semibold text-emerald-800 mb-2">
+                    <span id="extractor-step-label">Menganalisis frame OCR dari video insight...</span>
+                    <span id="extractor-pct">45%</span>
+                  </div>
+                  <div class="w-full h-2 bg-emerald-200 rounded-full overflow-hidden">
+                    <div id="extractor-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 45%"></div>
+                  </div>
+                </div>
+
+                <!-- Editable Extracted Form -->
+                <form id="extractor-form" class="mt-4 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Cocokkan dengan Konten</label>
+                      <select id="ext-post-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
+                        <!-- Populated by JS -->
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Platform Terdeteksi</label>
+                      <input id="ext-platform" type="text" readonly value="Instagram" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Views / Plays</label>
+                      <input id="ext-views" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Accounts Reached</label>
+                      <input id="ext-reach" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Likes</label>
+                      <input id="ext-likes" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Comments</label>
+                      <input id="ext-comments" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Shares</label>
+                      <input id="ext-shares" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Saves</label>
+                      <input id="ext-saves" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+                    </div>
+                  </div>
+
+                  <!-- Auto Calculated ER Banner -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-semibold text-slate-700">Kalkulasi Otomatis Engagement Rate</p>
+                      <p class="text-[11px] text-slate-500">Status konten akan otomatis diperbarui menjadi <strong>Published</strong></p>
+                    </div>
+                    <div id="ext-calculated-er" class="text-2xl font-extrabold text-emerald-600">0.00%</div>
+                  </div>
+
+                  <div class="flex justify-end pt-2">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                      Simpan ke Database & Update Dashboard
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ANALYTICS & REPORT ==================== -->
+        <section id="view-analytics" class="app-view hidden space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-5">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Evaluasi Content Pillar & Performa</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Identifikasi pilar konten dengan retensi dan interaksi tertinggi untuk dasar strategi bulan depan</p>
+            </div>
+            <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition self-start sm:self-auto cursor-pointer">
+              <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export Report (.CSV)</span>
+            </button>
+          </div>
+
+          <!-- Content Pillar Breakdown -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+              <h3 class="text-sm font-bold text-slate-900 mb-4">Rata-Rata Engagement Rate per Content Pillar</h3>
+              <div id="pillar-bars-container" class="space-y-4">
+                <!-- Horizontal bar charts rendered by JS -->
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs overflow-x-auto">
+              <h3 class="text-sm font-bold text-slate-900 mb-4">Ringkasan Metrik per Pilar</h3>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <th class="pb-2.5">Pilar Konten</th>
+                    <th class="pb-2.5 text-right">Post</th>
+                    <th class="pb-2.5 text-right">Total Reach</th>
+                    <th class="pb-2.5 text-right">Avg ER%</th>
+                  </tr>
+                </thead>
+                <tbody id="pillar-table-body" class="divide-y divide-slate-100 text-xs">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Top Performing Posts Leaderboard -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs overflow-x-auto">
+            <h3 class="text-sm font-bold text-slate-900 mb-4">Leaderboard Konten Terbaik (Berdasarkan Engagement Rate)</h3>
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <th class="pb-3">Peringkat & Judul Konten</th>
+                  <th class="pb-3">Platform</th>
+                  <th class="pb-3">Pilar</th>
+                  <th class="pb-3 text-right">Views</th>
+                  <th class="pb-3 text-right">Reach</th>
+                  <th class="pb-3 text-right">Saves + Shares</th>
+                  <th class="pb-3 text-right">ER%</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-table-body" class="divide-y divide-slate-100 text-xs">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: AI STRATEGIST & SCRIPT GENERATOR ==================== -->
+        <section id="view-strategist" class="app-view hidden space-y-6 fade-in">
+          <!-- Data-Backed Insight Banner -->
+          <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-900">
+                Data-Backed Recommendation
+              </span>
+              <h2 id="ai-insight-headline" class="text-base sm:text-lg font-bold">
+                Pilar "Problem-Solution" menghasilkan Engagement Rate tertinggi di akun ini.
+              </h2>
+              <p id="ai-insight-detail" class="text-xs text-slate-300 leading-relaxed max-w-2xl">
+                Berdasarkan histori performa, konten berformat video singkat dengan hook berbasis masalah spesifik audiens mendorong rasio Saves 2.1x lebih tinggi dibanding pengumuman promo biasa.
+              </p>
+            </div>
+            <button id="autofill-best-pillar-btn" type="button" class="px-4 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs font-bold shrink-0 transition cursor-pointer">
+              Terapkan ke Form Script ↓
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Script Generator Form -->
+            <form id="script-gen-form" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+              <h3 class="text-base font-bold text-slate-900">Parameter Script Konten</h3>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Topik / Produk yang Dibahas</label>
+                <input id="sg-topic" type="text" required placeholder="Contoh: Serum Niacinamide 5% untuk bekas jerawat" value="Sunscreen Gel Ringan Tanpa Whitecast" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Platform Target</label>
+                  <select id="sg-platform" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
+                    <option value="Instagram">Instagram Reels</option>
+                    <option value="TikTok">TikTok Video</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
+                  <select id="sg-pillar" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
+                    <option value="Problem-Solution">Problem-Solution</option>
+                    <option value="Edukasi">Edukasi</option>
+                    <option value="Product Demo">Product Demo</option>
+                    <option value="Behind the Scenes">Behind the Scenes</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Pain Point Spesifik Audiens</label>
+                <input id="sg-pain" type="text" required value="Kulit berminyak sering terasa lengket & kusam siang hari setelah pakai sunscreen" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Gaya Hook (3 Detik Pertama)</label>
+                <select id="sg-hook-style" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
+                  <option value="contrarian">Contrarian / Stop Kebiasaan Lama</option>
+                  <option value="curiosity">Curiosity Gap / Fakta Mengejutkan</option>
+                  <option value="direct-demo">Direct Visual Proof / Tes Langsung</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                Generate Struktur Script Siap Syuting
+              </button>
+            </form>
+
+            <!-- Generated Script Output -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">Draft Script & Arahan Visual</h3>
+                    <p class="text-xs text-slate-500">Durasi target: 30–45 detik • Siap dikirim ke Kanban Board</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button id="copy-script-btn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                      Salin Script
+                    </button>
+                    <button id="send-to-kanban-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs font-bold transition cursor-pointer">
+                      + Kirim ke Kanban (Ide)
+                    </button>
+                  </div>
+                </div>
+
+                <div id="script-output-box" class="mt-4 space-y-3 text-xs leading-relaxed">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: KONTEN BARU / EDIT SCRIPT ==================== -->
+  <div id="content-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modal-title" class="text-base font-bold text-slate-900">Tambah Konten Baru</h3>
+        <button id="close-modal-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="content-modal-form" class="space-y-3.5">
+        <input type="hidden" id="modal-post-id" value="" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Judul / Konsep Konten</label>
+          <input id="modal-post-title" type="text" required placeholder="Contoh: 3 Kesalahan Pakai Retinol Pemula" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Platform</label>
+            <select id="modal-post-platform" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
+              <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Format</label>
+            <select id="modal-post-format" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
+              <option value="Reels / Short Video">Reels / Short Video</option>
+              <option value="Carousel">Carousel</option>
+              <option value="Single Image">Single Image</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
+            <select id="modal-post-pillar" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
+              <option value="Edukasi">Edukasi</option>
+              <option value="Problem-Solution">Problem-Solution</option>
+              <option value="Product Demo">Product Demo</option>
+              <option value="Behind the Scenes">Behind the Scenes</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="modal-post-status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
+              <option value="Ide">Ide</option>
+              <option value="Produksi">Produksi</option>
+              <option value="Terjadwal">Terjadwal</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
+            <input id="modal-post-date" type="date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-800" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Script / Hook</label>
+          <textarea id="modal-post-script" rows="4" placeholder="Tulis hook 3 detik pertama, poin utama, dan CTA..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit" id="save-modal-btn" class="px-5 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs font-bold shadow-xs cursor-pointer">
+            Simpan Konten
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC (VANILLA JS) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. DUMMY DATA DEFINITIONS
+      const PORTFOLIO_WORKSPACE = {
+        id: 'portfolio',
+        name: 'NaturaSkin ID',
+        subtitle: 'Studi kasus portofolio teranonimisasi — Performa IG Reels & TikTok Bulan Berjalan',
+        readOnly: true,
+        goals: [
+          { platform: 'Instagram', targetPosts: 8, targetReach: 120000 },
+          { platform: 'TikTok', targetPosts: 8, targetReach: 180000 }
+        ],
+        posts: [
+          {
+            id: 'pf-1',
+            title: 'Urutan Layering Skincare Pagi Anti Pilling',
+            platform: 'Instagram',
+            format: 'Reels / Short Video',
+            pillar: 'Edukasi',
+            status: 'Published',
+            date: '2026-12-02',
+            views: 34200,
+            reach: 26800,
+            likes: 1420,
+            comments: 86,
+            shares: 215,
+            saves: 690,
+            script: 'HOOK: Skincare mahal kamu menggumpal pas ditimpa sunscreen? Ini penyebab utamanya.\nISI: Tunggu jeda 45 detik antar tekstur watery ke gel.\nCTA: Save video ini biar besok pagi nggak salah urutan!'
+          },
+          {
+            id: 'pf-2',
+            title: 'Tes Ketahanan Oil Control 8 Jam di Cuaca Panas',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Product Demo',
+            status: 'Published',
+            date: '2026-12-04',
+            views: 68500,
+            reach: 54200,
+            likes: 3190,
+            comments: 142,
+            shares: 410,
+            saves: 880,
+            script: 'HOOK: Katanya matte seharian, yuk kita tes pakai blotting paper jam 3 sore.\nISI: Split-screen pemakaian jam 08.00 vs jam 16.00 outdoor.\nCTA: Cek keranjang kuning buat varian kulit berminyak.'
+          },
+          {
+            id: 'pf-3',
+            title: 'Kenapa Bekas Jerawat Merah Susah Hilang?',
+            platform: 'Instagram',
+            format: 'Carousel',
+            pillar: 'Problem-Solution',
+            status: 'Published',
+            date: '2026-12-06',
+            views: 21400,
+            reach: 18900,
+            likes: 1180,
+            comments: 64,
+            shares: 310,
+            saves: 840,
+            script: 'SLIDE 1: Beda PIE (merah) vs PIH (cokelat) — salah bahan aktif bikin makin iritasi!\nSLIDE 2-4: Panduan Centella & Azelaic Acid.\nCTA: Share ke temanmu yang lagi berjuang lawan PIE.'
+          },
+          {
+            id: 'pf-4',
+            title: 'POV: Bikin Batch Moisturizer Baru di Lab R&D',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Behind the Scenes',
+            status: 'Published',
+            date: '2026-12-08',
+            views: 42100,
+            reach: 35600,
+            likes: 1890,
+            comments: 95,
+            shares: 120,
+            saves: 310,
+            script: 'HOOK: Begini tekstur ceramide gel sebelum masuk ke kemasan jar.\nISI: ASMR mixing tekstur + penjelasan uji stabilitas suhu.\nCTA: Komen tekstur apa lagi yang mau kalian intip!'
+          },
+          {
+            id: 'pf-5',
+            title: '3 Tanda Skin Barrier Rusak Setelah Eksfoliasi',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Problem-Solution',
+            status: 'Published',
+            date: '2026-12-10',
+            views: 81200,
+            reach: 64900,
+            likes: 4320,
+            comments: 218,
+            shares: 640,
+            saves: 1520,
+            script: 'HOOK: Wajah terasa perih pas cuma cuci muka pakai air? Stop eksfoliasi malam ini juga!\nISI: 3 sinyal bahaya + protokol recovery 7 hari.\nCTA: Save checklist recovery ini sekarang.'
+          },
+          {
+            id: 'pf-6',
+            title: 'Perbandingan Tekstur Sunscreen Gel vs Lotion',
+            platform: 'Instagram',
+            format: 'Reels / Short Video',
+            pillar: 'Product Demo',
+            status: 'Published',
+            date: '2026-12-12',
+            views: 29800,
+            reach: 24100,
+            likes: 1260,
+            comments: 72,
+            shares: 185,
+            saves: 540,
+            script: 'HOOK: Jangan pilih sunscreen cuma dari SPF-nya, lihat dulu finish-nya di kulit sawo matang.\nISI: Swatch 2 jari langsung tanpa filter.\nCTA: Pilih tim Dewy atau Matte? Tulis di komentar.'
+          },
+          {
+            id: 'pf-7',
+            title: 'Mitos Purging vs Breakout yang Sering Tertukar',
+            platform: 'Instagram',
+            format: 'Carousel',
+            pillar: 'Edukasi',
+            status: 'Published',
+            date: '2026-12-14',
+            views: 25600,
+            reach: 21500,
+            likes: 1340,
+            comments: 91,
+            shares: 290,
+            saves: 760,
+            script: 'SLIDE 1: Baru 3 hari pakai serum baru langsung muncul bruntusan? Jangan buru-buru dibuang.\nSLIDE 2-5: Tabel durasi & lokasi munculnya jerawat.'
+          },
+          {
+            id: 'pf-8',
+            title: 'Routine Malam Minimalis 3 Step Sebelum Tidur',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Problem-Solution',
+            status: 'Terjadwal',
+            date: '2026-12-18',
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0,
+            script: 'HOOK: Pulang kerja udah capek tapi takut komedoan? Cukup 3 langkah 2 menit ini.\nISI: Micellar gel + gentle wash + barrier moisturizer.'
+          },
+          {
+            id: 'pf-9',
+            title: 'Q&A Bareng Formulator Soal Persentase Niacinamide',
+            platform: 'Instagram',
+            format: 'Reels / Short Video',
+            pillar: 'Edukasi',
+            status: 'Produksi',
+            date: '2026-12-21',
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0,
+            script: 'HOOK: Apakah Niacinamide 10% selalu lebih bagus dari 5%? Ini jawaban jujur lab kami.'
+          },
+          {
+            id: 'pf-10',
+            title: 'Unboxing Paket Bundling Akhir Tahun + Bonus Pouch',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Product Demo',
+            status: 'Ide',
+            date: '2026-12-24',
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0,
+            script: 'HOOK: Isi lengkap set skincare 1 bulan penuh dengan harga hemat 35%.'
+          }
+        ]
+      };
+
+      const DEFAULT_ACTIVE_WORKSPACE = {
+        id: 'active',
+        name: 'Studio Kreatif',
+        subtitle: 'Workspace operasional aktif — Seluruh perubahan tersimpan otomatis di perangkatmu',
+        readOnly: false,
+        goals: [
+          { platform: 'Instagram', targetPosts: 6, targetReach: 50000 },
+          { platform: 'TikTok', targetPosts: 6, targetReach: 80000 }
+        ],
+        posts: [
+          {
+            id: 'act-1',
+            title: '3 Alasan Konten Edukasi Sepi Views di 3 Detik Awal',
+            platform: 'Instagram',
+            format: 'Reels / Short Video',
+            pillar: 'Edukasi',
+            status: 'Published',
+            date: '2026-12-03',
+            views: 15400,
+            reach: 12800,
+            likes: 640,
+            comments: 42,
+            shares: 130,
+            saves: 380,
+            script: 'HOOK: Informasi kamu bagus, tapi cara bukanya terlalu pelan.\nISI: Ganti sapaan "Halo guys" langsung ke masalah utama audiens.\nCTA: Save buat bahan evaluasi konten berikutnya!'
+          },
+          {
+            id: 'act-2',
+            title: 'Bedah Struktur Hook Video Viral Minggu Ini',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Problem-Solution',
+            status: 'Published',
+            date: '2026-12-07',
+            views: 28900,
+            reach: 23400,
+            likes: 1410,
+            comments: 78,
+            shares: 260,
+            saves: 620,
+            script: 'HOOK: Kenapa video 25 detik ini bisa tembus 500 ribu views tanpa iklan?\nISI: Breakdown visual cut tiap 2.5 detik + open loop di detik ke-10.'
+          },
+          {
+            id: 'act-3',
+            title: 'Workflow Rekap Insight Bulanan Cuma 5 Menit',
+            platform: 'Instagram',
+            format: 'Carousel',
+            pillar: 'Product Demo',
+            status: 'Terjadwal',
+            date: '2026-12-16',
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0,
+            script: 'SLIDE 1: Masih pindahin angka insight satu-satu ke spreadsheet? Cobain alur baru ini.'
+          },
+          {
+            id: 'act-4',
+            title: 'Behind The Scene Setup Lighting Meja Kerja Minimalis',
+            platform: 'TikTok',
+            format: 'Reels / Short Video',
+            pillar: 'Behind the Scenes',
+            status: 'Produksi',
+            date: '2026-12-19',
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0,
+            script: 'HOOK: Modal 1 key light + reflektor murah buat hasil video jernih di ruang sempit.'
+          },
+          {
+            id: 'act-5',
+            title: 'Checklist Sebelum Upload Reels Biar Nggak Kompres',
+            platform: 'Instagram',
+            format: 'Reels / Short Video',
+            pillar: 'Edukasi',
+            status: 'Ide',
+            date: '2026-12-22',
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0,
+            script: 'HOOK: Video 4K kamu jadi buram pas di-upload? Cek 3 setting ekspor ini.'
+          }
+        ]
+      };
+
+      const STORAGE_KEY = 'kinetix_active_workspace_v1';
+
+      // 2. APPLICATION STATE
+      let state = {
+        currentWorkspaceId: 'portfolio',
+        currentView: 'dashboard',
+        plannerSubView: 'kanban',
+        activeWorkspaceData: loadActiveWorkspace(),
+        lastGeneratedScript: null
+      };
+
+      function loadActiveWorkspace() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.posts)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('Gagal membaca localStorage, menggunakan data default.', err);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_ACTIVE_WORKSPACE));
+      }
+
+      function saveActiveWorkspace() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.activeWorkspaceData));
+        } catch (err) {
+          showToast('Gagal menyimpan ke penyimpanan lokal browser.', 'error');
+        }
+      }
+
+      function getCurrentWorkspace() {
+        return state.currentWorkspaceId === 'portfolio'
+          ? PORTFOLIO_WORKSPACE
+          : state.activeWorkspaceData;
+      }
+
+      // 3. HELPER FUNCTIONS
+      function calculateER(post) {
+        if (!post.reach || post.reach <= 0) return 0;
+        const engagements = (Number(post.likes) || 0) +
+                            (Number(post.comments) || 0) +
+                            (Number(post.shares) || 0) +
+                            (Number(post.saves) || 0);
+        return (engagements / post.reach) * 100;
+      }
+
+      function formatNumber(num) {
+        return new Intl.NumberFormat('id-ID').format(Math.round(num || 0));
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const bgClass = type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'warning'
+            ? 'bg-amber-500 text-slate-950'
+            : 'bg-slate-900 text-white border border-slate-700';
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 fade-in ${bgClass}`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : type === 'warning' ? 'bg-slate-900' : 'bg-lime-400'}"></span>
+          <span>${escapeHTML(message)}</span>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function guardEditable() {
+        const ws = getCurrentWorkspace();
+        if (ws.readOnly) {
+          showToast('Mode Demo Portofolio (Read-Only). Pindah ke "Workspace Aktif" untuk mengedit data.', 'warning');
+          return false;
+        }
+        return true;
+      }
+
+      // 4. NAVIGATION & WORKSPACE SWITCHING
+      function switchView(viewName) {
+        state.currentView = viewName;
+        document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+        const target = document.getElementById(`view-${viewName}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isMatch = btn.dataset.view === viewName;
+          if (isMatch) {
+            btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700';
+          } else {
+            btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition';
+          }
+        });
+
+        // Close mobile sidebar if open
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+
+        renderAll();
+      }
+
+      function switchWorkspace(wsId) {
+        state.currentWorkspaceId = wsId;
+        renderAll();
+        const ws = getCurrentWorkspace();
+        showToast(`Beralih ke ${ws.name}`);
+      }
+
+      // 5. RENDER FUNCTIONS
+      function renderHeaderAndBadges() {
+        const ws = getCurrentWorkspace();
+        document.getElementById('topbar-title').textContent = `Halo, ${ws.name}`;
+        document.getElementById('topbar-subtitle').textContent = ws.subtitle;
+        document.getElementById('nav-count-planner').textContent = ws.posts.length;
+
+        const readonlyBadge = document.getElementById('readonly-badge');
+        const editableBadge = document.getElementById('editable-badge');
+        const resetBtn = document.getElementById('reset-dummy-btn');
+
+        if (ws.readOnly) {
+          readonlyBadge.classList.remove('hidden');
+          editableBadge.classList.add('hidden');
+          resetBtn.classList.add('hidden');
+        } else {
+          readonlyBadge.classList.add('hidden');
+          editableBadge.classList.remove('hidden');
+          resetBtn.classList.remove('hidden');
+        }
+      }
+
+      function renderDashboard() {
+        const ws = getCurrentWorkspace();
+        const posts = ws.posts;
+        const published = posts.filter(p => p.status === 'Published');
+        const scheduled = posts.filter(p => p.status === 'Terjadwal');
+
+        const avgER = published.length > 0
+          ? published.reduce((acc, p) => acc + calculateER(p), 0) / published.length
+          : 0;
+
+        document.getElementById('kpi-total').textContent = posts.length;
+        document.getElementById('kpi-published').textContent = published.length;
+        document.getElementById('kpi-scheduled').textContent = scheduled.length;
+        document.getElementById('kpi-er').textContent = `${avgER.toFixed(2)}%`;
+
+        // Goal Health
+        const goalGrid = document.getElementById('goal-health-grid');
+        goalGrid.innerHTML = ws.goals.map(g => {
+          const platPosts = published.filter(p => p.platform === g.platform);
+          const actualPosts = platPosts.length;
+          const actualReach = platPosts.reduce((sum, p) => sum + (Number(p.reach) || 0), 0);
+          const postPct = Math.min(100, Math.round((actualPosts / g.targetPosts) * 100));
+          const reachPct = Math.min(100, Math.round((actualReach / g.targetReach) * 100));
+          const isHealthy = reachPct >= 60;
+
+          return `
+            <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${g.platform === 'Instagram' ? 'bg-pink-100 text-pink-700' : 'bg-slate-900 text-white'}">
+                    ${escapeHTML(g.platform)}
+                  </span>
+                  <span class="text-xs font-semibold ${isHealthy ? 'text-emerald-600' : 'text-amber-600'}">
+                    ${isHealthy ? 'On Track' : 'Perlu Dorongan Reach'}
+                  </span>
+                </div>
+                <span class="text-lg font-extrabold text-slate-900">${reachPct}%</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-500">Target Reach Bulanan</span>
+                  <span class="font-bold text-slate-800">${formatNumber(actualReach)} / ${formatNumber(g.targetReach)}</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${isHealthy ? 'bg-emerald-500' : 'bg-amber-400'} transition-all duration-300" style="width: ${reachPct}%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-500">Kuota Konten Terbit</span>
+                  <span class="font-bold text-slate-800">${actualPosts} / ${g.targetPosts} Konten (${postPct}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bg-slate-800 transition-all duration-300" style="width: ${postPct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // SVG Line Chart
+        renderERChart(published);
+
+        // Upcoming List
+        const upcoming = posts
+          .filter(p => p.status !== 'Published')
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(0, 4);
+
+        const upcomingEl = document.getElementById('upcoming-list');
+        if (upcoming.length === 0) {
+          upcomingEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Semua konten sudah dipublikasikan!</p>`;
+        } else {
+          upcomingEl.innerHTML = upcoming.map(item => `
+            <div class="p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/70 transition">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${item.platform === 'Instagram' ? 'bg-pink-100 text-pink-700' : 'bg-slate-900 text-white'}">
+                  ${escapeHTML(item.platform)}
+                </span>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHTML(item.date)}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-800 line-clamp-1">${escapeHTML(item.title)}</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-[11px] text-slate-500">${escapeHTML(item.pillar)}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${escapeHTML(item.status)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderERChart(publishedPosts) {
+        const container = document.getElementById('er-chart-container');
+        const sorted = [...publishedPosts].sort((a, b) => a.date.localeCompare(b.date));
+
+        if (sorted.length === 0) {
+          container.innerHTML = `<div class="h-48 flex items-center justify-center text-xs text-slate-400">Belum ada data konten terbit untuk ditampilkan.</div>`;
+          return;
+        }
+
+        const width = 620;
+        const height = 210;
+        const padLeft = 40;
+        const padRight = 24;
+        const padTop = 22;
+        const padBottom = 34;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const points = sorted.map((p, idx) => {
+          const er = calculateER(p);
+          return { label: p.date.slice(5), title: p.title, er };
+        });
+
+        const maxER = Math.max(10, Math.ceil(Math.max(...points.map(pt => pt.er)) + 2));
+
+        const coords = points.map((pt, i) => {
+          const x = padLeft + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+          const y = padTop + plotH - (pt.er / maxER) * plotH;
+          return { ...pt, x, y };
+        });
+
+        const linePath = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`;
+
+        const gridLines = [0, 0.5, 1].map(ratio => {
+          const y = padTop + plotH - ratio * plotH;
+          const val = (ratio * maxER).toFixed(1);
+          return `
+            <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}%</text>
+          `;
+        }).join('');
+
+        const dots = coords.map(c => `
+          <g>
+            <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="2" />
+            <text x="${c.x}" y="${c.y - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${c.er.toFixed(1)}%</text>
+            <text x="${c.x}" y="${height - 10}" text-anchor="middle" font-size="10" fill="#64748b">${c.label}</text>
+          </g>
+        `).join('');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${width} ${height}" class="w-full min-w-[480px] h-auto">
+            <defs>
+              <linearGradient id="erAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            <path d="${areaPath}" fill="url(#erAreaGrad)" />
+            <path d="${linePath}" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            ${dots}
+          </svg>
+        `;
+      }
+
+      function renderPlanner() {
+        const ws = getCurrentWorkspace();
+        const platformFilter = document.getElementById('filter-platform').value;
+        const pillarFilter = document.getElementById('filter-pillar').value;
+
+        const filteredPosts = ws.posts.filter(p => {
+          const matchPlat = platformFilter === 'ALL' || p.platform === platformFilter;
+          const matchPillar = pillarFilter === 'ALL' || p.pillar === pillarFilter;
+          return matchPlat && matchPillar;
+        });
+
+        // Toggle visibility
+        const kanbanView = document.getElementById('planner-kanban-view');
+        const calView = document.getElementById('planner-calendar-view');
+        const btnKanban = document.getElementById('toggle-kanban-btn');
+        const btnCal = document.getElementById('toggle-calendar-btn');
+
+        if (state.plannerSubView === 'kanban') {
+          kanbanView.classList.remove('hidden');
+          calView.classList.add('hidden');
+          btnKanban.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition';
+          btnCal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        } else {
+          kanbanView.classList.add('hidden');
+          calView.classList.remove('hidden');
+          btnCal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition';
+          btnKanban.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        }
+
+        // Render Kanban Columns
+        const columns = [
+          { key: 'Ide', dot: 'bg-slate-400', next: 'Produksi' },
+          { key: 'Produksi', dot: 'bg-amber-400', next: 'Terjadwal' },
+          { key: 'Terjadwal', dot: 'bg-sky-500', next: 'Published' },
+          { key: 'Published', dot: 'bg-emerald-500', next: null }
+        ];
+
+        kanbanView.innerHTML = columns.map(col => {
+          const items = filteredPosts.filter(p => p.status === col.key);
+          const cardsHtml = items.length === 0
+            ? `<div class="border border-dashed border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Kosong</div>`
+            : items.map(post => {
+                const er = calculateER(post);
+                return `
+                  <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs hover:border-slate-300 transition space-y-2.5">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${post.platform === 'Instagram' ? 'bg-pink-100 text-pink-700' : 'bg-slate-900 text-white'}">
+                        ${escapeHTML(post.platform)}
+                      </span>
+                      <span class="text-[10px] font-semibold text-slate-500">${escapeHTML(post.date)}</span>
+                    </div>
+
+                    <h4 class="text-xs font-bold text-slate-900 leading-snug">${escapeHTML(post.title)}</h4>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHTML(post.pillar)}</span>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHTML(post.format)}</span>
+                      ${post.status === 'Published' ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700">ER ${er.toFixed(1)}%</span>` : ''}
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <button type="button" data-edit-id="${escapeHTML(post.id)}" class="edit-post-btn text-[11px] font-semibold text-slate-600 hover:text-slate-900">
+                        Detail / Script
+                      </button>
+                      ${col.next ? `
+                        <button type="button" data-advance-id="${escapeHTML(post.id)}" data-next-status="${col.next}" class="advance-post-btn text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-lg transition">
+                          → ${col.next}
+                        </button>
+                      ` : `<span class="text-[10px] font-semibold text-emerald-600">Selesai ✓</span>`}
+                    </div>
+                  </div>
+                `;
+              }).join('');
+
+          return `
+            <div class="bg-slate-100/80 rounded-2xl p-3.5 border border-slate-200/80 flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full ${col.dot}"></span>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">${col.key}</h3>
+                </div>
+                <span class="text-xs font-bold bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-full">${items.length}</span>
+              </div>
+              <div class="space-y-2.5">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Render Monthly Calendar (December 2026 starts on Tuesday, 31 days)
+        const calGrid = document.getElementById('calendar-grid');
+        const startOffset = 2; // Dec 1, 2026 = Tuesday
+        const totalDays = 31;
+        let cells = '';
+
+        for (let i = 0; i < startOffset; i++) {
+          cells += `<div class="min-h-[84px] rounded-xl bg-slate-50/70 border border-slate-100"></div>`;
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+          const dateStr = `2026-12-${String(day).padStart(2, '0')}`;
+          const dayPosts = filteredPosts.filter(p => p.date === dateStr);
+          const badges = dayPosts.map(p => `
+            <button type="button" data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn w-full text-left block truncate text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${p.platform === 'Instagram' ? 'bg-pink-100 text-pink-800' : 'bg-slate-900 text-white'}">
+              ${escapeHTML(p.title)}
+            </button>
+          `).join('');
+
+          cells += `
+            <div class="min-h-[84px] rounded-xl border border-slate-200 bg-white p-1.5 flex flex-col gap-1">
+              <span class="text-[11px] font-bold text-slate-500 px-1">${day}</span>
+              <div class="space-y-1 overflow-hidden">${badges}</div>
+            </div>
+          `;
+        }
+        calGrid.innerHTML = cells;
+      }
+
+      function renderExtractorSelect() {
+        const ws = getCurrentWorkspace();
+        const select = document.getElementById('ext-post-select');
+        select.innerHTML = ws.posts.map(p => `
+          <option value="${escapeHTML(p.id)}">[${escapeHTML(p.platform)}] ${escapeHTML(p.title)}</option>
+        `).join('');
+        updateExtractorCalculatedER();
+      }
+
+      function updateExtractorCalculatedER() {
+        const reach = Number(document.getElementById('ext-reach').value) || 0;
+        const likes = Number(document.getElementById('ext-likes').value) || 0;
+        const comments = Number(document.getElementById('ext-comments').value) || 0;
+        const shares = Number(document.getElementById('ext-shares').value) || 0;
+        const saves = Number(document.getElementById('ext-saves').value) || 0;
+        const er = reach > 0 ? ((likes + comments + shares + saves) / reach) * 100 : 0;
+        document.getElementById('ext-calculated-er').textContent = `${er.toFixed(2)}%`;
+      }
+
+      function renderAnalytics() {
+        const ws = getCurrentWorkspace();
+        const published = ws.posts.filter(p => p.status === 'Published');
+        const pillars = ['Edukasi', 'Problem-Solution', 'Product Demo', 'Behind the Scenes'];
+
+        const pillarStats = pillars.map(pillar => {
+          const items = published.filter(p => p.pillar === pillar);
+          const totalReach = items.reduce((s, p) => s + (Number(p.reach) || 0), 0);
+          const avgER = items.length > 0
+            ? items.reduce((s, p) => s + calculateER(p), 0) / items.length
+            : 0;
+          return { pillar, count: items.length, totalReach, avgER };
+        }).sort((a, b) => b.avgER - a.avgER);
+
+        const maxPillarER = Math.max(10, ...pillarStats.map(s => s.avgER));
+
+        document.getElementById('pillar-bars-container').innerHTML = pillarStats.map(s => {
+          const widthPct = Math.min(100, (s.avgER / maxPillarER) * 100);
+          return `
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-bold text-slate-800">${escapeHTML(s.pillar)}</span>
+                <span class="font-bold text-emerald-600">${s.avgER.toFixed(2)}% ER</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${widthPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('pillar-table-body').innerHTML = pillarStats.map(s => `
+          <tr>
+            <td class="py-2.5 font-bold text-slate-800">${escapeHTML(s.pillar)}</td>
+            <td class="py-2.5 text-right text-slate-600">${s.count}</td>
+            <td class="py-2.5 text-right text-slate-600">${formatNumber(s.totalReach)}</td>
+            <td class="py-2.5 text-right font-bold text-emerald-600">${s.avgER.toFixed(2)}%</td>
+          </tr>
+        `).join('');
+
+        // Leaderboard
+        const ranked = [...published].sort((a, b) => calculateER(b) - calculateER(a));
+        document.getElementById('leaderboard-table-body').innerHTML = ranked.map((p, idx) => {
+          const er = calculateER(p);
+          const intentActions = (Number(p.saves) || 0) + (Number(p.shares) || 0);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 pr-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg ${idx === 0 ? 'bg-lime-400 text-slate-900' : 'bg-slate-100 text-slate-600'} font-extrabold text-xs flex items-center justify-center shrink-0">
+                    #${idx + 1}
+                  </span>
+                  <span class="font-bold text-slate-900">${escapeHTML(p.title)}</span>
+                </div>
+              </td>
+              <td class="py-3">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${p.platform === 'Instagram' ? 'bg-pink-100 text-pink-700' : 'bg-slate-900 text-white'}">
+                  ${escapeHTML(p.platform)}
+                </span>
+              </td>
+              <td class="py-3 text-slate-600">${escapeHTML(p.pillar)}</td>
+              <td class="py-3 text-right text-slate-700 font-medium">${formatNumber(p.views)}</td>
+              <td class="py-3 text-right text-slate-700 font-medium">${formatNumber(p.reach)}</td>
+              <td class="py-3 text-right text-slate-700 font-medium">${formatNumber(intentActions)}</td>
+              <td class="py-3 text-right font-extrabold text-emerald-600">${er.toFixed(2)}%</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderStrategist() {
+        const ws = getCurrentWorkspace();
+        const published = ws.posts.filter(p => p.status === 'Published');
+        let bestPillar = 'Problem-Solution';
+        let bestER = 0;
+
+        ['Edukasi', 'Problem-Solution', 'Product Demo', 'Behind the Scenes'].forEach(pillar => {
+          const items = published.filter(p => p.pillar === pillar);
+          if (items.length > 0) {
+            const avg = items.reduce((s, p) => s + calculateER(p), 0) / items.length;
+            if (avg > bestER) {
+              bestER = avg;
+              bestPillar = pillar;
+            }
+          }
+        });
+
+        document.getElementById('ai-insight-headline').textContent =
+          `Pilar "${bestPillar}" memimpin dengan rata-rata Engagement Rate ${bestER.toFixed(2)}%.`;
+        document.getElementById('ai-insight-detail').textContent =
+          `Data histori ${ws.name} menunjukkan audiens paling responsif terhadap konten ${bestPillar} berdurasi singkat. Disarankan memperbanyak variasi hook masalah spesifik minggu ini.`;
+
+        if (!state.lastGeneratedScript) {
+          generateScriptFromForm();
+        }
+      }
+
+      function generateScriptFromForm() {
+        const topic = document.getElementById('sg-topic').value.trim() || 'Produk Utama';
+        const platform = document.getElementById('sg-platform').value;
+        const pillar = document.getElementById('sg-pillar').value;
+        const pain = document.getElementById('sg-pain').value.trim() || 'masalah harian audiens';
+        const hookStyle = document.getElementById('sg-hook-style').value;
+
+        let hookText = '';
+        if (hookStyle === 'contrarian') {
+          hookText = `"Stop anggap remeh masalah ${pain.toLowerCase()} — kebiasaan yang sering dianggap wajar ini justru bikin hasilnya nggak maksimal."`;
+        } else if (hookStyle === 'curiosity') {
+          hookText = `"Ternyata ini alasan kenapa ${pain.toLowerCase()} masih sering terjadi padahal kamu sudah coba berbagai cara."`;
+        } else {
+          hookText = `"Lihat langsung bedanya dalam 15 detik: solusi praktis buat kamu yang sering mengalami ${pain.toLowerCase()}."`;
+        }
+
+        const scriptObj = {
+          title: `${topic} (${pillar})`,
+          platform,
+          pillar,
+          hook: hookText,
+          bridge: `"Banyak dari kita fokus ke solusi instan, padahal kuncinya ada di pemilihan formula dan cara pakai yang tepat untuk kondisi ${pain.toLowerCase()}."`,
+          body: `"Dengan ${topic}, prosesnya jadi jauh lebih ringkas: (1) Aplikasikan secara merata pada area utama, (2) Beri jeda 30 detik agar menyerap sempurna, (3) Rasakan hasil ringan tanpa rasa berat."`,
+          cta: `"Save video ini supaya nggak lupa step-nya, dan tulis di komentar kendala apa lagi yang mau kita bahas!"`,
+          visualNotes: `Shot pembuka close-up 0-3 detik dengan teks layar tebal berwarna kontras. Potong frame setiap 2.5 detik dan gunakan trending audio ${platform} volume 15%.`
+        };
+
+        state.lastGeneratedScript = scriptObj;
+
+        document.getElementById('script-output-box').innerHTML = `
+          <div class="p-3.5 rounded-xl bg-lime-100/70 border border-lime-300">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-800">00–03 Detik • Hook Utama</span>
+            <p class="font-bold text-slate-900 mt-1">${escapeHTML(scriptObj.hook)}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">03–10 Detik • Bridge / Validasi Masalah</span>
+            <p class="text-slate-800 mt-1">${escapeHTML(scriptObj.bridge)}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">10–25 Detik • Isi / Demo Solusi (${escapeHTML(pillar)})</span>
+            <p class="text-slate-800 mt-1">${escapeHTML(scriptObj.body)}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">25–30 Detik • Call To Action (Save & Comment)</span>
+            <p class="font-semibold text-emerald-950 mt-1">${escapeHTML(scriptObj.cta)}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900 text-slate-200 text-[11px]">
+            <strong class="text-lime-400">Arahan Visual & Audio:</strong> ${escapeHTML(scriptObj.visualNotes)}
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderHeaderAndBadges();
+        renderDashboard();
+        renderPlanner();
+        renderExtractorSelect();
+        renderAnalytics();
+        renderStrategist();
+      }
+
+      // 6. MODAL & CRUD HANDLERS
+      function openContentModal(post = null) {
+        const modal = document.getElementById('content-modal');
+        const ws = getCurrentWorkspace();
+
+        if (post) {
+          document.getElementById('modal-title').textContent = ws.readOnly ? 'Detail Konten & Script (Read-Only)' : 'Edit Konten & Script';
+          document.getElementById('modal-post-id').value = post.id;
+          document.getElementById('modal-post-title').value = post.title;
+          document.getElementById('modal-post-platform').value = post.platform;
+          document.getElementById('modal-post-format').value = post.format;
+          document.getElementById('modal-post-pillar').value = post.pillar;
+          document.getElementById('modal-post-status').value = post.status;
+          document.getElementById('modal-post-date').value = post.date;
+          document.getElementById('modal-post-script').value = post.script || '';
+        } else {
+          if (!guardEditable()) return;
+          document.getElementById('modal-title').textContent = 'Tambah Konten Baru';
+          document.getElementById('modal-post-id').value = '';
+          document.getElementById('modal-post-title').value = '';
+          document.getElementById('modal-post-platform').value = 'Instagram';
+          document.getElementById('modal-post-format').value = 'Reels / Short Video';
+          document.getElementById('modal-post-pillar').value = 'Edukasi';
+          document.getElementById('modal-post-status').value = 'Ide';
+          document.getElementById('modal-post-date').value = '2026-12-25';
+          document.getElementById('modal-post-script').value = '';
+        }
+
+        document.getElementById('save-modal-btn').style.display = ws.readOnly ? 'none' : 'inline-block';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeContentModal() {
+        const modal = document.getElementById('content-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // 7. EVENT LISTENERS
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.querySelectorAll('.quick-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.goto));
+      });
+
+      document.getElementById('workspace-select').addEventListener('change', (e) => {
+        switchWorkspace(e.target.value);
+      });
+
+      // Mobile sidebar toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      });
+      document.getElementById('sidebar-backdrop').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      });
+
+      // Reset dummy data
+      document.getElementById('reset-dummy-btn').addEventListener('click', () => {
+        state.activeWorkspaceData = JSON.parse(JSON.stringify(DEFAULT_ACTIVE_WORKSPACE));
+        saveActiveWorkspace();
+        renderAll();
+        showToast('Data Workspace Aktif berhasil di-reset ke kondisi awal.');
+      });
+
+      // New / Edit Content Modal
+      document.getElementById('open-new-modal-btn').addEventListener('click', () => openContentModal(null));
+      document.getElementById('close-modal-btn').addEventListener('click', closeContentModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeContentModal);
+
+      document.getElementById('content-modal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!guardEditable()) return;
+
+        const id = document.getElementById('modal-post-id').value;
+        const payload = {
+          title: document.getElementById('modal-post-title').value.trim(),
+          platform: document.getElementById('modal-post-platform').value,
+          format: document.getElementById('modal-post-format').value,
+          pillar: document.getElementById('modal-post-pillar').value,
+          status: document.getElementById('modal-post-status').value,
+          date: document.getElementById('modal-post-date').value,
+          script: document.getElementById('modal-post-script').value.trim()
+        };
+
+        if (id) {
+          const idx = state.activeWorkspaceData.posts.findIndex(p => p.id === id);
+          if (idx !== -1) {
+            state.activeWorkspaceData.posts[idx] = { ...state.activeWorkspaceData.posts[idx], ...payload };
+            showToast('Perubahan konten berhasil disimpan.');
+          }
+        } else {
+          state.activeWorkspaceData.posts.unshift({
+            id: 'act-' + Date.now(),
+            ...payload,
+            views: 0,
+            reach: 0,
+            likes: 0,
+            comments: 0,
+            shares: 0,
+            saves: 0
+          });
+          showToast('Konten baru ditambahkan ke Planner.');
+        }
+
+        saveActiveWorkspace();
+        closeContentModal();
+        renderAll();
+      });
+
+      // Planner Sub-view & Filters & Delegated Card Clicks
+      document.getElementById('toggle-kanban-btn').addEventListener('click', () => {
+        state.plannerSubView = 'kanban';
+        renderPlanner();
+      });
+      document.getElementById('toggle-calendar-btn').addEventListener('click', () => {
+        state.plannerSubView = 'calendar';
+        renderPlanner();
+      });
+      document.getElementById('filter-platform').addEventListener('change', renderPlanner);
+      document.getElementById('filter-pillar').addEventListener('change', renderPlanner);
+
+      document.getElementById('view-planner').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.edit-post-btn');
+        if (editBtn) {
+          const ws = getCurrentWorkspace();
+          const post = ws.posts.find(p => p.id === editBtn.dataset.editId);
+          if (post) openContentModal(post);
+          return;
+        }
+
+        const advBtn = e.target.closest('.advance-post-btn');
+        if (advBtn) {
+          if (!guardEditable()) return;
+          const post = state.activeWorkspaceData.posts.find(p => p.id === advBtn.dataset.advanceId);
+          if (post) {
+            post.status = advBtn.dataset.nextStatus;
+            saveActiveWorkspace();
+            renderAll();
+            showToast(`Status diubah ke "${post.status}"`);
+          }
+        }
+      });
+
+      // AI Metrics Extractor Simulation
+      function runExtractionSimulation(platformPreset, fileName = null) {
+        const progressWrap = document.getElementById('extractor-progress-wrap');
+        const bar = document.getElementById('extractor-bar');
+        const pct = document.getElementById('extractor-pct');
+        const stepLabel = document.getElementById('extractor-step-label');
+        const badge = document.getElementById('extractor-badge');
+        const statusText = document.getElementById('extractor-status-text');
+
+        progressWrap.classList.remove('hidden');
+        badge.textContent = 'Extracting...';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        bar.style.width = '30%';
+        pct.textContent = '30%';
+        stepLabel.textContent = fileName
+          ? `Membaca frame video "${fileName}"...`
+          : `Mengekstrak metrik dari rekaman layar ${platformPreset}...`;
+
+        setTimeout(() => {
+          bar.style.width = '78%';
+          pct.textContent = '78%';
+          stepLabel.textContent = 'Mencocokkan angka Views, Reach, Shares & Saves...';
+        }, 350);
+
+        setTimeout(() => {
+          progressWrap.classList.add('hidden');
+          badge.textContent = 'Terverifikasi AI';
+          badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          statusText.textContent = `Berhasil mengekstrak metrik ${platformPreset}. Periksa angka di bawah sebelum menyimpan.`;
+
+          const ws = getCurrentWorkspace();
+          const matchPost = ws.posts.find(p => p.platform === platformPreset && p.status !== 'Published') || ws.posts[0];
+          if (matchPost) {
+            document.getElementById('ext-post-select').value = matchPost.id;
+          }
+
+          document.getElementById('ext-platform').value = platformPreset;
+          if (platformPreset === 'Instagram') {
+            document.getElementById('ext-views').value = 31800;
+            document.getElementById('ext-reach').value = 25400;
+            document.getElementById('ext-likes').value = 1380;
+            document.getElementById('ext-comments').value = 79;
+            document.getElementById('ext-shares').value = 240;
+            document.getElementById('ext-saves').value = 610;
+          } else {
+            document.getElementById('ext-views').value = 54200;
+            document.getElementById('ext-reach').value = 43900;
+            document.getElementById('ext-likes').value = 2640;
+            document.getElementById('ext-comments').value = 135;
+            document.getElementById('ext-shares').value = 390;
+            document.getElementById('ext-saves').value = 820;
+          }
+          updateExtractorCalculatedER();
+          showToast(`Ekstraksi metrik ${platformPreset} selesai!`);
+        }, 750);
+      }
+
+      document.getElementById('sim-ig-btn').addEventListener('click', () => runExtractionSimulation('Instagram'));
+      document.getElementById('sim-tt-btn').addEventListener('click', () => runExtractionSimulation('TikTok'));
+
+      document.getElementById('media-upload-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const guessedPlatform = file.name.toLowerCase().includes('tiktok') ? 'TikTok' : 'Instagram';
+        runExtractionSimulation(guessedPlatform, file.name);
+      });
+
+      document.querySelectorAll('.ext-num-input').forEach(inp => {
+        inp.addEventListener('input', updateExtractorCalculatedER);
+      });
+
+      document.getElementById('extractor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!guardEditable()) return;
+
+        const postId = document.getElementById('ext-post-select').value;
+        const post = state.activeWorkspaceData.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        post.views = Number(document.getElementById('ext-views').value) || 0;
+        post.reach = Number(document.getElementById('ext-reach').value) || 0;
+        post.likes = Number(document.getElementById('ext-likes').value) || 0;
+        post.comments = Number(document.getElementById('ext-comments').value) || 0;
+        post.shares = Number(document.getElementById('ext-shares').value) || 0;
+        post.saves = Number(document.getElementById('ext-saves').value) || 0;
+        post.status = 'Published';
+
+        saveActiveWorkspace();
+        renderAll();
+        showToast('Metrik disimpan ke database! Dashboard & Analytics otomatis diperbarui.');
+      });
+
+      // CSV Export
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const ws = getCurrentWorkspace();
+        const headers = ['ID', 'Judul', 'Platform', 'Format', 'Pillar', 'Status', 'Tanggal', 'Views', 'Reach', 'Likes', 'Comments', 'Shares', 'Saves', 'ER_Persen'];
+        const rows = ws.posts.map(p => [
+          p.id,
+          `"${String(p.title).replace(/"/g, '""')}"`,
+          p.platform,
+          p.format,
+          p.pillar,
+          p.status,
+          p.date,
+          p.views || 0,
+          p.reach || 0,
+          p.likes || 0,
+          p.comments || 0,
+          p.shares || 0,
+          p.saves || 0,
+          calculateER(p).toFixed(2)
+        ].join(','));
+
+        const csvContent = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `report-${ws.id}-2026-12.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('File laporan .CSV berhasil diunduh!');
+      });
+
+      // AI Script Generator
+      document.getElementById('script-gen-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        generateScriptFromForm();
+        showToast('Draft script baru berhasil disusun!');
+      });
+
+      document.getElementById('autofill-best-pillar-btn').addEventListener('click', () => {
+        document.getElementById('sg-pillar').value = 'Problem-Solution';
+        generateScriptFromForm();
+        showToast('Pilar terbaik diterapkan ke generator script.');
+      });
+
+      document.getElementById('copy-script-btn').addEventListener('click', () => {
+        if (!state.lastGeneratedScript) return;
+        const s = state.lastGeneratedScript;
+        const plainText = `${s.title}\n\n[HOOK 0-3s]\n${s.hook}\n\n[BRIDGE]\n${s.bridge}\n\n[ISI / DEMO]\n${s.body}\n\n[CTA]\n${s.cta}\n\n[VISUAL & AUDIO]\n${s.visualNotes}`;
+        const textarea = document.createElement('textarea');
+        textarea.value = plainText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Script berhasil disalin ke clipboard!');
+      });
+
+      document.getElementById('send-to-kanban-btn').addEventListener('click', () => {
+        if (!guardEditable() || !state.lastGeneratedScript) return;
+        const s = state.lastGeneratedScript;
+        const fullScript = `HOOK: ${s.hook}\nBRIDGE: ${s.bridge}\nISI: ${s.body}\nCTA: ${s.cta}\nVISUAL: ${s.visualNotes}`;
+
+        state.activeWorkspaceData.posts.unshift({
+          id: 'act-' + Date.now(),
+          title: s.title,
+          platform: s.platform,
+          format: 'Reels / Short Video',
+          pillar: s.pillar,
+          status: 'Ide',
+          date: '2026-12-26',
+          views: 0,
+          reach: 0,
+          likes: 0,
+          comments: 0,
+          shares: 0,
+          saves: 0,
+          script: fullScript
+        });
+
+        saveActiveWorkspace();
+        renderAll();
+        showToast('Script berhasil dikirim ke kolom "Ide" di Content Planner!');
+      });
+
+      // Initialize App
+      window.addEventListener('DOMContentLoaded', () => {
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -239,6 +239,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button id="open-gemini-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer" title="Atur Gemini API Key">
+            <span id="gemini-key-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Gemini AI</span>
+          </button>
           <span id="user-email-pill" class="hidden text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200"></span>
           <button id="open-login-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -366,19 +370,19 @@
                 </span>
                 <h2 class="text-lg font-bold text-slate-900 mt-2">AI Metrics Extractor</h2>
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                  Unggah rekaman layar (<code>.mp4</code>, <code>.mov</code>) atau screenshot (<code>.png</code>, <code>.jpg</code>) halaman Insight. Sistem memindai metrik performa dan menyimpannya ke tabel <code class="text-[11px] bg-slate-100 px-1 rounded">post_metrics</code> Supabase.
+                  Unggah rekaman layar (<code>.mp4</code>, <code>.mov</code>) atau screenshot (<code>.png</code>, <code>.jpg</code>) halaman Insight. Gemini AI memindai metrik performa dan menyimpannya ke tabel <code class="text-[11px] bg-slate-100 px-1 rounded">post_metrics</code> Supabase.
                 </p>
               </div>
 
               <label for="media-upload-input" class="block border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl p-6 text-center cursor-pointer transition">
-                <input id="media-upload-input" type="file" accept=".mp4,.mov,.png,.jpg,.jpeg,video/*,image/*" class="hidden" />
+                <input id="media-upload-input" type="file" accept=".mp4,.mov,.webm,.png,.jpg,.jpeg,.webp,video/*,image/*" class="hidden" />
                 <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center mx-auto text-emerald-600 mb-3">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                   </svg>
                 </div>
                 <p id="uploaded-file-name" class="text-sm font-bold text-slate-800">Pilih Screen Record (.mp4/.mov) atau Screenshot</p>
-                <p class="text-xs text-slate-500 mt-1">Klik untuk memilih file dari perangkatmu</p>
+                <p class="text-xs text-slate-500 mt-1">Dipindai otomatis oleh Gemini 3 Flash Vision (maks. 18 MB)</p>
               </label>
 
               <div class="pt-2 border-t border-slate-100 space-y-2.5">
@@ -417,6 +421,8 @@
                     <div id="extractor-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 35%"></div>
                   </div>
                 </div>
+
+                <div id="extractor-ai-note" class="hidden my-3 px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 font-medium"></div>
 
                 <form id="extractor-form" class="mt-4 space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -677,8 +683,8 @@
                 </div>
               </div>
 
-              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
-                Generate Struktur Script Siap Syuting
+              <button id="sg-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                Generate Struktur Script Siap Syuting (Gemini AI)
               </button>
             </form>
 
@@ -736,7 +742,6 @@
           <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- Optional Supabase Publishable Key input (shown if placeholder is active) -->
         <div id="login-sb-key-wrap" class="space-y-1">
           <label for="login-sb-key" class="block text-xs font-semibold text-slate-700">
             Supabase Publishable Key <span class="text-slate-400 font-normal">(Opsional jika belum dipasang di kode)</span>
@@ -1000,7 +1005,48 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION LOGIC & SUPABASE INTEGRATION ==================== -->
+  <!-- ==================== MODAL 4: PENGATURAN GEMINI API KEY ==================== -->
+  <div id="gemini-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Konfigurasi Gemini API</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Ekstraksi video insight & scriptwriting berbasis AI</p>
+        </div>
+        <button id="close-gemini-modal-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="gemini-key-form" class="space-y-3.5">
+        <div>
+          <label for="gemini-api-key-input" class="block text-xs font-semibold text-slate-700 mb-1">Google AI Studio API Key</label>
+          <input id="gemini-api-key-input" type="password" placeholder="AIzaSy..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-900 focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+            Dapatkan gratis di <strong>aistudio.google.com</strong>. Kunci ini disimpan hanya di browser perangkatmu (<code>localStorage</code>) sehingga aman dan tidak ikut terunggah ke GitHub publik.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="clear-gemini-key-btn" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
+            Hapus Key
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="cancel-gemini-modal-btn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+              Batal
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer">
+              Simpan Key
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC, SUPABASE & GEMINI AI ==================== -->
   <script>
     (function () {
       'use strict';
@@ -1052,11 +1098,13 @@
       }
 
       // =========================================================================
-      // 2. KONFIGURASI SUPABASE + LOCALSTORAGE KEY FALLBACK
+      // 2. KONFIGURASI SUPABASE & GEMINI AI
       // =========================================================================
       const SUPABASE_URL = "https://qcmxmdfjshvkxvzvuulo.supabase.co";
       const SUPABASE_ANON_KEY = "TEMPEL_PUBLISHABLE_KEY_SUPABASE_KAMU_DI_SINI";
       const STORAGE_SB_KEY = 'kinetix_sb_anon_key';
+      const STORAGE_GEMINI_KEY = 'kinetix_gemini_api_key';
+      const GEMINI_MODEL = 'gemini-3-flash-preview';
 
       let supabaseClient = null;
 
@@ -1095,6 +1143,73 @@
       }
 
       initSupabaseClient();
+
+      function getEffectiveGeminiKey() {
+        try {
+          const saved = localStorage.getItem(STORAGE_GEMINI_KEY);
+          if (saved && saved.trim().length > 10) return saved.trim();
+        } catch (_e) {
+          // ignore storage error
+        }
+        return '';
+      }
+
+      function updateGeminiKeyIndicator() {
+        const dot = $('gemini-key-dot');
+        if (!dot) return;
+        const hasKey = Boolean(getEffectiveGeminiKey());
+        dot.className = hasKey
+          ? 'w-2 h-2 rounded-full bg-emerald-500'
+          : 'w-2 h-2 rounded-full bg-amber-400';
+      }
+
+      async function callGeminiWithBackoff(payload) {
+        const apiKey = getEffectiveGeminiKey();
+        if (!apiKey) {
+          throw new Error('Gemini API Key belum diisi. Klik tombol "Gemini AI" di pojok kanan atas.');
+        }
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+        const delays = [1000, 2000, 4000];
+
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.ok) {
+            return await response.json();
+          }
+
+          if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+            await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+            continue;
+          }
+
+          let errMsg = `HTTP ${response.status}`;
+          try {
+            const errJson = await response.json();
+            if (errJson?.error?.message) errMsg = errJson.error.message;
+          } catch (_e) {
+            // ignore parse failure
+          }
+          throw new Error(errMsg);
+        }
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || '');
+            const commaIdx = res.indexOf(',');
+            resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+          };
+          reader.onerror = () => reject(new Error('Gagal membaca file dari perangkat.'));
+          reader.readAsDataURL(file);
+        });
+      }
 
       // =========================================================================
       // 3. PORTFOLIO LIVE DEMO DATA (READ-ONLY)
@@ -1367,7 +1482,7 @@
       }
 
       // =========================================================================
-      // 6. CLOUD AUTHENTICATION & WORKSPACE SYNC (NULL-SAFE)
+      // 6. CLOUD AUTHENTICATION & WORKSPACE SYNC
       // =========================================================================
       function updateCloudStatusUI() {
         const label = $('cloud-status-label');
@@ -1603,7 +1718,6 @@
 
         setText('nav-count-planner', state.currentPosts.length);
 
-        // Disable delete workspace button on Portfolio Demo
         const delWsBtn = $('open-delete-ws-btn');
         if (delWsBtn) {
           delWsBtn.disabled = readOnly;
@@ -1632,7 +1746,6 @@
         });
 
         const kanbanView = $('planner-kanban-view');
-        const calView = $('planner-calendar-view');
 
         if (state.plannerSubView === 'kanban') {
           setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
@@ -1825,6 +1938,7 @@
       function runScanSimulation(platformPreset) {
         const bar = $('extractor-bar');
         toggleHidden('extractor-progress-wrap', false);
+        toggleHidden('extractor-ai-note', true);
         setText('extractor-badge', 'Scanning...');
         setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800');
         setText('extractor-step-label', 'Mengekstrak frame OCR dari screen record...');
@@ -1839,7 +1953,7 @@
 
         setTimeout(() => {
           toggleHidden('extractor-progress-wrap', true);
-          setText('extractor-badge', 'Terbaca (99.1%)');
+          setText('extractor-badge', 'Simulasi (99.1%)');
           setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800');
 
           const isTikTok = platformPreset === 'TikTok';
@@ -1851,8 +1965,94 @@
           if ($('ext-saves')) $('ext-saves').value = isTikTok ? 920 : 640;
           updateLiveExtractorER();
 
-          showToast('Angka metrik berhasil dipindai! Klik Simpan Metrik ke Cloud.', 'success');
+          showToast('Angka simulasi siap! Klik Simpan Metrik ke Cloud.', 'success');
         }, 900);
+      }
+
+      async function extractMetricsWithGemini(file) {
+        const maxBytes = 18 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showToast('Ukuran file melebihi 18 MB. Potong video screen record menjadi 5–15 detik atau gunakan screenshot.', 'warning');
+          return;
+        }
+
+        const bar = $('extractor-bar');
+        toggleHidden('extractor-progress-wrap', false);
+        toggleHidden('extractor-ai-note', true);
+        setText('extractor-badge', 'Gemini AI Reading...');
+        setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800');
+        setText('extractor-step-label', 'Mengunggah & memindai video/screenshot dengan Gemini 3 Flash...');
+        setText('extractor-pct', '45%');
+        if (bar) bar.style.width = '45%';
+
+        try {
+          const base64Data = await fileToBase64(file);
+          const mimeType = file.type || (file.name.toLowerCase().endsWith('.mp4') ? 'video/mp4' : 'image/png');
+
+          setText('extractor-step-label', 'Mengekstrak angka metrik performa sosial media...');
+          setText('extractor-pct', '80%');
+          if (bar) bar.style.width = '80%';
+
+          const prompt = `Analisis rekaman layar (screen record) atau tangkapan layar (screenshot) halaman Insight / Analytics media sosial (Instagram Reels/Post, TikTok, atau YouTube) pada media ini.
+Ekstrak angka metrik performa konten secara akurat. Jika ada singkatan seperti 12.5K atau 1.2M, ubah menjadi angka bulat penuh (misal 12500 atau 1200000). Jika salah satu metrik tidak terlihat di layar, isi dengan 0 (untuk reach, jika hanya views/tayangan yang terlihat dan reach tidak terpisah, samakan reach dengan views).`;
+
+          const payload = {
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType, data: base64Data } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  detected_platform: { type: 'STRING' },
+                  views: { type: 'INTEGER' },
+                  reach: { type: 'INTEGER' },
+                  likes: { type: 'INTEGER' },
+                  comments: { type: 'INTEGER' },
+                  shares: { type: 'INTEGER' },
+                  saves: { type: 'INTEGER' },
+                  summary_note: { type: 'STRING' }
+                },
+                required: ['detected_platform', 'views', 'reach', 'likes', 'comments', 'shares', 'saves', 'summary_note']
+              }
+            }
+          };
+
+          const result = await callGeminiWithBackoff(payload);
+          const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawJson) throw new Error('Respons Gemini kosong.');
+
+          const parsed = JSON.parse(rawJson);
+
+          if ($('ext-views')) $('ext-views').value = Number(parsed.views) || 0;
+          if ($('ext-reach')) $('ext-reach').value = Number(parsed.reach) || 0;
+          if ($('ext-likes')) $('ext-likes').value = Number(parsed.likes) || 0;
+          if ($('ext-comments')) $('ext-comments').value = Number(parsed.comments) || 0;
+          if ($('ext-shares')) $('ext-shares').value = Number(parsed.shares) || 0;
+          if ($('ext-saves')) $('ext-saves').value = Number(parsed.saves) || 0;
+          updateLiveExtractorER();
+
+          toggleHidden('extractor-progress-wrap', true);
+          setText('extractor-badge', `Gemini AI (${parsed.detected_platform || 'Terbaca'})`);
+          setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800');
+
+          if (parsed.summary_note) {
+            setText('extractor-ai-note', `Catatan AI (${parsed.detected_platform}): ${parsed.summary_note}`);
+            toggleHidden('extractor-ai-note', false);
+          }
+
+          showToast('Metrik berhasil diekstrak oleh Gemini AI! Periksa angka lalu simpan ke Cloud.', 'success');
+        } catch (err) {
+          toggleHidden('extractor-progress-wrap', true);
+          setText('extractor-badge', 'Gagal Scan');
+          setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800');
+          showToast('Ekstraksi Gemini gagal: ' + (err.message || 'Pastikan Gemini API Key sudah diisi di tombol Gemini AI.'), 'error');
+        }
       }
 
       function renderAnalytics() {
@@ -1871,7 +2071,7 @@
         setText('kpi-scheduled', scheduled.length);
         setText('kpi-er', `${avgER.toFixed(1)}%`);
 
-        // Goal Health (Instagram, TikTok, YouTube Summary)
+        // Goal Health
         const goalGrid = $('goal-health-grid');
         if (goalGrid) {
           const igReach = posts.filter(p => p.platform === 'Instagram' && p.metrics).reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
@@ -2037,11 +2237,11 @@
         if (autofillBtn) autofillBtn.dataset.bestPillar = bestPillar;
 
         if (!state.lastGeneratedScript) {
-          generateScriptContent();
+          renderFallbackScript();
         }
       }
 
-      function generateScriptContent() {
+      function renderFallbackScript() {
         const topic = (($('sg-topic') || {}).value || '').trim() || 'Produk Utama Brand';
         const platform = ($('sg-platform') || {}).value || 'Instagram';
         const pillar = ($('sg-pillar') || {}).value || 'Problem-Solution';
@@ -2064,6 +2264,18 @@
         const body = `1. [00:03 - 00:12] Visual: Close-up masalah nyata yang sering dialami audiens terkait ${topic}.\n2. [00:12 - 00:25] Audio/Visual: Demonstrasikan solusi praktis dengan angle "${pillar}" secara to-the-point.\n3. [00:25 - 00:35] Bukti: Tunjukkan hasil before-after atau poin kunci agar penonton merasa mendapat nilai ekstra.`;
         const cta = ctaMap[goal] || ctaMap.saves;
 
+        displayGeneratedScript({
+          topic,
+          platform,
+          pillar,
+          hook,
+          body,
+          cta,
+          whyItWorks: `Struktur pembuka langsung menyentuh pain-point audiens pada pilar ${pillar} untuk mendorong retensi 3 detik pertama.`
+        });
+      }
+
+      function displayGeneratedScript({ topic, platform, pillar, hook, body, cta, whyItWorks }) {
         const fullText = `HOOK (0-3 Detik):\n${hook}\n\nVISUAL & AUDIO SCRIPT (${pillar}):\n${body}\n\nCTA:\n${cta}`;
         state.lastGeneratedScript = {
           title: `[${pillar}] ${topic}`,
@@ -2087,7 +2299,91 @@
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Call To Action (CTA)</span>
               <p class="text-slate-900 font-semibold mt-1">${escapeHTML(cta)}</p>
             </div>
+            ${whyItWorks ? `
+            <div class="p-3 rounded-xl bg-slate-900 text-slate-200 text-[11px]">
+              <span class="font-bold text-lime-400">Alasan Strategis:</span> ${escapeHTML(whyItWorks)}
+            </div>` : ''}
           `;
+        }
+      }
+
+      async function generateScriptWithGemini() {
+        const ws = getActiveWorkspace();
+        const topic = (($('sg-topic') || {}).value || '').trim() || 'Produk Utama Brand';
+        const platform = ($('sg-platform') || {}).value || 'Instagram';
+        const pillar = ($('sg-pillar') || {}).value || 'Problem-Solution';
+        const goal = ($('sg-goal') || {}).value || 'saves';
+        const tone = ($('sg-tone') || {}).value || 'friendly';
+        const submitBtn = $('sg-submit-btn');
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Menyusun Script dengan Gemini AI...';
+        }
+
+        try {
+          const topPosts = [...state.currentPosts]
+            .filter(p => p.metrics && Number(p.metrics.reach) > 0)
+            .sort((a, b) => calcER(b.metrics) - calcER(a.metrics))
+            .slice(0, 3)
+            .map(p => `- "${p.title}" (${p.platform}, Pilar: ${p.content_pillar}, ER: ${calcER(p.metrics).toFixed(2)}%, Saves: ${p.metrics.saves || 0})`)
+            .join('\n');
+
+          const systemInstruction = 'Kamu adalah Senior Social Media Strategist & Short-Form Scriptwriter berbahasa Indonesia yang tajam, natural, tidak klise, dan berorientasi retensi audiens.';
+          const prompt = `Buatkan script video pendek siap syuting untuk brand/workspace "${ws.name}".
+Parameter konten:
+- Topik/Produk: ${topic}
+- Platform: ${platform}
+- Content Pillar: ${pillar}
+- Gaya Bahasa: ${tone}
+- Tujuan Utama CTA: ${goal}
+
+Data performa konten terbaik di workspace ini sebagai referensi pola audiens:
+${topPosts || 'Belum ada data historis, gunakan best-practice retensi tinggi.'}
+
+Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per detik yang konkret, CTA spesifik sesuai tujuan, dan penjelasan singkat mengapa formula ini efektif.`;
+
+          const payload = {
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  hook: { type: 'STRING' },
+                  body: { type: 'STRING' },
+                  cta: { type: 'STRING' },
+                  why_it_works: { type: 'STRING' }
+                },
+                required: ['hook', 'body', 'cta', 'why_it_works']
+              }
+            }
+          };
+
+          const result = await callGeminiWithBackoff(payload);
+          const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawJson) throw new Error('Respons Gemini kosong.');
+
+          const parsed = JSON.parse(rawJson);
+          displayGeneratedScript({
+            topic,
+            platform,
+            pillar,
+            hook: parsed.hook,
+            body: parsed.body,
+            cta: parsed.cta,
+            whyItWorks: parsed.why_it_works
+          });
+          showToast('Script berbasis data berhasil disusun oleh Gemini AI!', 'success');
+        } catch (err) {
+          renderFallbackScript();
+          showToast('Menggunakan template lokal (' + (err.message || 'Atur Gemini API Key di tombol kanan atas') + ')', 'warning');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Generate Struktur Script Siap Syuting (Gemini AI)';
+          }
         }
       }
 
@@ -2587,11 +2883,11 @@
       });
 
       // AI Metrics Extractor Events
-      on('media-upload-input', 'change', (e) => {
+      on('media-upload-input', 'change', async (e) => {
         if (e.target.files && e.target.files.length > 0) {
-          const fileName = e.target.files[0].name;
-          setText('uploaded-file-name', `File terpilih: ${fileName}`);
-          runScanSimulation(fileName.toLowerCase().includes('tiktok') ? 'TikTok' : 'Instagram');
+          const file = e.target.files[0];
+          setText('uploaded-file-name', `File terpilih: ${file.name}`);
+          await extractMetricsWithGemini(file);
         }
       });
       on('sim-ig-btn', 'click', () => runScanSimulation('Instagram'));
@@ -2684,14 +2980,12 @@
         if (sgSelect && best && Array.from(sgSelect.options).some(o => o.value === best)) {
           sgSelect.value = best;
         }
-        generateScriptContent();
-        showToast(`Pilar "${best}" diterapkan ke generator!`, 'info');
+        generateScriptWithGemini();
       });
 
-      on('script-gen-form', 'submit', (e) => {
+      on('script-gen-form', 'submit', async (e) => {
         e.preventDefault();
-        generateScriptContent();
-        showToast('Struktur script berhasil dibuat!', 'success');
+        await generateScriptWithGemini();
       });
 
       on('copy-script-btn', 'click', () => {
@@ -2711,7 +3005,7 @@
 
       on('send-to-kanban-btn', 'click', async () => {
         if (!guardEditable()) return;
-        if (!state.lastGeneratedScript) generateScriptContent();
+        if (!state.lastGeneratedScript) renderFallbackScript();
         const draft = state.lastGeneratedScript;
 
         try {
@@ -2736,9 +3030,48 @@
         }
       });
 
+      // Gemini API Key Modal Events
+      on('open-gemini-btn', 'click', () => {
+        const inp = $('gemini-api-key-input');
+        if (inp) inp.value = getEffectiveGeminiKey();
+        openModal('gemini-modal');
+      });
+      on('close-gemini-modal-btn', 'click', () => closeModal('gemini-modal'));
+      on('cancel-gemini-modal-btn', 'click', () => closeModal('gemini-modal'));
+
+      on('gemini-key-form', 'submit', (e) => {
+        e.preventDefault();
+        const val = (($('gemini-api-key-input') || {}).value || '').trim();
+        try {
+          if (val) {
+            localStorage.setItem(STORAGE_GEMINI_KEY, val);
+            showToast('Gemini API Key tersimpan di perangkat ini!', 'success');
+          } else {
+            localStorage.removeItem(STORAGE_GEMINI_KEY);
+            showToast('Gemini API Key dikosongkan.', 'info');
+          }
+        } catch (_err) {
+          showToast('Gagal menyimpan ke penyimpanan browser.', 'error');
+        }
+        updateGeminiKeyIndicator();
+        closeModal('gemini-modal');
+      });
+
+      on('clear-gemini-key-btn', () => {
+        try {
+          localStorage.removeItem(STORAGE_GEMINI_KEY);
+        } catch (_err) {
+          // ignore
+        }
+        if ($('gemini-api-key-input')) $('gemini-api-key-input').value = '';
+        updateGeminiKeyIndicator();
+        showToast('Gemini API Key dihapus dari browser.', 'info');
+      });
+
       // =========================================================================
       // 10. BOOTSTRAP
       // =========================================================================
+      updateGeminiKeyIndicator();
       renderAll();
       bindSupabaseAuthListener();
     })();

@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinetix Social — Cloud Content Planner, AI Metrics & Analytics</title>
+  <title>Kinetix Social — Content Planner, AI Metrics & Analytics</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Supabase JS v2 via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             brand: {
               lime: '#a3e635',
-              limeBright: '#bef264',
               emerald: '#059669',
               dark: '#0f172a',
             }
@@ -47,7 +46,7 @@
       background: #94a3b8;
     }
     .fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
+      animation: fadeIn 0.2s ease-out forwards;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -70,12 +69,12 @@
     <!-- Mobile Header -->
     <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-base shadow-sm">
+        <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-base shadow-xs">
           K
         </div>
         <div>
           <span class="font-bold text-slate-900 tracking-tight text-base">Kinetix</span>
-          <span class="text-[11px] font-semibold bg-lime-300/70 text-slate-900 px-1.5 py-0.5 rounded-md ml-1">CLOUD</span>
+          <span class="text-[10px] font-bold bg-lime-300/80 text-slate-900 px-1.5 py-0.5 rounded-md ml-1">SOCIAL</span>
         </div>
       </div>
       <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Buka Menu">
@@ -94,15 +93,15 @@
         <!-- Brand Logo -->
         <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-lg shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-lg shadow-xs">
               K
             </div>
             <div>
               <div class="flex items-center gap-1.5">
                 <span class="font-extrabold text-slate-900 tracking-tight text-lg leading-none">Kinetix</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider bg-lime-400 text-slate-900 px-1.5 py-0.5 rounded-md">Studio</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-lime-400 text-slate-900 px-1.5 py-0.5 rounded-md">Social</span>
               </div>
-              <p class="text-xs text-slate-500 mt-1">Content & Metrics OS</p>
+              <p class="text-[11px] text-slate-500 mt-1">Content & Metrics OS</p>
             </div>
           </div>
           <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
@@ -112,10 +111,10 @@
           </button>
         </div>
 
-        <!-- Workspace Switcher Card in Sidebar -->
-        <div class="px-4 pt-4 pb-2 space-y-2">
-          <div class="flex items-center justify-between px-2">
-            <label for="workspace-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <!-- Workspace Switcher Card -->
+        <div class="px-4 pt-4 pb-3 border-b border-slate-100 space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <label for="workspace-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Workspace Aktif
             </label>
             <button id="open-ws-modal-btn" type="button" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">
@@ -131,7 +130,7 @@
             </svg>
           </div>
 
-          <!-- Tombol Aksi Rename, Pilar & Hapus Workspace -->
+          <!-- Action Buttons: Rename, Pilar, Hapus -->
           <div class="grid grid-cols-3 gap-1.5 pt-0.5">
             <button id="open-rename-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
               <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -154,28 +153,21 @@
           </div>
         </div>
 
-        <!-- Menu Utama -->
-        <nav class="px-4 py-3 space-y-1">
-          <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Menu Utama</p>
+        <!-- 4 Navigation Views -->
+        <nav class="px-4 py-4 space-y-1">
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Operasional Konten</p>
 
-          <button type="button" data-view="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
-            <span>Dashboard</span>
-          </button>
-
-          <button type="button" data-view="planner" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <button type="button" data-view="planner" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700 cursor-pointer">
             <span class="flex items-center gap-3">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
               <span>Content Planner</span>
             </span>
-            <span id="nav-count-planner" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+            <span id="nav-count-planner" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">0</span>
           </button>
 
-          <button type="button" data-view="extractor" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <button type="button" data-view="extractor" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
             <span class="flex items-center gap-3">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -185,16 +177,16 @@
             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-lime-300/80 text-slate-900">AI</span>
           </button>
 
-          <p class="px-3 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Insight & Strategi</p>
+          <p class="px-3 pt-4 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Evaluasi & Strategi</p>
 
-          <button type="button" data-view="analytics" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <button type="button" data-view="analytics" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
             <span>Analytics & Report</span>
           </button>
 
-          <button type="button" data-view="strategist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <button type="button" data-view="ai-script" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -209,7 +201,7 @@
           <div class="flex items-center justify-between mb-1.5">
             <span id="cloud-status-label" class="text-[11px] font-semibold text-amber-300 flex items-center gap-1.5">
               <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-              Demo Mode (Offline)
+              <span>Mode Portofolio</span>
             </span>
             <span class="text-[10px] text-slate-400">Supabase v2</span>
           </div>
@@ -234,20 +226,19 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              Portfolio Live Demo Mode (Read-Only)
+              <span>Mode Portofolio (Read-Only)</span>
             </span>
             <span id="editable-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Cloud Sync Aktif (Supabase)
+              <span>Cloud Terhubung</span>
             </span>
           </div>
           <p id="topbar-subtitle" class="text-xs text-slate-500 mt-0.5">
-            Studi kasus portofolio teranonimisasi — Performa IG Reels, TikTok & YouTube Bulan Berjalan
+            Studi kasus portofolio teranonimisasi — Login Pemilik untuk menyinkronkan data cloud
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
-          <!-- Auth Controls -->
           <span id="user-email-pill" class="hidden text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200"></span>
           <button id="open-login-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -256,14 +247,14 @@
             <span>Login Pemilik</span>
           </button>
           <button id="logout-btn" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
-            Logout
+            Keluar
           </button>
 
           <button id="open-new-modal-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-lime-400 hover:bg-lime-300 text-slate-900 shadow-xs transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
-            <span>Tambah Konten</span>
+            <span>+ Konten Baru</span>
           </button>
         </div>
       </div>
@@ -271,120 +262,10 @@
       <!-- Views Container -->
       <div class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
 
-        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
-        <section id="view-dashboard" class="app-view space-y-6 fade-in">
-          <!-- 4 KPI Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-              <div class="flex items-center justify-between text-slate-500 mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider">Total Konten</span>
-                <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                  </svg>
-                </span>
-              </div>
-              <div id="kpi-total" class="text-3xl font-extrabold text-slate-900">0</div>
-              <p class="text-xs text-slate-500 mt-1">Semua status di workspace ini</p>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-              <div class="flex items-center justify-between text-slate-500 mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider">Published</span>
-                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </span>
-              </div>
-              <div id="kpi-published" class="text-3xl font-extrabold text-slate-900">0</div>
-              <p class="text-xs text-emerald-600 font-medium mt-1">Konten tayang & terukur</p>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-              <div class="flex items-center justify-between text-slate-500 mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider">Terjadwal</span>
-                <span class="p-2 rounded-xl bg-sky-50 text-sky-600">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                </span>
-              </div>
-              <div id="kpi-scheduled" class="text-3xl font-extrabold text-slate-900">0</div>
-              <p class="text-xs text-slate-500 mt-1">Siap tayang dalam antrean</p>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-              <div class="flex items-center justify-between text-slate-500 mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider">Rata-Rata ER%</span>
-                <span class="p-2 rounded-xl bg-lime-100 text-emerald-800">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                  </svg>
-                </span>
-              </div>
-              <div id="kpi-er" class="text-3xl font-extrabold text-emerald-600">0.0%</div>
-              <p class="text-xs text-slate-500 mt-1">(Likes+Comm+Share+Save) / Reach</p>
-            </div>
-          </div>
-
-          <!-- Goal Health Section -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
-              <div>
-                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <span>Goal Health</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Target Reach Bulanan</span>
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Perbandingan total jangkauan (reach) aktual terhadap target workspace</p>
-              </div>
-              <button type="button" data-goto="extractor" class="quick-nav-btn text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition self-start sm:self-auto cursor-pointer">
-                + Input Metrik via Screen Record →
-              </button>
-            </div>
-
-            <div id="goal-health-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Bottom Grid: Engagement Trend Chart + Jadwal Mendatang -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div>
-                  <h2 class="text-base font-bold text-slate-900">Tren Engagement Rate (%)</h2>
-                  <p class="text-xs text-slate-500">Performa kronologis konten yang sudah dipublikasikan</p>
-                </div>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
-                  Benchmark: 4.5%
-                </span>
-              </div>
-              <div id="er-chart-container" class="w-full overflow-x-auto">
-                <!-- Custom SVG Chart -->
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col">
-              <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h2 class="text-base font-bold text-slate-900">Jadwal Mendatang</h2>
-                  <p class="text-xs text-slate-500">Antrean produksi & tayang</p>
-                </div>
-                <button type="button" data-goto="planner" class="quick-nav-btn text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer">
-                  Planner
-                </button>
-              </div>
-              <div id="upcoming-list" class="space-y-3 flex-1">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== VIEW 2: CONTENT PLANNER ==================== -->
-        <section id="view-planner" class="app-view hidden space-y-5 fade-in">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- ==================== VIEW 1: CONTENT PLANNER ==================== -->
+        <section id="view-planner" class="app-view space-y-5 fade-in">
+          <!-- Toolbar: Kanban / Kalender Switcher + Filters + Atur Pilar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-2xs">
             <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
               <button id="toggle-kanban-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
                 Kanban Board
@@ -395,13 +276,13 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <select id="filter-platform" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none">
+              <select id="filter-platform" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none cursor-pointer">
                 <option value="ALL">Semua Platform</option>
                 <option value="Instagram">Instagram</option>
                 <option value="TikTok">TikTok</option>
                 <option value="YouTube">YouTube</option>
               </select>
-              <select id="filter-pillar" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none">
+              <select id="filter-pillar" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none cursor-pointer">
                 <option value="ALL">Semua Pilar</option>
               </select>
               <button id="planner-pillars-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 text-slate-700 text-xs font-semibold transition cursor-pointer">
@@ -413,12 +294,12 @@
             </div>
           </div>
 
-          <!-- Kanban View (Supports Drag & Drop + Quick Status Dropdown) -->
+          <!-- Kanban Board View -->
           <div id="planner-kanban-view" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            <!-- Populated by JS -->
+            <!-- Populated dynamically by JS -->
           </div>
 
-          <!-- Calendar View -->
+          <!-- Dynamic Multi-Month & Multi-Year Calendar View -->
           <div id="planner-calendar-view" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div class="flex flex-wrap items-center gap-2">
@@ -470,12 +351,12 @@
               <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
             </div>
             <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
-              <!-- Populated by JS -->
+              <!-- Populated dynamically by JS -->
             </div>
           </div>
         </section>
 
-        <!-- ==================== VIEW 3: AI METRICS EXTRACTOR ==================== -->
+        <!-- ==================== VIEW 2: AI METRICS EXTRACTOR ==================== -->
         <section id="view-extractor" class="app-view hidden space-y-6 fade-in">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
@@ -485,23 +366,23 @@
                 </span>
                 <h2 class="text-lg font-bold text-slate-900 mt-2">AI Metrics Extractor</h2>
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                  Unggah video rekaman layar (<em>screen record</em>) atau screenshot halaman Insight. Sistem memindai angka metrik dan menyimpannya langsung ke tabel <code class="text-[11px] bg-slate-100 px-1 rounded">post_metrics</code> Supabase.
+                  Unggah rekaman layar (<code>.mp4</code>, <code>.mov</code>) atau screenshot (<code>.png</code>, <code>.jpg</code>) halaman Insight. Sistem memindai metrik performa dan menyimpannya ke tabel <code class="text-[11px] bg-slate-100 px-1 rounded">post_metrics</code> Supabase.
                 </p>
               </div>
 
               <label for="media-upload-input" class="block border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl p-6 text-center cursor-pointer transition">
-                <input id="media-upload-input" type="file" accept="video/*,image/*" class="hidden" />
+                <input id="media-upload-input" type="file" accept=".mp4,.mov,.png,.jpg,.jpeg,video/*,image/*" class="hidden" />
                 <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center mx-auto text-emerald-600 mb-3">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                   </svg>
                 </div>
-                <p class="text-sm font-bold text-slate-800">Pilih File Screen Record (.mp4) / Screenshot</p>
+                <p id="uploaded-file-name" class="text-sm font-bold text-slate-800">Pilih Screen Record (.mp4/.mov) atau Screenshot</p>
                 <p class="text-xs text-slate-500 mt-1">Klik untuk memilih file dari perangkatmu</p>
               </label>
 
               <div class="pt-2 border-t border-slate-100 space-y-2.5">
-                <p class="text-xs font-bold text-slate-700">Atau jalankan simulasi pemindaian cepat:</p>
+                <p class="text-xs font-bold text-slate-700">Atau jalankan simulasi ekstraksi AI cepat:</p>
                 <button id="sim-ig-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-between transition cursor-pointer">
                   <span>Simulasi Scan Screen Record IG Reels</span>
                   <span class="text-lime-400 font-bold">Scan →</span>
@@ -518,8 +399,8 @@
                 <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                   <div>
                     <h3 class="text-base font-bold text-slate-900">Verifikasi Angka Metrik</h3>
-                    <p id="extractor-status-text" class="text-xs text-slate-500 mt-0.5">
-                      Pilih konten target dan masukkan/verifikasi hasil pemindaian metrik.
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Pilih konten target dan tinjau angka hasil ekstraksi sebelum disimpan.
                     </p>
                   </div>
                   <span id="extractor-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
@@ -540,13 +421,13 @@
                 <form id="extractor-form" class="mt-4 space-y-4">
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label class="block text-xs font-semibold text-slate-700 mb-1">Konten Target di Workspace</label>
+                      <label for="ext-post-select" class="block text-xs font-semibold text-slate-700 mb-1">Konten Target di Workspace</label>
                       <select id="ext-post-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
                         <!-- Populated by JS -->
                       </select>
                     </div>
                     <div>
-                      <label class="block text-xs font-semibold text-slate-700 mb-1">Opsi Status Konten</label>
+                      <span class="block text-xs font-semibold text-slate-700 mb-1">Status Publikasi</span>
                       <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 cursor-pointer">
                         <input id="ext-mark-published" type="checkbox" checked class="rounded text-emerald-600 focus:ring-emerald-500" />
                         <span>Otomatis ubah status ke Published</span>
@@ -556,27 +437,27 @@
 
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Views / Plays</label>
+                      <label for="ext-views" class="block text-[11px] font-semibold text-slate-500 mb-1">Views / Plays</label>
                       <input id="ext-views" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Accounts Reached</label>
+                      <label for="ext-reach" class="block text-[11px] font-semibold text-slate-500 mb-1">Accounts Reached</label>
                       <input id="ext-reach" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Likes</label>
+                      <label for="ext-likes" class="block text-[11px] font-semibold text-slate-500 mb-1">Likes</label>
                       <input id="ext-likes" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Comments</label>
+                      <label for="ext-comments" class="block text-[11px] font-semibold text-slate-500 mb-1">Comments</label>
                       <input id="ext-comments" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Shares</label>
+                      <label for="ext-shares" class="block text-[11px] font-semibold text-slate-500 mb-1">Shares</label>
                       <input id="ext-shares" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Saves</label>
+                      <label for="ext-saves" class="block text-[11px] font-semibold text-slate-500 mb-1">Saves</label>
                       <input id="ext-saves" type="number" min="0" value="0" class="ext-num-input w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </div>
                   </div>
@@ -584,7 +465,7 @@
                   <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
                     <div>
                       <p class="text-xs font-semibold text-slate-700">Kalkulasi Engagement Rate</p>
-                      <p class="text-[11px] text-slate-500">Dihitung otomatis oleh database PostgreSQL</p>
+                      <p class="text-[11px] text-slate-500">(Likes + Comments + Shares + Saves) / Reach</p>
                     </div>
                     <div id="ext-calculated-er" class="text-2xl font-extrabold text-emerald-600">0.00%</div>
                   </div>
@@ -600,21 +481,87 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 4: ANALYTICS & REPORT ==================== -->
+        <!-- ==================== VIEW 3: ANALYTICS & REPORT ==================== -->
         <section id="view-analytics" class="app-view hidden space-y-6 fade-in">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-5">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Evaluasi Content Pillar & Performa</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Identifikasi pilar konten dengan retensi dan interaksi tertinggi di workspace aktif</p>
+          <!-- 4 Summary KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider">Total Konten</span>
+                <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-total" class="text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-xs text-slate-500 mt-1">Semua status di workspace aktif</p>
             </div>
-            <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition self-start sm:self-auto cursor-pointer">
-              <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>Export Laporan (.CSV)</span>
-            </button>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider">Dipublikasikan</span>
+                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-published" class="text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-xs text-emerald-600 font-medium mt-1">Konten tayang & terukur</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider">Terjadwal</span>
+                <span class="p-2 rounded-xl bg-sky-50 text-sky-600">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-scheduled" class="text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-xs text-slate-500 mt-1">Antrean siap publikasi</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+              <div class="flex items-center justify-between text-slate-500 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider">Rata-Rata ER%</span>
+                <span class="p-2 rounded-xl bg-lime-100 text-emerald-800">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-er" class="text-3xl font-extrabold text-emerald-600">0.0%</div>
+              <p class="text-xs text-slate-500 mt-1">Benchmark industri: 4.5%</p>
+            </div>
           </div>
 
+          <!-- Goal Health Section -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <span>Goal Health</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Target Reach Bulanan</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">Progres pencapaian jangkauan aktual terhadap target Instagram, TikTok, dan ringkasan YouTube</p>
+              </div>
+              <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition self-start sm:self-auto cursor-pointer">
+                <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export Laporan (.CSV)</span>
+              </button>
+            </div>
+
+            <div id="goal-health-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Content Pillar Performance Breakdown -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
               <h3 class="text-sm font-bold text-slate-900 mb-4">Rata-Rata Engagement Rate per Content Pillar</h3>
@@ -624,7 +571,7 @@
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs overflow-x-auto">
-              <h3 class="text-sm font-bold text-slate-900 mb-4">Ringkasan Metrik per Pilar</h3>
+              <h3 class="text-sm font-bold text-slate-900 mb-4">Ringkasan Performa per Pilar</h3>
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -641,6 +588,7 @@
             </div>
           </div>
 
+          <!-- Leaderboard Table -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs overflow-x-auto">
             <h3 class="text-sm font-bold text-slate-900 mb-4">Leaderboard Konten Terbaik</h3>
             <table class="w-full text-left border-collapse min-w-[640px]">
@@ -662,8 +610,8 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 5: AI STRATEGIST & SCRIPT GENERATOR ==================== -->
-        <section id="view-strategist" class="app-view hidden space-y-6 fade-in">
+        <!-- ==================== VIEW 4: AI SCRIPT GENERATOR ==================== -->
+        <section id="view-ai-script" class="app-view hidden space-y-6 fade-in">
           <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lime-400 text-slate-900">
@@ -672,8 +620,8 @@
               <h2 id="ai-insight-headline" class="text-base sm:text-lg font-bold">
                 Pilar "Problem-Solution" menghasilkan Engagement Rate tertinggi.
               </h2>
-              <p id="ai-insight-detail" class="text-xs text-slate-300 leading-relaxed max-w-2xl">
-                Berdasarkan histori performa workspace ini, format video singkat dengan hook berbasis masalah spesifik mendorong rasio Saves dan Shares tertinggi.
+              <p class="text-xs text-slate-300 leading-relaxed max-w-2xl">
+                Berdasarkan histori performa workspace aktif, struktur hook berbasis masalah spesifik di 3 detik pertama mendorong rasio Saves dan Shares tertinggi.
               </p>
             </div>
             <button id="autofill-best-pillar-btn" type="button" class="px-4 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs font-bold shrink-0 transition cursor-pointer">
@@ -686,13 +634,13 @@
               <h3 class="text-base font-bold text-slate-900">Parameter Script Konten</h3>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Topik / Produk yang Dibahas</label>
+                <label for="sg-topic" class="block text-xs font-semibold text-slate-700 mb-1">Topik / Produk yang Dibahas</label>
                 <input id="sg-topic" type="text" required value="Sunscreen Gel Ringan Tanpa Whitecast" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
               </div>
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Platform Target</label>
+                  <label for="sg-platform" class="block text-xs font-semibold text-slate-700 mb-1">Platform Target</label>
                   <select id="sg-platform" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
                     <option value="Instagram">Instagram Reels</option>
                     <option value="TikTok">TikTok Video</option>
@@ -700,7 +648,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
+                  <label for="sg-pillar" class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
                   <select id="sg-pillar" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
                     <option value="Problem-Solution">Problem-Solution</option>
                     <option value="Edukasi">Edukasi</option>
@@ -712,19 +660,19 @@
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Tujuan Utama (Goal)</label>
-                  <select id="sg-goal" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
-                    <option value="saves">Maksimalkan Saves & Share</option>
-                    <option value="awareness">Jangkauan / Views Luas</option>
-                    <option value="conversion">Klik Keranjang / DM</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Gaya Bahasa (Tone)</label>
+                  <label for="sg-tone" class="block text-xs font-semibold text-slate-700 mb-1">Gaya Bahasa / Hook</label>
                   <select id="sg-tone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
                     <option value="friendly">Conversational & Jujur</option>
                     <option value="expert">Edukatif & Berbasis Data</option>
                     <option value="bold">Tegas & Contrarian</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sg-goal" class="block text-xs font-semibold text-slate-700 mb-1">Tujuan Utama (CTA)</label>
+                  <select id="sg-goal" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
+                    <option value="saves">Maksimalkan Saves & Share</option>
+                    <option value="awareness">Jangkauan / Views Luas</option>
+                    <option value="conversion">Klik Keranjang / DM</option>
                   </select>
                 </div>
               </div>
@@ -738,8 +686,8 @@
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div>
-                    <h3 class="text-base font-bold text-slate-900">Draft Script (Hook + Body + CTA)</h3>
-                    <p class="text-xs text-slate-500">Siap dikirim langsung ke kolom Ide di database</p>
+                    <h3 class="text-base font-bold text-slate-900">Draft Script (Hook + Visual/Audio + CTA)</h3>
+                    <p class="text-xs text-slate-500">Siap dikirim langsung ke kolom Ide di Content Planner</p>
                   </div>
                   <div class="flex items-center gap-2">
                     <button id="copy-script-btn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
@@ -780,12 +728,21 @@
 
       <form id="login-form" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Akun</label>
+          <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Akun</label>
           <input id="login-email" type="email" required placeholder="nama@email.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
+          <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
           <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <!-- Optional Supabase Publishable Key input (shown if placeholder is active) -->
+        <div id="login-sb-key-wrap" class="space-y-1">
+          <label for="login-sb-key" class="block text-xs font-semibold text-slate-700">
+            Supabase Publishable Key <span class="text-slate-400 font-normal">(Opsional jika belum dipasang di kode)</span>
+          </label>
+          <input id="login-sb-key" type="text" placeholder="sb_publishable_..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-400">Otomatis tersimpan di browser perangkat ini untuk login berikutnya.</p>
         </div>
 
         <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
@@ -819,16 +776,16 @@
 
       <form id="workspace-form" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
+          <label for="ws-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
           <input id="ws-name" type="text" required placeholder="Contoh: Akun Brand Kantor" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
+            <label for="ws-ig-target" class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
             <input id="ws-ig-target" type="number" min="1000" step="1000" value="100000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
+            <label for="ws-tt-target" class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
             <input id="ws-tt-target" type="number" min="1000" step="1000" value="150000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
@@ -861,16 +818,16 @@
 
       <form id="rename-ws-form" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
+          <label for="rename-ws-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
           <input id="rename-ws-name" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
+            <label for="rename-ws-ig-target" class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
             <input id="rename-ws-ig-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
+            <label for="rename-ws-tt-target" class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
             <input id="rename-ws-tt-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
@@ -973,13 +930,13 @@
       <form id="content-modal-form" class="space-y-3.5">
         <input type="hidden" id="modal-post-id" value="" />
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Judul / Konsep Konten</label>
+          <label for="modal-post-title" class="block text-xs font-semibold text-slate-700 mb-1">Judul / Konsep Konten</label>
           <input id="modal-post-title" type="text" required placeholder="Contoh: 3 Kesalahan Pakai Retinol Pemula" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Platform</label>
+            <label for="modal-post-platform" class="block text-xs font-semibold text-slate-700 mb-1">Platform</label>
             <select id="modal-post-platform" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
               <option value="Instagram">Instagram</option>
               <option value="TikTok">TikTok</option>
@@ -987,7 +944,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Format</label>
+            <label for="modal-post-format" class="block text-xs font-semibold text-slate-700 mb-1">Format</label>
             <select id="modal-post-format" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
               <option value="Reels / Short Video">Reels / Short Video</option>
               <option value="Carousel">Carousel</option>
@@ -998,7 +955,7 @@
 
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
+            <label for="modal-post-pillar" class="block text-xs font-semibold text-slate-700 mb-1">Content Pillar</label>
             <select id="modal-post-pillar" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
               <option value="Edukasi">Edukasi</option>
               <option value="Problem-Solution">Problem-Solution</option>
@@ -1007,7 +964,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <label for="modal-post-status" class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
             <select id="modal-post-status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800">
               <option value="Ide">Ide</option>
               <option value="Produksi">Produksi</option>
@@ -1016,13 +973,13 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Jadwal</label>
+            <label for="modal-post-date" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Jadwal</label>
             <input id="modal-post-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium text-slate-800" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Script / Hook</label>
+          <label for="modal-post-script" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Script / Hook</label>
           <textarea id="modal-post-script" rows="4" placeholder="Tulis hook 3 detik pertama, poin utama, dan CTA..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500"></textarea>
         </div>
 
@@ -1049,30 +1006,98 @@
       'use strict';
 
       // =========================================================================
-      // 1. KONFIGURASI SUPABASE
+      // 1. SAFE DOM HELPERS (ZERO NULL REFERENCE ERRORS)
       // =========================================================================
-      const SUPABASE_URL = "https://qcmxmdfjshvkxvzvuulo.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_DWyO4AJ9bbylmHP1nnAndg_KQpTHyAL";
+      function $(id) {
+        return document.getElementById(id);
+      }
 
-      let supabaseClient = null;
-      const isSupabaseConfigured =
-        typeof SUPABASE_URL === 'string' &&
-        SUPABASE_URL.startsWith('https://') &&
-        typeof SUPABASE_ANON_KEY === 'string' &&
-        SUPABASE_ANON_KEY.length > 20 &&
-        !SUPABASE_ANON_KEY.includes('TEMPEL_');
+      function setClass(id, cls) {
+        const el = $(id);
+        if (el) el.className = cls;
+      }
 
-      if (isSupabaseConfigured && window.supabase && typeof window.supabase.createClient === 'function') {
-        try {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } catch (err) {
-          console.warn('Inisialisasi Supabase dilewati:', err);
-          supabaseClient = null;
+      function setText(id, txt) {
+        const el = $(id);
+        if (el) el.textContent = String(txt ?? '');
+      }
+
+      function toggleHidden(id, hide) {
+        const el = $(id);
+        if (!el) return;
+        if (hide) {
+          el.classList.add('hidden');
+        } else {
+          el.classList.remove('hidden');
         }
       }
 
+      function openModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function on(id, eventName, handler) {
+        const el = $(id);
+        if (el) el.addEventListener(eventName, handler);
+      }
+
       // =========================================================================
-      // 2. PORTFOLIO LIVE DEMO DATA (READ-ONLY)
+      // 2. KONFIGURASI SUPABASE + LOCALSTORAGE KEY FALLBACK
+      // =========================================================================
+      const SUPABASE_URL = "https://qcmxmdfjshvkxvzvuulo.supabase.co";
+      const SUPABASE_ANON_KEY = "TEMPEL_PUBLISHABLE_KEY_SUPABASE_KAMU_DI_SINI";
+      const STORAGE_SB_KEY = 'kinetix_sb_anon_key';
+
+      let supabaseClient = null;
+
+      function getEffectiveSupabaseKey() {
+        if (typeof SUPABASE_ANON_KEY === 'string' && !SUPABASE_ANON_KEY.startsWith('TEMPEL_') && SUPABASE_ANON_KEY.trim().length > 20) {
+          return SUPABASE_ANON_KEY.trim();
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_SB_KEY);
+          if (saved && saved.trim().length > 20) return saved.trim();
+        } catch (_e) {
+          // ignore storage error
+        }
+        return '';
+      }
+
+      function initSupabaseClient(overrideKey = '') {
+        const keyToUse = (overrideKey || getEffectiveSupabaseKey()).trim();
+        if (
+          typeof SUPABASE_URL === 'string' &&
+          SUPABASE_URL.startsWith('https://') &&
+          keyToUse.length > 20 &&
+          !keyToUse.startsWith('TEMPEL_') &&
+          window.supabase &&
+          typeof window.supabase.createClient === 'function'
+        ) {
+          try {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, keyToUse);
+            return true;
+          } catch (err) {
+            console.warn('Inisialisasi Supabase gagal:', err);
+            supabaseClient = null;
+          }
+        }
+        return false;
+      }
+
+      initSupabaseClient();
+
+      // =========================================================================
+      // 3. PORTFOLIO LIVE DEMO DATA (READ-ONLY)
       // =========================================================================
       const DEFAULT_PILLARS = ['Edukasi', 'Problem-Solution', 'Product Demo', 'Behind the Scenes'];
       const PILLAR_DOT_COLORS = ['bg-emerald-500', 'bg-sky-500', 'bg-amber-400', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500'];
@@ -1188,7 +1213,7 @@
       };
 
       // =========================================================================
-      // 3. APPLICATION STATE
+      // 4. APPLICATION STATE
       // =========================================================================
       const nowDate = new Date();
       let state = {
@@ -1196,7 +1221,7 @@
         cloudWorkspaces: [],
         currentWorkspaceId: 'portfolio',
         currentPosts: PORTFOLIO_DEMO_WORKSPACE.posts,
-        currentView: 'dashboard',
+        currentView: 'planner',
         plannerSubView: 'kanban',
         calendarYear: nowDate.getFullYear(),
         calendarMonth: nowDate.getMonth(),
@@ -1205,7 +1230,7 @@
       };
 
       // =========================================================================
-      // 4. HELPER UTILITIES
+      // 5. FORMATTING & WORKSPACE HELPERS
       // =========================================================================
       function escapeHTML(str) {
         return String(str ?? '')
@@ -1224,7 +1249,7 @@
       }
 
       function calcER(metrics) {
-        if (!metrics || !metrics.reach || metrics.reach <= 0) return 0;
+        if (!metrics || !metrics.reach || Number(metrics.reach) <= 0) return 0;
         const interactions =
           (Number(metrics.likes) || 0) +
           (Number(metrics.comments) || 0) +
@@ -1234,7 +1259,7 @@
       }
 
       function showToast(message, type = 'info') {
-        const container = document.getElementById('toast-container');
+        const container = $('toast-container');
         if (!container) return;
         const colors = {
           success: 'bg-slate-900 text-white border-emerald-500',
@@ -1272,7 +1297,7 @@
 
       function guardEditable() {
         if (state.currentWorkspaceId === 'portfolio') {
-          showToast('Portfolio Demo bersifat Read-Only. Pindah ke Workspace Cloud milikmu untuk mengedit.', 'warning');
+          showToast('Mode Portofolio bersifat Read-Only. Pindah ke Workspace Cloud milikmu untuk mengedit.', 'warning');
           return false;
         }
         if (!state.user || !supabaseClient) {
@@ -1282,19 +1307,33 @@
         return true;
       }
 
+      function getStoredPillarsForWorkspace(wsId) {
+        try {
+          const raw = localStorage.getItem(`kinetix_pillars_${wsId}`);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_e) {
+          // ignore
+        }
+        return null;
+      }
+
       function getActivePillars() {
         const ws = getActiveWorkspace();
         if (Array.isArray(ws.content_pillars) && ws.content_pillars.length > 0) {
           return ws.content_pillars;
         }
+        const localSaved = getStoredPillarsForWorkspace(ws.id);
+        if (localSaved) return localSaved;
         return [...DEFAULT_PILLARS];
       }
 
       function syncAllPillarSelects() {
         const pillars = getActivePillars();
 
-        // 1. Filter dropdown di Content Planner
-        const filterSelect = document.getElementById('filter-pillar');
+        const filterSelect = $('filter-pillar');
         if (filterSelect) {
           const prevFilter = filterSelect.value;
           filterSelect.innerHTML = `<option value="ALL">Semua Pilar</option>` +
@@ -1302,8 +1341,7 @@
           filterSelect.value = (prevFilter === 'ALL' || pillars.includes(prevFilter)) ? prevFilter : 'ALL';
         }
 
-        // 2. Modal Tambah / Edit Konten
-        const modalSelect = document.getElementById('modal-post-pillar');
+        const modalSelect = $('modal-post-pillar');
         if (modalSelect) {
           const prevModal = modalSelect.value;
           modalSelect.innerHTML = pillars.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
@@ -1312,8 +1350,7 @@
           }
         }
 
-        // 3. AI Script Generator dropdown
-        const sgSelect = document.getElementById('sg-pillar');
+        const sgSelect = $('sg-pillar');
         if (sgSelect) {
           const prevSg = sgSelect.value;
           sgSelect.innerHTML = pillars.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
@@ -1329,54 +1366,45 @@
         return 'bg-rose-50 text-rose-700 border border-rose-200';
       }
 
-      function getStatusBadgeClass(status) {
-        switch (status) {
-          case 'Published': return 'bg-emerald-100 text-emerald-800';
-          case 'Terjadwal': return 'bg-sky-100 text-sky-800';
-          case 'Produksi': return 'bg-amber-100 text-amber-800';
-          default: return 'bg-slate-200 text-slate-700';
-        }
-      }
-
       // =========================================================================
-      // 5. CLOUD AUTHENTICATION & WORKSPACE SYNC
+      // 6. CLOUD AUTHENTICATION & WORKSPACE SYNC (NULL-SAFE)
       // =========================================================================
       function updateCloudStatusUI() {
-        const label = document.getElementById('cloud-status-label');
-        const dot = document.getElementById('cloud-status-dot');
-        const desc = document.getElementById('cloud-status-desc');
-        const loginBtn = document.getElementById('open-login-btn');
-        const logoutBtn = document.getElementById('logout-btn');
-        const emailPill = document.getElementById('user-email-pill');
+        const label = $('cloud-status-label');
+        const desc = $('cloud-status-desc');
+        const hasKey = Boolean(getEffectiveSupabaseKey());
 
         if (state.user && supabaseClient) {
-          label.className = 'text-[11px] font-semibold text-lime-400 flex items-center gap-1.5';
-          dot.className = 'w-2 h-2 rounded-full bg-lime-400 animate-pulse';
-          label.innerHTML = `<span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span> Cloud Terhubung`;
-          desc.textContent = `Tersinkronisasi otomatis untuk ${state.user.email}.`;
-          loginBtn.classList.add('hidden');
-          logoutBtn.classList.remove('hidden');
-          emailPill.textContent = state.user.email;
-          emailPill.classList.remove('hidden');
+          if (label) {
+            label.className = 'text-[11px] font-semibold text-lime-400 flex items-center gap-1.5';
+            label.innerHTML = `<span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span><span>Cloud Terhubung</span>`;
+          }
+          setText('cloud-status-desc', `Tersinkronisasi otomatis untuk ${state.user.email || 'Pemilik'}.`);
+          toggleHidden('open-login-btn', true);
+          toggleHidden('logout-btn', false);
+          setText('user-email-pill', state.user.email || '');
+          toggleHidden('user-email-pill', false);
         } else {
-          label.className = 'text-[11px] font-semibold text-amber-300 flex items-center gap-1.5';
-          label.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> ${isSupabaseConfigured ? 'Demo Mode (Belum Login)' : 'Demo Mode (Offline)'}`;
-          desc.textContent = isSupabaseConfigured
-            ? 'Klik Login Pemilik di pojok kanan atas untuk masuk ke workspace cloud.'
-            : 'Tempel Project URL & Anon Key Supabase di kode untuk mengaktifkan cloud.';
-          loginBtn.classList.remove('hidden');
-          logoutBtn.classList.add('hidden');
-          emailPill.classList.add('hidden');
+          if (label) {
+            label.className = 'text-[11px] font-semibold text-amber-300 flex items-center gap-1.5';
+            label.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${hasKey ? 'Mode Portofolio (Siap Login)' : 'Mode Portofolio'}</span>`;
+          }
+          if (desc) {
+            desc.textContent = 'Login sebagai pemilik untuk mengelola workspace cloud lintas perangkat.';
+          }
+          toggleHidden('open-login-btn', false);
+          toggleHidden('logout-btn', true);
+          toggleHidden('user-email-pill', true);
         }
       }
 
       function refreshWorkspaceDropdown() {
-        const select = document.getElementById('workspace-select');
+        const select = $('workspace-select');
         if (!select) return;
 
         let optionsHTML = `<option value="portfolio">Portfolio Demo — NaturaSkin ID (Read-Only)</option>`;
         state.cloudWorkspaces.forEach(ws => {
-          optionsHTML += `<option value="${escapeHTML(ws.id)}">${escapeHTML(ws.name)} (Cloud)</option>`;
+          optionsHTML += `<option value="${escapeHTML(ws.id)}">${escapeHTML(ws.name)}</option>`;
         });
         select.innerHTML = optionsHTML;
         select.value = state.currentWorkspaceId;
@@ -1384,7 +1412,7 @@
 
       async function selectWorkspace(wsId) {
         state.currentWorkspaceId = wsId;
-        const select = document.getElementById('workspace-select');
+        const select = $('workspace-select');
         if (select) select.value = wsId;
 
         if (wsId === 'portfolio') {
@@ -1451,14 +1479,14 @@
           const initialPayload = [
             {
               owner_id: state.user.id,
-              name: 'Workspace Utama',
+              name: 'Workspace Utama (Cloud)',
               is_public_demo: false,
               target_ig_reach: 100000,
               target_tt_reach: 150000
             },
             {
               owner_id: state.user.id,
-              name: 'Brand & Proyek Pribadi',
+              name: 'Brand & Proyek Pribadi (Cloud)',
               is_public_demo: false,
               target_ig_reach: 50000,
               target_tt_reach: 80000
@@ -1475,7 +1503,7 @@
             ...w,
             content_pillars: Array.isArray(w.content_pillars) && w.content_pillars.length > 0
               ? w.content_pillars
-              : [...DEFAULT_PILLARS]
+              : (getStoredPillarsForWorkspace(w.id) || [...DEFAULT_PILLARS])
           }));
         } catch (err) {
           console.error('Gagal membuat workspace awal:', err);
@@ -1497,7 +1525,7 @@
             ...w,
             content_pillars: Array.isArray(w.content_pillars) && w.content_pillars.length > 0
               ? w.content_pillars
-              : [...DEFAULT_PILLARS]
+              : (getStoredPillarsForWorkspace(w.id) || [...DEFAULT_PILLARS])
           }));
 
           if (state.cloudWorkspaces.length === 0) {
@@ -1520,7 +1548,7 @@
         }
       }
 
-      async function initSupabaseAuth() {
+      async function bindSupabaseAuthListener() {
         updateCloudStatusUI();
         if (!supabaseClient) return;
 
@@ -1556,162 +1584,45 @@
       }
 
       // =========================================================================
-      // 6. RENDERING VIEWS
+      // 7. RENDERING ALL 4 VIEWS
       // =========================================================================
       function renderAll() {
         const ws = getActiveWorkspace();
         const readOnly = isReadOnlyMode();
 
-        document.getElementById('topbar-title').textContent = `Halo, ${ws.name}`;
-        document.getElementById('readonly-badge').classList.toggle('hidden', !readOnly);
-        document.getElementById('editable-badge').classList.toggle('hidden', readOnly);
+        setText('topbar-title', `Halo, ${ws.name}`);
+        toggleHidden('readonly-badge', !readOnly);
+        toggleHidden('editable-badge', readOnly);
 
-        document.getElementById('topbar-subtitle').textContent = readOnly
-          ? 'Studi kasus portofolio teranonimisasi (Read-Only) — Login Pemilik untuk mengakses workspace cloud'
-          : 'Workspace Cloud Aktif — Perubahan tersinkronisasi otomatis dengan Supabase';
+        setText(
+          'topbar-subtitle',
+          readOnly
+            ? 'Studi kasus portofolio teranonimisasi — Login Pemilik untuk menyinkronkan data cloud'
+            : 'Workspace Cloud Aktif — Perubahan tersinkronisasi otomatis dengan Supabase'
+        );
 
-        const navCount = document.getElementById('nav-count-planner');
-        if (navCount) navCount.textContent = String(state.currentPosts.length);
+        setText('nav-count-planner', state.currentPosts.length);
+
+        // Disable delete workspace button on Portfolio Demo
+        const delWsBtn = $('open-delete-ws-btn');
+        if (delWsBtn) {
+          delWsBtn.disabled = readOnly;
+          delWsBtn.classList.toggle('opacity-50', readOnly);
+          delWsBtn.classList.toggle('cursor-not-allowed', readOnly);
+        }
 
         syncAllPillarSelects();
-        renderDashboard();
         renderPlanner();
         renderExtractor();
         renderAnalytics();
         renderStrategist();
       }
 
-      function renderDashboard() {
-        const ws = getActiveWorkspace();
-        const posts = state.currentPosts;
-        const published = posts.filter(p => p.status === 'Published');
-        const scheduled = posts.filter(p => p.status === 'Terjadwal');
-        const measured = posts.filter(p => p.metrics && Number(p.metrics.reach) > 0);
-
-        const avgER = measured.length > 0
-          ? measured.reduce((acc, p) => acc + calcER(p.metrics), 0) / measured.length
-          : 0;
-
-        document.getElementById('kpi-total').textContent = String(posts.length);
-        document.getElementById('kpi-published').textContent = String(published.length);
-        document.getElementById('kpi-scheduled').textContent = String(scheduled.length);
-        document.getElementById('kpi-er').textContent = `${avgER.toFixed(1)}%`;
-
-        // Goal Health
-        const igReach = posts
-          .filter(p => p.platform === 'Instagram' && p.metrics)
-          .reduce((sum, p) => sum + (Number(p.metrics.reach) || 0), 0);
-        const ttReach = posts
-          .filter(p => p.platform === 'TikTok' && p.metrics)
-          .reduce((sum, p) => sum + (Number(p.metrics.reach) || 0), 0);
-
-        const targetIG = Number(ws.target_ig_reach) || 100000;
-        const targetTT = Number(ws.target_tt_reach) || 150000;
-        const pctIG = Math.min(100, Math.round((igReach / targetIG) * 100));
-        const pctTT = Math.min(100, Math.round((ttReach / targetTT) * 100));
-
-        document.getElementById('goal-health-grid').innerHTML = `
-          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Instagram Monthly Reach
-              </span>
-              <span class="text-sm font-extrabold ${pctIG >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pctIG}%</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
-              <div class="h-full rounded-full transition-all duration-500 ${pctIG >= 75 ? 'bg-emerald-500' : 'bg-amber-400'}" style="width: ${pctIG}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
-              <span>Aktual: <strong class="text-slate-800">${formatNumber(igReach)}</strong></span>
-              <span>Target: <strong class="text-slate-800">${formatNumber(targetIG)}</strong></span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> TikTok Monthly Reach
-              </span>
-              <span class="text-sm font-extrabold ${pctTT >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pctTT}%</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
-              <div class="h-full rounded-full transition-all duration-500 ${pctTT >= 75 ? 'bg-emerald-500' : 'bg-amber-400'}" style="width: ${pctTT}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
-              <span>Aktual: <strong class="text-slate-800">${formatNumber(ttReach)}</strong></span>
-              <span>Target: <strong class="text-slate-800">${formatNumber(targetTT)}</strong></span>
-            </div>
-          </div>
-        `;
-
-        // Engagement Rate SVG Chart
-        const chartWrap = document.getElementById('er-chart-container');
-        if (measured.length === 0) {
-          chartWrap.innerHTML = `<div class="h-44 flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Belum ada konten dengan data metrik di workspace ini.</div>`;
-        } else {
-          const sorted = [...measured].sort((a, b) => (a.scheduled_date || '').localeCompare(b.scheduled_date || ''));
-          const w = 540;
-          const h = 190;
-          const padX = 36;
-          const padY = 24;
-          const values = sorted.map(p => calcER(p.metrics));
-          const maxVal = Math.max(8, Math.ceil(Math.max(...values) + 1));
-
-          const points = sorted.map((p, idx) => {
-            const x = sorted.length === 1
-              ? w / 2
-              : padX + (idx / (sorted.length - 1)) * (w - padX * 2);
-            const y = h - padY - (values[idx] / maxVal) * (h - padY * 2);
-            return { x, y, val: values[idx], title: p.title, date: (p.scheduled_date || '').slice(5) };
-          });
-
-          const polylinePts = points.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
-          const areaPts = `${points[0].x.toFixed(1)},${h - padY} ${polylinePts} ${points[points.length - 1].x.toFixed(1)},${h - padY}`;
-          const benchY = h - padY - (4.5 / maxVal) * (h - padY * 2);
-
-          chartWrap.innerHTML = `
-            <svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[420px] h-48 select-none">
-              <defs>
-                <linearGradient id="erAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
-                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.01" />
-                </linearGradient>
-              </defs>
-              <line x1="${padX}" y1="${benchY.toFixed(1)}" x2="${w - padX}" y2="${benchY.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1" />
-              <text x="${w - padX}" y="${(benchY - 5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="9" font-weight="600">Target 4.5%</text>
-              <polygon points="${areaPts}" fill="url(#erAreaGrad)" />
-              <polyline fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />
-              ${points.map(pt => `
-                <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="#a3e635" stroke="#0f172a" stroke-width="2" />
-                <text x="${pt.x.toFixed(1)}" y="${(pt.y - 9).toFixed(1)}" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">${pt.val.toFixed(1)}%</text>
-                <text x="${pt.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#64748b" font-size="9">${escapeHTML(pt.date || 'Post')}</text>
-              `).join('')}
-            </svg>
-          `;
-        }
-
-        // Jadwal Mendatang
-        const upcoming = posts.filter(p => p.status !== 'Published').slice(0, 4);
-        const upcomingEl = document.getElementById('upcoming-list');
-        if (upcoming.length === 0) {
-          upcomingEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-8 border border-dashed border-slate-200 rounded-xl">Semua konten sudah dipublikasikan!</div>`;
-        } else {
-          upcomingEl.innerHTML = upcoming.map(p => `
-            <div data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn p-3 rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/60 hover:bg-white transition cursor-pointer">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${getStatusBadgeClass(p.status)}">${escapeHTML(p.status)}</span>
-              </div>
-              <p class="text-xs font-bold text-slate-800 line-clamp-1">${escapeHTML(p.title)}</p>
-              <p class="text-[11px] text-slate-500 mt-1">${escapeHTML(p.content_pillar)} • ${escapeHTML(p.scheduled_date || 'Belum dijadwalkan')}</p>
-            </div>
-          `).join('');
-        }
-      }
-
       function renderPlanner() {
-        const platformFilter = document.getElementById('filter-platform').value;
-        const pillarFilter = document.getElementById('filter-pillar').value;
+        const platEl = $('filter-platform');
+        const pilEl = $('filter-pillar');
+        const platformFilter = platEl ? platEl.value : 'ALL';
+        const pillarFilter = pilEl ? pilEl.value : 'ALL';
         const readOnly = isReadOnlyMode();
 
         const filteredPosts = state.currentPosts.filter(p => {
@@ -1720,117 +1631,116 @@
           return matchPlat && matchPil;
         });
 
-        // Sub-view toggle buttons
-        const kanbanBtn = document.getElementById('toggle-kanban-btn');
-        const calBtn = document.getElementById('toggle-calendar-btn');
-        const kanbanView = document.getElementById('planner-kanban-view');
-        const calView = document.getElementById('planner-calendar-view');
+        const kanbanView = $('planner-kanban-view');
+        const calView = $('planner-calendar-view');
 
         if (state.plannerSubView === 'kanban') {
-          kanbanBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer';
-          calBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
-          kanbanView.classList.remove('hidden');
-          calView.classList.add('hidden');
+          setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
+          setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
+          toggleHidden('planner-kanban-view', false);
+          toggleHidden('planner-calendar-view', true);
         } else {
-          calBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer';
-          kanbanBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
-          calView.classList.remove('hidden');
-          kanbanView.classList.add('hidden');
+          setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
+          setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
+          toggleHidden('planner-calendar-view', false);
+          toggleHidden('planner-kanban-view', true);
         }
 
-        // Kanban Columns
-        const statuses = ['Ide', 'Produksi', 'Terjadwal', 'Published'];
-        kanbanView.innerHTML = statuses.map(status => {
-          const colPosts = filteredPosts.filter(p => p.status === status);
-          return `
-            <div data-status="${status}" class="kanban-col bg-slate-100/80 border border-slate-200/80 rounded-2xl p-3.5 flex flex-col gap-3 min-h-[360px] transition">
-              <div class="flex items-center justify-between px-1">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-extrabold text-slate-800">${status}</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">${colPosts.length}</span>
+        // Kanban Board
+        if (kanbanView) {
+          const statuses = ['Ide', 'Produksi', 'Terjadwal', 'Published'];
+          kanbanView.innerHTML = statuses.map(status => {
+            const colPosts = filteredPosts.filter(p => p.status === status);
+            return `
+              <div data-status="${status}" class="kanban-col bg-slate-100/80 border border-slate-200/80 rounded-2xl p-3.5 flex flex-col gap-3 min-h-[380px] transition">
+                <div class="flex items-center justify-between px-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-slate-800">${status}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">${colPosts.length}</span>
+                  </div>
+                </div>
+                <div class="space-y-2.5 flex-1">
+                  ${colPosts.length === 0 ? `<div class="text-[11px] text-slate-400 text-center py-8 border border-dashed border-slate-300/70 rounded-xl">Tarik kartu ke sini atau kosong</div>` : ''}
+                  ${colPosts.map(p => `
+                    <div draggable="${!readOnly}" data-post-id="${escapeHTML(p.id)}" class="kanban-card bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs hover:border-emerald-400 transition ${readOnly ? '' : 'cursor-grab active:cursor-grabbing'}">
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span>
+                        <span class="text-[10px] font-medium text-slate-400">${escapeHTML(p.scheduled_date || '-')}</span>
+                      </div>
+                      <h4 data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn text-xs font-bold text-slate-900 hover:text-emerald-700 cursor-pointer leading-snug mb-2">
+                        ${escapeHTML(p.title)}
+                      </h4>
+                      <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate">${escapeHTML(p.content_pillar)}</span>
+                        ${p.metrics
+                          ? `<span class="text-[10px] font-extrabold text-emerald-600 shrink-0">ER ${calcER(p.metrics).toFixed(1)}%</span>`
+                          : `<select data-status-id="${escapeHTML(p.id)}" class="quick-status-select bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 cursor-pointer">
+                              ${statuses.map(s => `<option value="${s}" ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}
+                            </select>`
+                        }
+                      </div>
+                    </div>
+                  `).join('')}
                 </div>
               </div>
-              <div class="space-y-2.5 flex-1">
-                ${colPosts.length === 0 ? `<div class="text-[11px] text-slate-400 text-center py-8 border border-dashed border-slate-300/70 rounded-xl">Tarik kartu ke sini atau kosong</div>` : ''}
-                ${colPosts.map(p => `
-                  <div draggable="${!readOnly}" data-post-id="${escapeHTML(p.id)}" class="kanban-card bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs hover:border-emerald-400 transition ${readOnly ? '' : 'cursor-grab active:cursor-grabbing'}">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span>
-                      <span class="text-[10px] font-medium text-slate-400">${escapeHTML(p.scheduled_date || '-')}</span>
-                    </div>
-                    <h4 data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn text-xs font-bold text-slate-900 hover:text-emerald-700 cursor-pointer leading-snug mb-2">
-                      ${escapeHTML(p.title)}
-                    </h4>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
-                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate">${escapeHTML(p.content_pillar)}</span>
-                      ${p.metrics
-                        ? `<span class="text-[10px] font-extrabold text-emerald-600 shrink-0">ER ${calcER(p.metrics).toFixed(1)}%</span>`
-                        : `<select data-status-id="${escapeHTML(p.id)}" class="quick-status-select bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 cursor-pointer">
-                            ${statuses.map(s => `<option value="${s}" ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}
-                          </select>`
-                      }
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+          bindKanbanDragAndDrop();
+        }
 
-        // Bind Drag & Drop events on Kanban cards & columns
-        bindKanbanDragAndDrop();
+        // Dynamic Multi-Month & Multi-Year Calendar
+        const calGrid = $('calendar-grid');
+        if (calGrid) {
+          const year = state.calendarYear;
+          const month = state.calendarMonth;
+          const monthSelect = $('cal-month-select');
+          const yearSelect = $('cal-year-select');
 
-        // Dynamic Monthly Calendar (Any Month & Year)
-        const calGrid = document.getElementById('calendar-grid');
-        const year = state.calendarYear;
-        const month = state.calendarMonth;
-        const monthSelect = document.getElementById('cal-month-select');
-        const yearSelect = document.getElementById('cal-year-select');
-
-        if (monthSelect) monthSelect.value = String(month);
-        if (yearSelect) {
-          if (!Array.from(yearSelect.options).some(o => Number(o.value) === year)) {
-            const opt = document.createElement('option');
-            opt.value = String(year);
-            opt.textContent = String(year);
-            yearSelect.appendChild(opt);
+          if (monthSelect) monthSelect.value = String(month);
+          if (yearSelect) {
+            if (!Array.from(yearSelect.options).some(o => Number(o.value) === year)) {
+              const opt = document.createElement('option');
+              opt.value = String(year);
+              opt.textContent = String(year);
+              yearSelect.appendChild(opt);
+            }
+            yearSelect.value = String(year);
           }
-          yearSelect.value = String(year);
-        }
 
-        const startOffset = new Date(year, month, 1).getDay(); // 0 = Minggu
-        const totalDays = new Date(year, month + 1, 0).getDate();
-        const todayObj = new Date();
-        const todayStr = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
-        let cells = '';
+          const startOffset = new Date(year, month, 1).getDay();
+          const totalDays = new Date(year, month + 1, 0).getDate();
+          const todayObj = new Date();
+          const todayStr = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
+          let cells = '';
 
-        for (let i = 0; i < startOffset; i++) {
-          cells += `<div class="min-h-[88px] rounded-xl bg-slate-50/70 border border-slate-100"></div>`;
-        }
+          for (let i = 0; i < startOffset; i++) {
+            cells += `<div class="min-h-[90px] rounded-xl bg-slate-50/70 border border-slate-100"></div>`;
+          }
 
-        for (let day = 1; day <= totalDays; day++) {
-          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const isToday = dateStr === todayStr;
-          const dayPosts = filteredPosts.filter(p => p.scheduled_date === dateStr);
-          const badges = dayPosts.map(p => `
-            <button type="button" data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn w-full text-left block truncate text-[10px] font-semibold px-1.5 py-0.5 rounded-md cursor-pointer ${getPlatformBadgeClass(p.platform)}">
-              ${escapeHTML(p.title)}
-            </button>
-          `).join('');
+          for (let day = 1; day <= totalDays; day++) {
+            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const isToday = dateStr === todayStr;
+            const dayPosts = filteredPosts.filter(p => p.scheduled_date === dateStr);
+            const badges = dayPosts.map(p => `
+              <button type="button" data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn w-full text-left block truncate text-[10px] font-semibold px-1.5 py-0.5 rounded-md cursor-pointer ${getPlatformBadgeClass(p.platform)}">
+                ${escapeHTML(p.title)}
+              </button>
+            `).join('');
 
-          cells += `
-            <div class="group min-h-[88px] rounded-xl border ${isToday ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200 bg-white'} p-1.5 flex flex-col gap-1 transition hover:border-slate-300">
-              <div class="flex items-center justify-between px-1">
-                <span class="text-[11px] font-bold ${isToday ? 'bg-emerald-600 text-white px-1.5 py-0.2 rounded-md' : 'text-slate-500'}">${day}</span>
-                <button type="button" data-add-date="${dateStr}" title="Jadwalkan konten di tanggal ini" class="add-date-post-btn opacity-0 group-hover:opacity-100 focus:opacity-100 w-4 h-4 rounded-md bg-slate-100 hover:bg-lime-300 text-slate-600 hover:text-slate-900 text-[11px] font-extrabold flex items-center justify-center transition cursor-pointer">
-                  +
-                </button>
+            cells += `
+              <div class="group min-h-[90px] rounded-xl border ${isToday ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200 bg-white'} p-1.5 flex flex-col gap-1 transition hover:border-slate-300">
+                <div class="flex items-center justify-between px-1">
+                  <span class="text-[11px] font-bold ${isToday ? 'bg-emerald-600 text-white px-1.5 py-0.2 rounded-md' : 'text-slate-500'}">${day}</span>
+                  <button type="button" data-add-date="${dateStr}" title="Jadwalkan konten di tanggal ini" class="add-date-post-btn opacity-0 group-hover:opacity-100 focus:opacity-100 w-4 h-4 rounded-md bg-slate-100 hover:bg-lime-300 text-slate-600 hover:text-slate-900 text-[11px] font-extrabold flex items-center justify-center transition cursor-pointer">
+                    +
+                  </button>
+                </div>
+                <div class="space-y-1 overflow-hidden">${badges}</div>
               </div>
-              <div class="space-y-1 overflow-hidden">${badges}</div>
-            </div>
-          `;
+            `;
+          }
+          calGrid.innerHTML = cells;
         }
-        calGrid.innerHTML = cells;
       }
 
       function bindKanbanDragAndDrop() {
@@ -1889,7 +1799,7 @@
       }
 
       function renderExtractor() {
-        const select = document.getElementById('ext-post-select');
+        const select = $('ext-post-select');
         if (!select) return;
 
         if (state.currentPosts.length === 0) {
@@ -1903,47 +1813,42 @@
       }
 
       function updateLiveExtractorER() {
-        const reach = Number(document.getElementById('ext-reach').value) || 0;
-        const likes = Number(document.getElementById('ext-likes').value) || 0;
-        const comments = Number(document.getElementById('ext-comments').value) || 0;
-        const shares = Number(document.getElementById('ext-shares').value) || 0;
-        const saves = Number(document.getElementById('ext-saves').value) || 0;
+        const reach = Number(($('ext-reach') || {}).value) || 0;
+        const likes = Number(($('ext-likes') || {}).value) || 0;
+        const comments = Number(($('ext-comments') || {}).value) || 0;
+        const shares = Number(($('ext-shares') || {}).value) || 0;
+        const saves = Number(($('ext-saves') || {}).value) || 0;
         const er = reach > 0 ? ((likes + comments + shares + saves) / reach) * 100 : 0;
-        document.getElementById('ext-calculated-er').textContent = `${er.toFixed(2)}%`;
+        setText('ext-calculated-er', `${er.toFixed(2)}%`);
       }
 
       function runScanSimulation(platformPreset) {
-        const progressWrap = document.getElementById('extractor-progress-wrap');
-        const stepLabel = document.getElementById('extractor-step-label');
-        const pctLabel = document.getElementById('extractor-pct');
-        const bar = document.getElementById('extractor-bar');
-        const badge = document.getElementById('extractor-badge');
-
-        progressWrap.classList.remove('hidden');
-        badge.textContent = 'Scanning...';
-        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
-        stepLabel.textContent = 'Mengekstrak frame OCR dari screen record...';
-        pctLabel.textContent = '35%';
-        bar.style.width = '35%';
+        const bar = $('extractor-bar');
+        toggleHidden('extractor-progress-wrap', false);
+        setText('extractor-badge', 'Scanning...');
+        setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800');
+        setText('extractor-step-label', 'Mengekstrak frame OCR dari screen record...');
+        setText('extractor-pct', '35%');
+        if (bar) bar.style.width = '35%';
 
         setTimeout(() => {
-          stepLabel.textContent = 'Memetakan Reach, Likes, Saves & Shares...';
-          pctLabel.textContent = '78%';
-          bar.style.width = '78%';
+          setText('extractor-step-label', 'Memetakan Reach, Likes, Saves & Shares...');
+          setText('extractor-pct', '78%');
+          if (bar) bar.style.width = '78%';
         }, 420);
 
         setTimeout(() => {
-          progressWrap.classList.add('hidden');
-          badge.textContent = 'Terbaca (99.1%)';
-          badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          toggleHidden('extractor-progress-wrap', true);
+          setText('extractor-badge', 'Terbaca (99.1%)');
+          setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800');
 
           const isTikTok = platformPreset === 'TikTok';
-          document.getElementById('ext-views').value = isTikTok ? 58400 : 31900;
-          document.getElementById('ext-reach').value = isTikTok ? 46200 : 25400;
-          document.getElementById('ext-likes').value = isTikTok ? 2740 : 1380;
-          document.getElementById('ext-comments').value = isTikTok ? 134 : 79;
-          document.getElementById('ext-shares').value = isTikTok ? 390 : 210;
-          document.getElementById('ext-saves').value = isTikTok ? 920 : 640;
+          if ($('ext-views')) $('ext-views').value = isTikTok ? 58400 : 31900;
+          if ($('ext-reach')) $('ext-reach').value = isTikTok ? 46200 : 25400;
+          if ($('ext-likes')) $('ext-likes').value = isTikTok ? 2740 : 1380;
+          if ($('ext-comments')) $('ext-comments').value = isTikTok ? 134 : 79;
+          if ($('ext-shares')) $('ext-shares').value = isTikTok ? 390 : 210;
+          if ($('ext-saves')) $('ext-saves').value = isTikTok ? 920 : 640;
           updateLiveExtractorER();
 
           showToast('Angka metrik berhasil dipindai! Klik Simpan Metrik ke Cloud.', 'success');
@@ -1951,76 +1856,156 @@
       }
 
       function renderAnalytics() {
-        const pillars = getActivePillars();
-        const measured = state.currentPosts.filter(p => p.metrics && Number(p.metrics.reach) > 0);
+        const ws = getActiveWorkspace();
+        const posts = state.currentPosts;
+        const published = posts.filter(p => p.status === 'Published');
+        const scheduled = posts.filter(p => p.status === 'Terjadwal');
+        const measured = posts.filter(p => p.metrics && Number(p.metrics.reach) > 0);
 
+        const avgER = measured.length > 0
+          ? measured.reduce((acc, p) => acc + calcER(p.metrics), 0) / measured.length
+          : 0;
+
+        setText('kpi-total', posts.length);
+        setText('kpi-published', published.length);
+        setText('kpi-scheduled', scheduled.length);
+        setText('kpi-er', `${avgER.toFixed(1)}%`);
+
+        // Goal Health (Instagram, TikTok, YouTube Summary)
+        const goalGrid = $('goal-health-grid');
+        if (goalGrid) {
+          const igReach = posts.filter(p => p.platform === 'Instagram' && p.metrics).reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
+          const ttReach = posts.filter(p => p.platform === 'TikTok' && p.metrics).reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
+          const ytPosts = posts.filter(p => p.platform === 'YouTube');
+          const ytViews = ytPosts.filter(p => p.metrics).reduce((s, p) => s + (Number(p.metrics.views) || 0), 0);
+
+          const targetIG = Number(ws.target_ig_reach) || 100000;
+          const targetTT = Number(ws.target_tt_reach) || 150000;
+          const pctIG = Math.min(100, Math.round((igReach / targetIG) * 100));
+          const pctTT = Math.min(100, Math.round((ttReach / targetTT) * 100));
+
+          goalGrid.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Instagram Reach
+                </span>
+                <span class="text-sm font-extrabold ${pctIG >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pctIG}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+                <div class="h-full rounded-full transition-all duration-500 ${pctIG >= 75 ? 'bg-emerald-500' : 'bg-amber-400'}" style="width: ${pctIG}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>Aktual: <strong class="text-slate-800">${formatNumber(igReach)}</strong></span>
+                <span>Target: <strong class="text-slate-800">${formatNumber(targetIG)}</strong></span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> TikTok Reach
+                </span>
+                <span class="text-sm font-extrabold ${pctTT >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pctTT}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
+                <div class="h-full rounded-full transition-all duration-500 ${pctTT >= 75 ? 'bg-emerald-500' : 'bg-amber-400'}" style="width: ${pctTT}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>Aktual: <strong class="text-slate-800">${formatNumber(ttReach)}</strong></span>
+                <span>Target: <strong class="text-slate-800">${formatNumber(targetTT)}</strong></span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> YouTube Ringkasan
+                </span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">${ytPosts.length} Konten</span>
+              </div>
+              <div class="text-lg font-extrabold text-slate-900 my-1">${formatNumber(ytViews)} <span class="text-xs font-medium text-slate-500">Total Views</span></div>
+              <p class="text-[11px] text-slate-500">Shorts & Long-form dalam antrean/tayang</p>
+            </div>
+          `;
+        }
+
+        // Content Pillar Performance Breakdown
+        const pillars = getActivePillars();
         const statsByPillar = pillars.map((pillar, idx) => {
           const items = measured.filter(p => p.content_pillar === pillar);
           const totalReach = items.reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
-          const avgER = items.length > 0
+          const pAvgER = items.length > 0
             ? items.reduce((s, p) => s + calcER(p.metrics), 0) / items.length
             : 0;
           return {
             pillar,
             count: items.length,
             totalReach,
-            avgER,
+            avgER: pAvgER,
             color: PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length]
           };
         });
 
         const maxER = Math.max(8, ...statsByPillar.map(s => s.avgER));
-
-        document.getElementById('pillar-bars-container').innerHTML = statsByPillar.map(s => {
-          const widthPct = Math.min(100, Math.round((s.avgER / maxER) * 100));
-          return `
-            <div>
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <span class="font-bold text-slate-800 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full ${s.color}"></span>
-                  ${escapeHTML(s.pillar)}
-                </span>
-                <span class="font-extrabold text-slate-900">${s.avgER.toFixed(2)}%</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full ${s.color} transition-all duration-500" style="width: ${widthPct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        document.getElementById('pillar-table-body').innerHTML = statsByPillar.map(s => `
-          <tr>
-            <td class="py-3 font-semibold text-slate-800">${escapeHTML(s.pillar)}</td>
-            <td class="py-3 text-right text-slate-600">${s.count}</td>
-            <td class="py-3 text-right font-semibold text-slate-800">${formatNumber(s.totalReach)}</td>
-            <td class="py-3 text-right font-extrabold text-emerald-600">${s.avgER.toFixed(2)}%</td>
-          </tr>
-        `).join('');
-
-        const leaderboardEl = document.getElementById('leaderboard-table-body');
-        if (measured.length === 0) {
-          leaderboardEl.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada konten dengan metrik di workspace ini.</td></tr>`;
-        } else {
-          const ranked = [...measured].sort((a, b) => calcER(b.metrics) - calcER(a.metrics));
-          leaderboardEl.innerHTML = ranked.map((p, i) => {
-            const m = p.metrics;
-            const savesShares = (Number(m.saves) || 0) + (Number(m.shares) || 0);
+        const barsEl = $('pillar-bars-container');
+        if (barsEl) {
+          barsEl.innerHTML = statsByPillar.map(s => {
+            const widthPct = Math.min(100, Math.round((s.avgER / maxER) * 100));
             return `
-              <tr class="hover:bg-slate-50/80">
-                <td class="py-3 font-bold text-slate-900">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-900 text-lime-400 text-[10px] font-extrabold mr-2">${i + 1}</span>
-                  ${escapeHTML(p.title)}
-                </td>
-                <td class="py-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span></td>
-                <td class="py-3 text-slate-600">${escapeHTML(p.content_pillar)}</td>
-                <td class="py-3 text-right font-medium text-slate-700">${formatNumber(m.views)}</td>
-                <td class="py-3 text-right font-medium text-slate-700">${formatNumber(m.reach)}</td>
-                <td class="py-3 text-right font-semibold text-slate-800">${formatNumber(savesShares)}</td>
-                <td class="py-3 text-right font-extrabold text-emerald-600">${calcER(m).toFixed(2)}%</td>
-              </tr>
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full ${s.color}"></span>
+                    ${escapeHTML(s.pillar)}
+                  </span>
+                  <span class="font-extrabold text-slate-900">${s.avgER.toFixed(2)}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${s.color} transition-all duration-500" style="width: ${widthPct}%"></div>
+                </div>
+              </div>
             `;
           }).join('');
+        }
+
+        const pilTable = $('pillar-table-body');
+        if (pilTable) {
+          pilTable.innerHTML = statsByPillar.map(s => `
+            <tr>
+              <td class="py-3 font-semibold text-slate-800">${escapeHTML(s.pillar)}</td>
+              <td class="py-3 text-right text-slate-600">${s.count}</td>
+              <td class="py-3 text-right font-semibold text-slate-800">${formatNumber(s.totalReach)}</td>
+              <td class="py-3 text-right font-extrabold text-emerald-600">${s.avgER.toFixed(2)}%</td>
+            </tr>
+          `).join('');
+        }
+
+        const leaderboardEl = $('leaderboard-table-body');
+        if (leaderboardEl) {
+          if (measured.length === 0) {
+            leaderboardEl.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada konten dengan metrik di workspace ini.</td></tr>`;
+          } else {
+            const ranked = [...measured].sort((a, b) => calcER(b.metrics) - calcER(a.metrics));
+            leaderboardEl.innerHTML = ranked.map((p, i) => {
+              const m = p.metrics;
+              const savesShares = (Number(m.saves) || 0) + (Number(m.shares) || 0);
+              return `
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-3 font-bold text-slate-900">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-900 text-lime-400 text-[10px] font-extrabold mr-2">${i + 1}</span>
+                    ${escapeHTML(p.title)}
+                  </td>
+                  <td class="py-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span></td>
+                  <td class="py-3 text-slate-600">${escapeHTML(p.content_pillar)}</td>
+                  <td class="py-3 text-right font-medium text-slate-700">${formatNumber(m.views)}</td>
+                  <td class="py-3 text-right font-medium text-slate-700">${formatNumber(m.reach)}</td>
+                  <td class="py-3 text-right font-semibold text-slate-800">${formatNumber(savesShares)}</td>
+                  <td class="py-3 text-right font-extrabold text-emerald-600">${calcER(m).toFixed(2)}%</td>
+                </tr>
+              `;
+            }).join('');
+          }
         }
       }
 
@@ -2041,12 +2026,15 @@
           }
         });
 
-        document.getElementById('ai-insight-headline').textContent = bestER > 0
-          ? `Pilar "${bestPillar}" menghasilkan Engagement Rate tertinggi (${bestER.toFixed(2)}%).`
-          : `Rekomendasi Fokus Awal: Pilar "${bestPillar}" untuk membangun retensi audiens.`;
+        setText(
+          'ai-insight-headline',
+          bestER > 0
+            ? `Pilar "${bestPillar}" menghasilkan Engagement Rate tertinggi (${bestER.toFixed(2)}%).`
+            : `Rekomendasi Fokus Awal: Pilar "${bestPillar}" untuk membangun retensi audiens.`
+        );
 
-        const autofillBtn = document.getElementById('autofill-best-pillar-btn');
-        autofillBtn.dataset.bestPillar = bestPillar;
+        const autofillBtn = $('autofill-best-pillar-btn');
+        if (autofillBtn) autofillBtn.dataset.bestPillar = bestPillar;
 
         if (!state.lastGeneratedScript) {
           generateScriptContent();
@@ -2054,11 +2042,11 @@
       }
 
       function generateScriptContent() {
-        const topic = document.getElementById('sg-topic').value.trim() || 'Produk Utama Brand';
-        const platform = document.getElementById('sg-platform').value;
-        const pillar = document.getElementById('sg-pillar').value;
-        const goal = document.getElementById('sg-goal').value;
-        const tone = document.getElementById('sg-tone').value;
+        const topic = (($('sg-topic') || {}).value || '').trim() || 'Produk Utama Brand';
+        const platform = ($('sg-platform') || {}).value || 'Instagram';
+        const pillar = ($('sg-pillar') || {}).value || 'Problem-Solution';
+        const goal = ($('sg-goal') || {}).value || 'saves';
+        const tone = ($('sg-tone') || {}).value || 'friendly';
 
         const hookMap = {
           friendly: `Jujur, awalnya aku kira "${topic}" cuma gimmick—sampai aku tes sendiri selama 7 hari penuh.`,
@@ -2073,10 +2061,10 @@
         };
 
         const hook = hookMap[tone] || hookMap.friendly;
-        const body = `1. [00:03 - 00:12] Tunjukkan masalah nyata yang sering dialami audiens terkait ${topic}.\n2. [00:12 - 00:25] Demonstrasikan solusi praktis dengan angle "${pillar}" secara visual & to-the-point.\n3. [00:25 - 00:35] Berikan 1 bukti hasil nyata atau tips tambahan agar penonton merasa mendapat nilai ekstra.`;
+        const body = `1. [00:03 - 00:12] Visual: Close-up masalah nyata yang sering dialami audiens terkait ${topic}.\n2. [00:12 - 00:25] Audio/Visual: Demonstrasikan solusi praktis dengan angle "${pillar}" secara to-the-point.\n3. [00:25 - 00:35] Bukti: Tunjukkan hasil before-after atau poin kunci agar penonton merasa mendapat nilai ekstra.`;
         const cta = ctaMap[goal] || ctaMap.saves;
 
-        const fullText = `HOOK (0-3 Detik):\n${hook}\n\nBODY (${pillar}):\n${body}\n\nCTA:\n${cta}`;
+        const fullText = `HOOK (0-3 Detik):\n${hook}\n\nVISUAL & AUDIO SCRIPT (${pillar}):\n${body}\n\nCTA:\n${cta}`;
         state.lastGeneratedScript = {
           title: `[${pillar}] ${topic}`,
           platform,
@@ -2084,89 +2072,85 @@
           scriptBody: fullText
         };
 
-        document.getElementById('script-output-box').innerHTML = `
-          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Hook (0–3 Detik Pertama)</span>
-            <p class="text-slate-900 font-bold mt-1">${escapeHTML(hook)}</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Body / Alur Visual (${escapeHTML(pillar)})</span>
-            <pre class="whitespace-pre-wrap font-sans text-slate-800 mt-1">${escapeHTML(body)}</pre>
-          </div>
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Call To Action (CTA)</span>
-            <p class="text-slate-900 font-semibold mt-1">${escapeHTML(cta)}</p>
-          </div>
-        `;
+        const outputBox = $('script-output-box');
+        if (outputBox) {
+          outputBox.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Hook (0–3 Detik Pertama)</span>
+              <p class="text-slate-900 font-bold mt-1">${escapeHTML(hook)}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Visual & Audio Breakdown (${escapeHTML(pillar)})</span>
+              <pre class="whitespace-pre-wrap font-sans text-slate-800 mt-1">${escapeHTML(body)}</pre>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Call To Action (CTA)</span>
+              <p class="text-slate-900 font-semibold mt-1">${escapeHTML(cta)}</p>
+            </div>
+          `;
+        }
       }
 
       // =========================================================================
-      // 7. MODALS (CONTENT, PILLARS, WORKSPACE, LOGIN)
+      // 8. MODALS (CONTENT, PILLARS, WORKSPACE, LOGIN)
       // =========================================================================
       function openContentModal(post = null, defaultDate = null) {
         const readOnly = isReadOnlyMode();
-        const modal = document.getElementById('content-modal');
-        const deleteBtn = document.getElementById('delete-post-btn');
         const activePillars = getActivePillars();
         syncAllPillarSelects();
 
         if (post) {
-          document.getElementById('modal-title').textContent = readOnly ? 'Detail Konten (Read-Only)' : 'Edit Konten';
-          document.getElementById('modal-post-id').value = post.id;
-          document.getElementById('modal-post-title').value = post.title;
-          document.getElementById('modal-post-platform').value = post.platform;
-          document.getElementById('modal-post-format').value = post.format;
-          const pillarSelect = document.getElementById('modal-post-pillar');
-          if (post.content_pillar && !Array.from(pillarSelect.options).some(o => o.value === post.content_pillar)) {
-            const opt = document.createElement('option');
-            opt.value = post.content_pillar;
-            opt.textContent = post.content_pillar;
-            pillarSelect.appendChild(opt);
+          setText('modal-title', readOnly ? 'Detail Konten (Read-Only)' : 'Edit Konten');
+          if ($('modal-post-id')) $('modal-post-id').value = post.id;
+          if ($('modal-post-title')) $('modal-post-title').value = post.title;
+          if ($('modal-post-platform')) $('modal-post-platform').value = post.platform;
+          if ($('modal-post-format')) $('modal-post-format').value = post.format;
+
+          const pillarSelect = $('modal-post-pillar');
+          if (pillarSelect) {
+            if (post.content_pillar && !Array.from(pillarSelect.options).some(o => o.value === post.content_pillar)) {
+              const opt = document.createElement('option');
+              opt.value = post.content_pillar;
+              opt.textContent = post.content_pillar;
+              pillarSelect.appendChild(opt);
+            }
+            pillarSelect.value = post.content_pillar || activePillars[0];
           }
-          pillarSelect.value = post.content_pillar || activePillars[0];
-          document.getElementById('modal-post-status').value = post.status;
-          document.getElementById('modal-post-date').value = post.scheduled_date || '';
-          document.getElementById('modal-post-script').value = post.script_body || '';
-          deleteBtn.classList.toggle('hidden', readOnly);
+          if ($('modal-post-status')) $('modal-post-status').value = post.status;
+          if ($('modal-post-date')) $('modal-post-date').value = post.scheduled_date || '';
+          if ($('modal-post-script')) $('modal-post-script').value = post.script_body || '';
+          toggleHidden('delete-post-btn', readOnly);
         } else {
           if (!guardEditable()) return;
           const fallbackDate = defaultDate || new Date().toISOString().slice(0, 10);
-          document.getElementById('modal-title').textContent = 'Tambah Konten Baru';
-          document.getElementById('modal-post-id').value = '';
-          document.getElementById('modal-post-title').value = '';
-          document.getElementById('modal-post-platform').value = 'Instagram';
-          document.getElementById('modal-post-format').value = 'Reels / Short Video';
-          document.getElementById('modal-post-pillar').value = activePillars[0] || 'Edukasi';
-          document.getElementById('modal-post-status').value = defaultDate ? 'Terjadwal' : 'Ide';
-          document.getElementById('modal-post-date').value = fallbackDate;
-          document.getElementById('modal-post-script').value = '';
-          deleteBtn.classList.add('hidden');
+          setText('modal-title', 'Tambah Konten Baru');
+          if ($('modal-post-id')) $('modal-post-id').value = '';
+          if ($('modal-post-title')) $('modal-post-title').value = '';
+          if ($('modal-post-platform')) $('modal-post-platform').value = 'Instagram';
+          if ($('modal-post-format')) $('modal-post-format').value = 'Reels / Short Video';
+          if ($('modal-post-pillar')) $('modal-post-pillar').value = activePillars[0] || 'Edukasi';
+          if ($('modal-post-status')) $('modal-post-status').value = defaultDate ? 'Terjadwal' : 'Ide';
+          if ($('modal-post-date')) $('modal-post-date').value = fallbackDate;
+          if ($('modal-post-script')) $('modal-post-script').value = '';
+          toggleHidden('delete-post-btn', true);
         }
 
-        document.getElementById('save-modal-btn').style.display = readOnly ? 'none' : 'inline-block';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeContentModal() {
-        const modal = document.getElementById('content-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        toggleHidden('save-modal-btn', readOnly);
+        openModal('content-modal');
       }
 
       function openPillarsModal() {
         if (!guardEditable()) return;
         const ws = getActiveWorkspace();
-        document.getElementById('pillars-ws-name').textContent = ws.name;
+        setText('pillars-ws-name', ws.name);
         renderPillarsModalList();
-        const modal = document.getElementById('pillars-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        openModal('pillars-modal');
       }
 
       function renderPillarsModalList() {
         const pillars = getActivePillars();
-        const container = document.getElementById('pillars-list-container');
+        const container = $('pillars-list-container');
+        if (!container) return;
         container.innerHTML = pillars.map((p, idx) => `
           <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <span class="flex items-center gap-2 text-xs font-bold text-slate-800">
@@ -2186,6 +2170,12 @@
         if (!ws || ws.id === 'portfolio') return;
 
         ws.content_pillars = newPillars;
+        try {
+          localStorage.setItem(`kinetix_pillars_${ws.id}`, JSON.stringify(newPillars));
+        } catch (_e) {
+          // ignore storage quota
+        }
+
         renderPillarsModalList();
         renderAll();
 
@@ -2197,7 +2187,7 @@
               .eq('id', ws.id);
 
             if (error) {
-              console.warn('Kolom content_pillars belum ada di DB, tersimpan di sesi lokal:', error.message);
+              console.warn('Sync kolom content_pillars fallback ke localStorage:', error.message);
             }
           } catch (err) {
             console.warn('Sync pilar dilewati:', err);
@@ -2208,75 +2198,64 @@
       function switchView(viewName) {
         state.currentView = viewName;
         document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
-        const activeSec = document.getElementById(`view-${viewName}`);
-        if (activeSec) activeSec.classList.remove('hidden');
+        toggleHidden(`view-${viewName}`, false);
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
           const isMatch = btn.dataset.view === viewName;
           btn.className = isMatch
-            ? 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700'
-            : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition';
+            ? 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700 cursor-pointer'
+            : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer';
         });
 
-        // Close mobile sidebar if open
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebar-backdrop').classList.add('hidden');
+        const sidebar = $('sidebar');
+        if (sidebar) sidebar.classList.add('-translate-x-full');
+        toggleHidden('sidebar-backdrop', true);
       }
 
       // =========================================================================
-      // 8. EVENT LISTENERS
+      // 9. EVENT LISTENERS (ALL NULL-SAFE)
       // =========================================================================
-      // Mobile Sidebar
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.remove('-translate-x-full');
-        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      on('mobile-menu-btn', 'click', () => {
+        const sb = $('sidebar');
+        if (sb) sb.classList.remove('-translate-x-full');
+        toggleHidden('sidebar-backdrop', false);
       });
-      document.getElementById('close-sidebar-btn').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      on('close-sidebar-btn', 'click', () => {
+        const sb = $('sidebar');
+        if (sb) sb.classList.add('-translate-x-full');
+        toggleHidden('sidebar-backdrop', true);
       });
-      document.getElementById('sidebar-backdrop').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      on('sidebar-backdrop', 'click', () => {
+        const sb = $('sidebar');
+        if (sb) sb.classList.add('-translate-x-full');
+        toggleHidden('sidebar-backdrop', true);
       });
 
-      // Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchView(btn.dataset.view));
       });
-      document.querySelectorAll('.quick-nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchView(btn.dataset.goto));
-      });
 
-      // Workspace Switcher
-      document.getElementById('workspace-select').addEventListener('change', (e) => {
+      on('workspace-select', 'change', (e) => {
         selectWorkspace(e.target.value);
       });
 
       // New Workspace Modal
-      document.getElementById('open-ws-modal-btn').addEventListener('click', () => {
+      on('open-ws-modal-btn', 'click', () => {
         if (!state.user || !supabaseClient) {
           showToast('Silakan Login Pemilik terlebih dahulu untuk membuat workspace cloud.', 'warning');
           return;
         }
-        const m = document.getElementById('workspace-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
+        openModal('workspace-modal');
       });
-      const closeWsModal = () => {
-        const m = document.getElementById('workspace-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      };
-      document.getElementById('close-ws-modal-btn').addEventListener('click', closeWsModal);
-      document.getElementById('cancel-ws-modal-btn').addEventListener('click', closeWsModal);
+      on('close-ws-modal-btn', 'click', () => closeModal('workspace-modal'));
+      on('cancel-ws-modal-btn', 'click', () => closeModal('workspace-modal'));
 
-      document.getElementById('workspace-form').addEventListener('submit', async (e) => {
+      on('workspace-form', 'submit', async (e) => {
         e.preventDefault();
         if (!state.user || !supabaseClient) return;
-        const name = document.getElementById('ws-name').value.trim();
-        const igTarget = Number(document.getElementById('ws-ig-target').value) || 100000;
-        const ttTarget = Number(document.getElementById('ws-tt-target').value) || 150000;
+        const name = (($('ws-name') || {}).value || '').trim();
+        const igTarget = Number(($('ws-ig-target') || {}).value) || 100000;
+        const ttTarget = Number(($('ws-tt-target') || {}).value) || 150000;
         if (!name) return;
 
         try {
@@ -2297,8 +2276,8 @@
           state.cloudWorkspaces.push(data);
           refreshWorkspaceDropdown();
           await selectWorkspace(data.id);
-          closeWsModal();
-          document.getElementById('ws-name').value = '';
+          closeModal('workspace-modal');
+          if ($('ws-name')) $('ws-name').value = '';
           showToast(`Workspace "${name}" berhasil dibuat!`, 'success');
         } catch (err) {
           showToast('Gagal membuat workspace: ' + (err.message || 'Error'), 'error');
@@ -2306,31 +2285,24 @@
       });
 
       // Rename Workspace Modal
-      document.getElementById('open-rename-ws-btn').addEventListener('click', () => {
+      on('open-rename-ws-btn', 'click', () => {
         if (!guardEditable()) return;
         const ws = getActiveWorkspace();
-        document.getElementById('rename-ws-name').value = ws.name;
-        document.getElementById('rename-ws-ig-target').value = ws.target_ig_reach || 100000;
-        document.getElementById('rename-ws-tt-target').value = ws.target_tt_reach || 150000;
-        const m = document.getElementById('rename-ws-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
+        if ($('rename-ws-name')) $('rename-ws-name').value = ws.name;
+        if ($('rename-ws-ig-target')) $('rename-ws-ig-target').value = ws.target_ig_reach || 100000;
+        if ($('rename-ws-tt-target')) $('rename-ws-tt-target').value = ws.target_tt_reach || 150000;
+        openModal('rename-ws-modal');
       });
-      const closeRenameWsModal = () => {
-        const m = document.getElementById('rename-ws-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      };
-      document.getElementById('close-rename-ws-btn').addEventListener('click', closeRenameWsModal);
-      document.getElementById('cancel-rename-ws-btn').addEventListener('click', closeRenameWsModal);
+      on('close-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
+      on('cancel-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
 
-      document.getElementById('rename-ws-form').addEventListener('submit', async (e) => {
+      on('rename-ws-form', 'submit', async (e) => {
         e.preventDefault();
         if (!guardEditable()) return;
         const ws = getActiveWorkspace();
-        const newName = document.getElementById('rename-ws-name').value.trim();
-        const newIg = Number(document.getElementById('rename-ws-ig-target').value) || 100000;
-        const newTt = Number(document.getElementById('rename-ws-tt-target').value) || 150000;
+        const newName = (($('rename-ws-name') || {}).value || '').trim();
+        const newIg = Number(($('rename-ws-ig-target') || {}).value) || 100000;
+        const newTt = Number(($('rename-ws-tt-target') || {}).value) || 150000;
         if (!newName) return;
 
         try {
@@ -2345,7 +2317,7 @@
           ws.target_tt_reach = newTt;
           refreshWorkspaceDropdown();
           renderAll();
-          closeRenameWsModal();
+          closeModal('rename-ws-modal');
           showToast('Workspace berhasil diperbarui!', 'success');
         } catch (err) {
           showToast('Gagal menyimpan perubahan workspace: ' + (err.message || 'Error'), 'error');
@@ -2353,27 +2325,20 @@
       });
 
       // Delete Workspace Modal
-      document.getElementById('open-delete-ws-btn').addEventListener('click', () => {
+      on('open-delete-ws-btn', 'click', () => {
         if (!guardEditable()) return;
         if (state.cloudWorkspaces.length <= 1) {
           showToast('Minimal 1 workspace cloud harus tetap tersedia.', 'warning');
           return;
         }
         const ws = getActiveWorkspace();
-        document.getElementById('delete-ws-target-name').textContent = ws.name;
-        const m = document.getElementById('delete-ws-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
+        setText('delete-ws-target-name', ws.name);
+        openModal('delete-ws-modal');
       });
-      const closeDeleteWsModal = () => {
-        const m = document.getElementById('delete-ws-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      };
-      document.getElementById('close-delete-ws-btn').addEventListener('click', closeDeleteWsModal);
-      document.getElementById('cancel-delete-ws-btn').addEventListener('click', closeDeleteWsModal);
+      on('close-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
+      on('cancel-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
 
-      document.getElementById('confirm-delete-ws-btn').addEventListener('click', async () => {
+      on('confirm-delete-ws-btn', 'click', async () => {
         if (!guardEditable()) return;
         const ws = getActiveWorkspace();
         try {
@@ -2387,7 +2352,7 @@
           refreshWorkspaceDropdown();
           const nextId = state.cloudWorkspaces.length > 0 ? state.cloudWorkspaces[0].id : 'portfolio';
           await selectWorkspace(nextId);
-          closeDeleteWsModal();
+          closeModal('delete-ws-modal');
           showToast(`Workspace "${ws.name}" telah dihapus.`, 'success');
         } catch (err) {
           showToast('Gagal menghapus workspace: ' + (err.message || 'Error'), 'error');
@@ -2395,32 +2360,27 @@
       });
 
       // Pillars Modal Events
-      document.getElementById('open-pillars-ws-btn').addEventListener('click', openPillarsModal);
-      document.getElementById('planner-pillars-btn').addEventListener('click', openPillarsModal);
-      const closePillarsModal = () => {
-        const m = document.getElementById('pillars-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      };
-      document.getElementById('close-pillars-modal-btn').addEventListener('click', closePillarsModal);
-      document.getElementById('done-pillars-modal-btn').addEventListener('click', closePillarsModal);
+      on('open-pillars-ws-btn', 'click', openPillarsModal);
+      on('planner-pillars-btn', 'click', openPillarsModal);
+      on('close-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
+      on('done-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
 
-      document.getElementById('add-pillar-form').addEventListener('submit', async (e) => {
+      on('add-pillar-form', 'submit', async (e) => {
         e.preventDefault();
-        const input = document.getElementById('new-pillar-input');
-        const val = input.value.trim();
+        const input = $('new-pillar-input');
+        const val = (input ? input.value : '').trim();
         if (!val) return;
         const current = getActivePillars();
         if (current.some(p => p.toLowerCase() === val.toLowerCase())) {
           showToast('Nama pilar tersebut sudah ada.', 'warning');
           return;
         }
-        input.value = '';
+        if (input) input.value = '';
         await saveWorkspacePillars([...current, val]);
         showToast(`Pilar "${val}" ditambahkan!`, 'success');
       });
 
-      document.getElementById('pillars-list-container').addEventListener('click', async (e) => {
+      on('pillars-list-container', 'click', async (e) => {
         const btn = e.target.closest('.remove-pillar-btn');
         if (!btn) return;
         const targetPillar = btn.dataset.removePillar;
@@ -2432,78 +2392,95 @@
       });
 
       // Login / Logout Events
-      document.getElementById('open-login-btn').addEventListener('click', () => {
-        if (!isSupabaseConfigured) {
-          showToast('Tempel SUPABASE_URL & SUPABASE_ANON_KEY di file index.html terlebih dahulu.', 'warning');
+      on('open-login-btn', 'click', () => {
+        toggleHidden('login-error-box', true);
+        const keyInput = $('login-sb-key');
+        const hasHardcodedKey = typeof SUPABASE_ANON_KEY === 'string' && !SUPABASE_ANON_KEY.startsWith('TEMPEL_') && SUPABASE_ANON_KEY.length > 20;
+        toggleHidden('login-sb-key-wrap', hasHardcodedKey);
+        if (keyInput && !hasHardcodedKey) {
+          keyInput.value = getEffectiveSupabaseKey();
+        }
+        openModal('login-modal');
+      });
+      on('close-login-btn', 'click', () => closeModal('login-modal'));
+      on('cancel-login-btn', 'click', () => closeModal('login-modal'));
+
+      on('login-form', 'submit', async (e) => {
+        e.preventDefault();
+        const email = (($('login-email') || {}).value || '').trim();
+        const password = ($('login-password') || {}).value || '';
+        const enteredKey = (($('login-sb-key') || {}).value || '').trim();
+        const submitBtn = $('submit-login-btn');
+
+        toggleHidden('login-error-box', true);
+
+        if (enteredKey.length > 20) {
+          try {
+            localStorage.setItem(STORAGE_SB_KEY, enteredKey);
+          } catch (_err) {
+            // ignore
+          }
+          initSupabaseClient(enteredKey);
+        } else if (!supabaseClient) {
+          initSupabaseClient();
+        }
+
+        if (!supabaseClient) {
+          setText('login-error-box', 'Masukkan Supabase Publishable Key (sb_publishable_...) pada kolom di atas atau tempel di file index.html.');
+          toggleHidden('login-error-box', false);
           return;
         }
-        document.getElementById('login-error-box').classList.add('hidden');
-        const m = document.getElementById('login-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      });
-      const closeLoginModal = () => {
-        const m = document.getElementById('login-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      };
-      document.getElementById('close-login-btn').addEventListener('click', closeLoginModal);
-      document.getElementById('cancel-login-btn').addEventListener('click', closeLoginModal);
 
-      document.getElementById('login-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!supabaseClient) return;
-        const email = document.getElementById('login-email').value.trim();
-        const password = document.getElementById('login-password').value;
-        const errBox = document.getElementById('login-error-box');
-        const submitBtn = document.getElementById('submit-login-btn');
-
-        errBox.classList.add('hidden');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Memproses...';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Memproses...';
+        }
 
         try {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
+
           state.user = data.user;
-          closeLoginModal();
+          closeModal('login-modal');
           showToast('Berhasil login ke akun cloud!', 'success');
           updateCloudStatusUI();
           await loadCloudWorkspaces();
         } catch (err) {
-          errBox.textContent = 'Login gagal: ' + (err.message || 'Periksa kembali email & kata sandi.');
-          errBox.classList.remove('hidden');
+          setText('login-error-box', 'Login gagal: ' + (err.message || 'Periksa kembali email, kata sandi, dan Publishable Key.'));
+          toggleHidden('login-error-box', false);
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Masuk ke Cloud';
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Masuk ke Cloud';
+          }
         }
       });
 
-      document.getElementById('logout-btn').addEventListener('click', async () => {
+      on('logout-btn', 'click', async () => {
         if (!supabaseClient) return;
         await supabaseClient.auth.signOut();
-        showToast('Berhasil logout dari akun cloud.', 'info');
+        showToast('Berhasil keluar dari akun cloud.', 'info');
       });
 
       // Content Modal Events
-      document.getElementById('open-new-modal-btn').addEventListener('click', () => openContentModal(null));
-      document.getElementById('close-modal-btn').addEventListener('click', closeContentModal);
-      document.getElementById('cancel-modal-btn').addEventListener('click', closeContentModal);
+      on('open-new-modal-btn', 'click', () => openContentModal(null));
+      on('close-modal-btn', 'click', () => closeModal('content-modal'));
+      on('cancel-modal-btn', 'click', () => closeModal('content-modal'));
 
-      document.getElementById('content-modal-form').addEventListener('submit', async (e) => {
+      on('content-modal-form', 'submit', async (e) => {
         e.preventDefault();
         if (!guardEditable()) return;
 
-        const postId = document.getElementById('modal-post-id').value;
+        const postId = ($('modal-post-id') || {}).value || '';
         const payload = {
           workspace_id: state.currentWorkspaceId,
-          title: document.getElementById('modal-post-title').value.trim(),
-          platform: document.getElementById('modal-post-platform').value,
-          format: document.getElementById('modal-post-format').value,
-          content_pillar: document.getElementById('modal-post-pillar').value,
-          status: document.getElementById('modal-post-status').value,
-          scheduled_date: document.getElementById('modal-post-date').value || null,
-          script_body: document.getElementById('modal-post-script').value
+          title: (($('modal-post-title') || {}).value || '').trim(),
+          platform: ($('modal-post-platform') || {}).value || 'Instagram',
+          format: ($('modal-post-format') || {}).value || 'Reels / Short Video',
+          content_pillar: ($('modal-post-pillar') || {}).value || getActivePillars()[0],
+          status: ($('modal-post-status') || {}).value || 'Ide',
+          scheduled_date: ($('modal-post-date') || {}).value || null,
+          script_body: ($('modal-post-script') || {}).value || ''
         };
 
         try {
@@ -2521,16 +2498,16 @@
             if (error) throw error;
             showToast('Konten baru ditambahkan ke jadwal!', 'success');
           }
-          closeContentModal();
+          closeModal('content-modal');
           await loadWorkspacePosts(state.currentWorkspaceId);
         } catch (err) {
           showToast('Gagal menyimpan konten: ' + (err.message || 'Error'), 'error');
         }
       });
 
-      document.getElementById('delete-post-btn').addEventListener('click', async () => {
+      on('delete-post-btn', 'click', async () => {
         if (!guardEditable()) return;
-        const postId = document.getElementById('modal-post-id').value;
+        const postId = ($('modal-post-id') || {}).value || '';
         if (!postId) return;
 
         try {
@@ -2539,7 +2516,7 @@
             .delete()
             .eq('id', postId);
           if (error) throw error;
-          closeContentModal();
+          closeModal('content-modal');
           showToast('Konten berhasil dihapus.', 'info');
           await loadWorkspacePosts(state.currentWorkspaceId);
         } catch (err) {
@@ -2547,24 +2524,16 @@
         }
       });
 
-      // Delegated Clicks on Dashboard Upcoming List
-      document.getElementById('upcoming-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('.edit-post-btn');
-        if (!btn) return;
-        const post = state.currentPosts.find(p => p.id === btn.dataset.editId);
-        if (post) openContentModal(post);
-      });
-
-      // Planner Sub-view & Filters & Delegated Events
-      document.getElementById('toggle-kanban-btn').addEventListener('click', () => {
+      // Planner Sub-view, Calendar Controls, Filters & Delegated Events
+      on('toggle-kanban-btn', 'click', () => {
         state.plannerSubView = 'kanban';
         renderPlanner();
       });
-      document.getElementById('toggle-calendar-btn').addEventListener('click', () => {
+      on('toggle-calendar-btn', 'click', () => {
         state.plannerSubView = 'calendar';
         renderPlanner();
       });
-      document.getElementById('cal-prev-btn').addEventListener('click', () => {
+      on('cal-prev-btn', 'click', () => {
         state.calendarMonth -= 1;
         if (state.calendarMonth < 0) {
           state.calendarMonth = 11;
@@ -2572,7 +2541,7 @@
         }
         renderPlanner();
       });
-      document.getElementById('cal-next-btn').addEventListener('click', () => {
+      on('cal-next-btn', 'click', () => {
         state.calendarMonth += 1;
         if (state.calendarMonth > 11) {
           state.calendarMonth = 0;
@@ -2580,24 +2549,24 @@
         }
         renderPlanner();
       });
-      document.getElementById('cal-month-select').addEventListener('change', (e) => {
+      on('cal-month-select', 'change', (e) => {
         state.calendarMonth = Number(e.target.value);
         renderPlanner();
       });
-      document.getElementById('cal-year-select').addEventListener('change', (e) => {
+      on('cal-year-select', 'change', (e) => {
         state.calendarYear = Number(e.target.value);
         renderPlanner();
       });
-      document.getElementById('cal-today-btn').addEventListener('click', () => {
+      on('cal-today-btn', 'click', () => {
         const d = new Date();
         state.calendarYear = d.getFullYear();
         state.calendarMonth = d.getMonth();
         renderPlanner();
       });
-      document.getElementById('filter-platform').addEventListener('change', renderPlanner);
-      document.getElementById('filter-pillar').addEventListener('change', renderPlanner);
+      on('filter-platform', 'change', renderPlanner);
+      on('filter-pillar', 'change', renderPlanner);
 
-      document.getElementById('view-planner').addEventListener('click', (e) => {
+      on('view-planner', 'click', (e) => {
         const editBtn = e.target.closest('.edit-post-btn');
         if (editBtn) {
           const post = state.currentPosts.find(p => p.id === editBtn.dataset.editId);
@@ -2610,7 +2579,7 @@
         }
       });
 
-      document.getElementById('view-planner').addEventListener('change', async (e) => {
+      on('view-planner', 'change', async (e) => {
         const statusSelect = e.target.closest('.quick-status-select');
         if (statusSelect) {
           await updatePostStatusCloud(statusSelect.dataset.statusId, statusSelect.value);
@@ -2618,23 +2587,24 @@
       });
 
       // AI Metrics Extractor Events
-      document.getElementById('media-upload-input').addEventListener('change', (e) => {
+      on('media-upload-input', 'change', (e) => {
         if (e.target.files && e.target.files.length > 0) {
-          const fileName = e.target.files[0].name.toLowerCase();
-          runScanSimulation(fileName.includes('tiktok') ? 'TikTok' : 'Instagram');
+          const fileName = e.target.files[0].name;
+          setText('uploaded-file-name', `File terpilih: ${fileName}`);
+          runScanSimulation(fileName.toLowerCase().includes('tiktok') ? 'TikTok' : 'Instagram');
         }
       });
-      document.getElementById('sim-ig-btn').addEventListener('click', () => runScanSimulation('Instagram'));
-      document.getElementById('sim-tt-btn').addEventListener('click', () => runScanSimulation('TikTok'));
+      on('sim-ig-btn', 'click', () => runScanSimulation('Instagram'));
+      on('sim-tt-btn', 'click', () => runScanSimulation('TikTok'));
 
       document.querySelectorAll('.ext-num-input').forEach(inp => {
         inp.addEventListener('input', updateLiveExtractorER);
       });
 
-      document.getElementById('extractor-form').addEventListener('submit', async (e) => {
+      on('extractor-form', 'submit', async (e) => {
         e.preventDefault();
         if (!guardEditable()) return;
-        const postId = document.getElementById('ext-post-select').value;
+        const postId = ($('ext-post-select') || {}).value || '';
         if (!postId) {
           showToast('Pilih konten target terlebih dahulu.', 'warning');
           return;
@@ -2642,12 +2612,12 @@
 
         const metricsPayload = {
           post_id: postId,
-          views: Number(document.getElementById('ext-views').value) || 0,
-          reach: Number(document.getElementById('ext-reach').value) || 0,
-          likes: Number(document.getElementById('ext-likes').value) || 0,
-          comments: Number(document.getElementById('ext-comments').value) || 0,
-          shares: Number(document.getElementById('ext-shares').value) || 0,
-          saves: Number(document.getElementById('ext-saves').value) || 0
+          views: Number(($('ext-views') || {}).value) || 0,
+          reach: Number(($('ext-reach') || {}).value) || 0,
+          likes: Number(($('ext-likes') || {}).value) || 0,
+          comments: Number(($('ext-comments') || {}).value) || 0,
+          shares: Number(($('ext-shares') || {}).value) || 0,
+          saves: Number(($('ext-saves') || {}).value) || 0
         };
 
         try {
@@ -2656,7 +2626,8 @@
             .upsert(metricsPayload, { onConflict: 'post_id' });
           if (mErr) throw mErr;
 
-          if (document.getElementById('ext-mark-published').checked) {
+          const markPub = $('ext-mark-published');
+          if (markPub && markPub.checked) {
             await supabaseClient
               .from('content_posts')
               .update({ status: 'Published' })
@@ -2671,7 +2642,7 @@
       });
 
       // Export CSV Report
-      document.getElementById('export-csv-btn').addEventListener('click', () => {
+      on('export-csv-btn', 'click', () => {
         const ws = getActiveWorkspace();
         const headers = ['Judul Konten', 'Platform', 'Format', 'Pilar', 'Status', 'Tanggal', 'Views', 'Reach', 'Likes', 'Comments', 'Shares', 'Saves', 'ER (%)'];
         const rows = state.currentPosts.map(p => {
@@ -2707,23 +2678,23 @@
       });
 
       // AI Script Generator Events
-      document.getElementById('autofill-best-pillar-btn').addEventListener('click', (e) => {
+      on('autofill-best-pillar-btn', 'click', (e) => {
         const best = e.currentTarget.dataset.bestPillar;
-        const sgSelect = document.getElementById('sg-pillar');
-        if (best && Array.from(sgSelect.options).some(o => o.value === best)) {
+        const sgSelect = $('sg-pillar');
+        if (sgSelect && best && Array.from(sgSelect.options).some(o => o.value === best)) {
           sgSelect.value = best;
         }
         generateScriptContent();
         showToast(`Pilar "${best}" diterapkan ke generator!`, 'info');
       });
 
-      document.getElementById('script-gen-form').addEventListener('submit', (e) => {
+      on('script-gen-form', 'submit', (e) => {
         e.preventDefault();
         generateScriptContent();
         showToast('Struktur script berhasil dibuat!', 'success');
       });
 
-      document.getElementById('copy-script-btn').addEventListener('click', () => {
+      on('copy-script-btn', 'click', () => {
         if (!state.lastGeneratedScript) return;
         const tempArea = document.createElement('textarea');
         tempArea.value = state.lastGeneratedScript.scriptBody;
@@ -2738,7 +2709,7 @@
         document.body.removeChild(tempArea);
       });
 
-      document.getElementById('send-to-kanban-btn').addEventListener('click', async () => {
+      on('send-to-kanban-btn', 'click', async () => {
         if (!guardEditable()) return;
         if (!state.lastGeneratedScript) generateScriptContent();
         const draft = state.lastGeneratedScript;
@@ -2766,10 +2737,10 @@
       });
 
       // =========================================================================
-      // 9. BOOTSTRAP
+      // 10. BOOTSTRAP
       // =========================================================================
       renderAll();
-      initSupabaseAuth();
+      bindSupabaseAuthListener();
     })();
   </script>
 </body>

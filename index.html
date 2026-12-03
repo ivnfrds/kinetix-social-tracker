@@ -124,21 +124,28 @@
           </div>
           <div class="relative">
             <select id="workspace-select" class="w-full appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 pr-8 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition cursor-pointer">
-              <option value="portfolio">Portfolio Demo — NaturaSkin ID</option>
+              <option value="portfolio">Portfolio Demo — NaturaSkin ID (Read-Only)</option>
             </select>
-            <svg class="w-4 h-4 text-slate-500 absolute right-2.5 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </div>
-          <!-- Tombol Aksi Rename & Hapus Workspace -->
-          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-            <button id="open-rename-ws-btn" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
+
+          <!-- Tombol Aksi Rename, Pilar & Hapus Workspace -->
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <button id="open-rename-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
               <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
               <span>Rename</span>
             </button>
-            <button id="open-delete-ws-btn" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
+            <button id="open-pillars-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+              <span>Pilar</span>
+            </button>
+            <button id="open-delete-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
               <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
@@ -396,11 +403,13 @@
               </select>
               <select id="filter-pillar" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none">
                 <option value="ALL">Semua Pilar</option>
-                <option value="Edukasi">Edukasi</option>
-                <option value="Problem-Solution">Problem-Solution</option>
-                <option value="Product Demo">Product Demo</option>
-                <option value="Behind the Scenes">Behind the Scenes</option>
               </select>
+              <button id="planner-pillars-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                </svg>
+                <span>Atur Pilar</span>
+              </button>
             </div>
           </div>
 
@@ -876,6 +885,41 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 2D: PENGATURAN PILAR KONTEN ==================== -->
+  <div id="pillars-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Pengaturan Pilar Konten</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Workspace: <strong id="pillars-ws-name" class="text-slate-800"></strong></p>
+        </div>
+        <button id="close-pillars-modal-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="add-pillar-form" class="flex items-center gap-2">
+        <input id="new-pillar-input" type="text" required placeholder="Nama pilar baru (misal: Testimoni)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs font-bold shadow-xs shrink-0 cursor-pointer">
+          + Tambah
+        </button>
+      </form>
+
+      <div id="pillars-list-container" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <span class="text-[11px] text-slate-400">Minimal 1 pilar harus tersedia</span>
+        <button type="button" id="done-pillars-modal-btn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL 3: TAMBAH / EDIT KONTEN ==================== -->
   <div id="content-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4 fade-in max-h-[90vh] overflow-y-auto">
@@ -970,7 +1014,7 @@
       // 1. KONFIGURASI SUPABASE (TEMPEL PROJECT URL & ANON/PUBLISHABLE KEY KAMU)
       // =========================================================================
       const SUPABASE_URL = "https://qcmxmdfjshvkxvzvuulo.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_DWyO4AJ9bbylmHP1nnAndg_KQpTHyAL";
+      const SUPABASE_ANON_KEY = "sb_publishable_DWyO4AJ9bby1mHP1nnAndg_KQpTHyAL";
 
       // Inisialisasi Supabase Client secara aman tanpa error jika kunci belum ditempel
       let supabaseClient = null;
@@ -993,12 +1037,16 @@
       // =========================================================================
       // 2. PORTFOLIO LIVE DEMO DATA (READ-ONLY)
       // =========================================================================
+      const DEFAULT_PILLARS = ['Edukasi', 'Problem-Solution', 'Product Demo', 'Behind the Scenes'];
+      const PILLAR_DOT_COLORS = ['bg-emerald-500', 'bg-sky-500', 'bg-amber-400', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500'];
+
       const PORTFOLIO_DEMO_WORKSPACE = {
         id: 'portfolio',
         name: 'NaturaSkin ID',
         is_public_demo: true,
         target_ig_reach: 120000,
         target_tt_reach: 180000,
+        content_pillars: [...DEFAULT_PILLARS],
         posts: [
           {
             id: 'pf-1',
@@ -1180,6 +1228,87 @@
         return state.currentWorkspaceId === 'portfolio' || !state.user || !supabaseClient;
       }
 
+      function getActivePillars() {
+        const ws = getCurrentWorkspaceMeta();
+        if (ws && Array.isArray(ws.content_pillars) && ws.content_pillars.length > 0) {
+          return ws.content_pillars;
+        }
+        try {
+          const cached = localStorage.getItem('kinetix_pillars_' + state.currentWorkspaceId);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_e) {}
+        return [...DEFAULT_PILLARS];
+      }
+
+      function syncAllPillarSelects() {
+        const pillars = getActivePillars();
+
+        // 1. Filter Dropdown di Content Planner
+        const filterSelect = document.getElementById('filter-pillar');
+        if (filterSelect) {
+          const prevFilter = filterSelect.value;
+          filterSelect.innerHTML = `<option value="ALL">Semua Pilar</option>` +
+            pillars.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
+          filterSelect.value = pillars.includes(prevFilter) ? prevFilter : 'ALL';
+        }
+
+        // 2. Dropdown Modal Tambah / Edit Konten
+        const modalSelect = document.getElementById('modal-post-pillar');
+        if (modalSelect) {
+          const prevModal = modalSelect.value;
+          const modalOptions = [...pillars];
+          if (prevModal && !modalOptions.includes(prevModal)) {
+            modalOptions.push(prevModal);
+          }
+          modalSelect.innerHTML = modalOptions
+            .map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`)
+            .join('');
+          if (prevModal) modalSelect.value = prevModal;
+        }
+
+        // 3. Dropdown AI Script Generator
+        const sgSelect = document.getElementById('sg-pillar');
+        if (sgSelect) {
+          const prevSg = sgSelect.value;
+          sgSelect.innerHTML = pillars
+            .map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`)
+            .join('');
+          sgSelect.value = pillars.includes(prevSg) ? prevSg : pillars[0];
+        }
+      }
+
+      async function saveWorkspacePillars(newPillars) {
+        if (!guardEditable()) return false;
+        const wsId = state.currentWorkspaceId;
+        const wsIdx = state.cloudWorkspaces.findIndex(w => w.id === wsId);
+        if (wsIdx !== -1) {
+          state.cloudWorkspaces[wsIdx].content_pillars = newPillars;
+        }
+
+        try {
+          localStorage.setItem('kinetix_pillars_' + wsId, JSON.stringify(newPillars));
+        } catch (_e) {}
+
+        const { error } = await supabaseClient
+          .from('workspaces')
+          .update({ content_pillars: newPillars })
+          .eq('id', wsId);
+
+        if (error) {
+          showToast('Pilar disimpan di browser (jalankan SQL alter table di Supabase agar sinkron lintas perangkat).', 'warning');
+        } else {
+          showToast('Daftar pilar konten tersimpan ke Cloud!');
+        }
+
+        syncAllPillarSelects();
+        renderPillarsModalList();
+        renderAll();
+        return true;
+      }
+
       function guardEditable() {
         if (isReadOnlyMode()) {
           if (!state.user) {
@@ -1236,10 +1365,10 @@
             showToast('Gagal membuat workspace awal: ' + insertErr.message, 'error');
             return;
           }
-          state.cloudWorkspaces = inserted || [];
+          state.cloudWorkspaces = (inserted || []).map(ws => hydrateWorkspacePillars(ws));
           showToast('2 workspace awal berhasil dibuat otomatis!');
         } else {
-          state.cloudWorkspaces = existing;
+          state.cloudWorkspaces = existing.map(ws => hydrateWorkspacePillars(ws));
         }
 
         populateWorkspaceDropdown();
@@ -1247,6 +1376,22 @@
         if (state.cloudWorkspaces.length > 0 && state.currentWorkspaceId === 'portfolio') {
           await selectWorkspace(state.cloudWorkspaces[0].id);
         }
+      }
+
+      function hydrateWorkspacePillars(ws) {
+        if (Array.isArray(ws.content_pillars) && ws.content_pillars.length > 0) {
+          return ws;
+        }
+        try {
+          const cached = localStorage.getItem('kinetix_pillars_' + ws.id);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return { ...ws, content_pillars: parsed };
+            }
+          }
+        } catch (_e) {}
+        return { ...ws, content_pillars: [...DEFAULT_PILLARS] };
       }
 
       function populateWorkspaceDropdown() {
@@ -1741,7 +1886,9 @@
 
       function renderAnalytics() {
         const published = state.currentPosts.filter(p => p.status === 'Published');
-        const pillars = ['Edukasi', 'Problem-Solution', 'Product Demo', 'Behind the Scenes'];
+        const activePillars = getActivePillars();
+        const usedPillars = published.map(p => p.content_pillar).filter(Boolean);
+        const pillars = Array.from(new Set([...activePillars, ...usedPillars]));
 
         const pillarStats = pillars.map(pillar => {
           const items = published.filter(p => p.content_pillar === pillar);
@@ -1812,10 +1959,11 @@
 
       function renderStrategist() {
         const published = state.currentPosts.filter(p => p.status === 'Published');
-        let bestPillar = 'Problem-Solution';
+        const activePillars = getActivePillars();
+        let bestPillar = activePillars[0] || 'Problem-Solution';
         let bestER = 0;
 
-        ['Edukasi', 'Problem-Solution', 'Product Demo', 'Behind the Scenes'].forEach(pillar => {
+        activePillars.forEach(pillar => {
           const items = published.filter(p => p.content_pillar === pillar);
           if (items.length > 0) {
             const avg = items.reduce((s, p) => s + calculateER(p), 0) / items.length;
@@ -1881,6 +2029,7 @@
       }
 
       function renderAll() {
+        syncAllPillarSelects();
         renderStatusAndHeader();
         renderDashboard();
         renderPlanner();
@@ -1914,6 +2063,8 @@
         const readOnly = isReadOnlyMode();
         const modal = document.getElementById('content-modal');
         const deleteBtn = document.getElementById('delete-post-btn');
+        const activePillars = getActivePillars();
+        syncAllPillarSelects();
 
         if (post) {
           document.getElementById('modal-title').textContent = readOnly ? 'Detail Konten (Read-Only)' : 'Edit Konten';
@@ -1921,7 +2072,14 @@
           document.getElementById('modal-post-title').value = post.title;
           document.getElementById('modal-post-platform').value = post.platform;
           document.getElementById('modal-post-format').value = post.format;
-          document.getElementById('modal-post-pillar').value = post.content_pillar;
+          const pillarSelect = document.getElementById('modal-post-pillar');
+          if (post.content_pillar && !Array.from(pillarSelect.options).some(o => o.value === post.content_pillar)) {
+            const opt = document.createElement('option');
+            opt.value = post.content_pillar;
+            opt.textContent = post.content_pillar;
+            pillarSelect.appendChild(opt);
+          }
+          pillarSelect.value = post.content_pillar || activePillars[0];
           document.getElementById('modal-post-status').value = post.status;
           document.getElementById('modal-post-date').value = post.scheduled_date || '';
           document.getElementById('modal-post-script').value = post.script_body || '';
@@ -1933,7 +2091,7 @@
           document.getElementById('modal-post-title').value = '';
           document.getElementById('modal-post-platform').value = 'Instagram';
           document.getElementById('modal-post-format').value = 'Reels / Short Video';
-          document.getElementById('modal-post-pillar').value = 'Edukasi';
+          document.getElementById('modal-post-pillar').value = activePillars[0] || 'Edukasi';
           document.getElementById('modal-post-status').value = 'Ide';
           document.getElementById('modal-post-date').value = '2026-12-25';
           document.getElementById('modal-post-script').value = '';
@@ -2217,6 +2375,87 @@
         await selectWorkspace(nextWorkspaceId);
       });
 
+      // Content Pillars Manager Modal
+      function renderPillarsModalList() {
+        const pillars = getActivePillars();
+        const readOnly = isReadOnlyMode();
+        const listEl = document.getElementById('pillars-list-container');
+
+        listEl.innerHTML = pillars.map((pillar, idx) => {
+          const count = state.currentPosts.filter(p => p.content_pillar === pillar).length;
+          const dotColor = PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length];
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotColor}"></span>
+                <span class="text-xs font-bold text-slate-800 truncate">${escapeHTML(pillar)}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500 shrink-0">
+                  ${count} konten
+                </span>
+              </div>
+              ${readOnly ? '' : `
+                <button type="button" data-remove-pillar="${escapeHTML(pillar)}" class="remove-pillar-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0">
+                  Hapus
+                </button>
+              `}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openPillarsModal() {
+        const ws = getCurrentWorkspaceMeta();
+        document.getElementById('pillars-ws-name').textContent = ws.name;
+        document.getElementById('new-pillar-input').value = '';
+        renderPillarsModalList();
+        document.getElementById('pillars-modal').classList.remove('hidden');
+        document.getElementById('pillars-modal').classList.add('flex');
+      }
+
+      document.getElementById('open-pillars-ws-btn').addEventListener('click', openPillarsModal);
+      document.getElementById('planner-pillars-btn').addEventListener('click', openPillarsModal);
+
+      ['close-pillars-modal-btn', 'done-pillars-modal-btn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('pillars-modal').classList.add('hidden');
+          document.getElementById('pillars-modal').classList.remove('flex');
+        });
+      });
+
+      document.getElementById('add-pillar-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!guardEditable()) return;
+        const input = document.getElementById('new-pillar-input');
+        const val = input.value.trim();
+        if (!val) return;
+
+        const current = getActivePillars();
+        if (current.some(p => p.toLowerCase() === val.toLowerCase())) {
+          showToast(`Pilar "${val}" sudah ada di workspace ini.`, 'warning');
+          return;
+        }
+
+        const updated = [...current, val];
+        input.value = '';
+        await saveWorkspacePillars(updated);
+      });
+
+      document.getElementById('pillars-list-container').addEventListener('click', async (e) => {
+        const btn = e.target.closest('.remove-pillar-btn');
+        if (!btn) return;
+        if (!guardEditable()) return;
+
+        const targetPillar = btn.dataset.removePillar;
+        const current = getActivePillars();
+        if (current.length <= 1) {
+          showToast('Minimal harus menyisakan 1 pilar konten aktif.', 'warning');
+          return;
+        }
+
+        const updated = current.filter(p => p !== targetPillar);
+        await saveWorkspacePillars(updated);
+      });
+
       // Content Modal (Create / Update / Delete)
       document.getElementById('open-new-modal-btn').addEventListener('click', () => openContentModal(null));
       document.getElementById('close-modal-btn').addEventListener('click', closeContentModal);
@@ -2464,9 +2703,25 @@
       });
 
       document.getElementById('autofill-best-pillar-btn').addEventListener('click', () => {
-        document.getElementById('sg-pillar').value = 'Problem-Solution';
+        const published = state.currentPosts.filter(p => p.status === 'Published');
+        const activePillars = getActivePillars();
+        let bestPillar = activePillars[0] || 'Problem-Solution';
+        let bestER = 0;
+
+        activePillars.forEach(pillar => {
+          const items = published.filter(p => p.content_pillar === pillar);
+          if (items.length > 0) {
+            const avg = items.reduce((s, p) => s + calculateER(p), 0) / items.length;
+            if (avg > bestER) {
+              bestER = avg;
+              bestPillar = pillar;
+            }
+          }
+        });
+
+        document.getElementById('sg-pillar').value = bestPillar;
         generateScriptFromForm();
-        showToast('Pilar terbaik diterapkan ke form script.');
+        showToast(`Pilar terbaik "${bestPillar}" diterapkan ke form script.`);
       });
 
       document.getElementById('copy-script-btn').addEventListener('click', () => {

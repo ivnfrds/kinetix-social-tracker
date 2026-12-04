@@ -715,7 +715,7 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <form id="script-gen-form" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
-              <h3 class="text-base font-bold text-slate-900">Parameter Script Konten</h3>
+              <h3 class="text-base font-bold text-slate-900">Parameter Script & Caption</h3>
 
               <div>
                 <label for="sg-topic" class="block text-xs font-semibold text-slate-700 mb-1">Topik / Produk yang Dibahas</label>
@@ -724,11 +724,14 @@
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="sg-platform" class="block text-xs font-semibold text-slate-700 mb-1">Platform Target</label>
+                  <label for="sg-platform" class="block text-xs font-semibold text-slate-700 mb-1">Platform & Format Target</label>
                   <select id="sg-platform" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
-                    <option value="Instagram">Instagram Reels</option>
-                    <option value="TikTok">TikTok Video</option>
-                    <option value="YouTube">YouTube Shorts</option>
+                    <option value="Instagram|Reels / Short Video">Instagram Reels (Video)</option>
+                    <option value="Instagram|Carousel">Instagram Carousel</option>
+                    <option value="Instagram|Single Image">Instagram Single Image</option>
+                    <option value="TikTok|Reels / Short Video">TikTok Video</option>
+                    <option value="TikTok|Carousel">TikTok Carousel</option>
+                    <option value="YouTube|Reels / Short Video">YouTube Shorts (Video)</option>
                   </select>
                 </div>
                 <div>
@@ -761,8 +764,17 @@
                 </div>
               </div>
 
+              <div>
+                <label for="sg-caption-style" class="block text-xs font-semibold text-slate-700 mb-1">Gaya Penulisan Caption</label>
+                <select id="sg-caption-style" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none">
+                  <option value="storytelling">Storytelling & Edukatif (Micro-blog)</option>
+                  <option value="short">Pendek, Padat & Punchy</option>
+                  <option value="conversion">Soft-Selling + SEO Keyword & Hashtag</option>
+                </select>
+              </div>
+
               <button id="sg-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
-                Generate Struktur Script Siap Syuting (Gemini AI)
+                Generate Script & Caption (Gemini AI)
               </button>
             </form>
 
@@ -770,12 +782,15 @@
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div>
-                    <h3 class="text-base font-bold text-slate-900">Draft Script (Hook + Visual/Audio + CTA)</h3>
-                    <p class="text-xs text-slate-500">Siap dikirim langsung ke kolom Ide di Content Planner</p>
+                    <h3 class="text-base font-bold text-slate-900">Draft Script (Hook + Visual/Audio + CTA) & Caption</h3>
+                    <p class="text-xs text-slate-500">Siap disalin atau dikirim langsung ke kolom Ide di Content Planner</p>
                   </div>
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="copy-caption-btn" type="button" class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-semibold text-emerald-800 transition cursor-pointer">
+                      Salin Caption
+                    </button>
                     <button id="copy-script-btn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
-                      Salin Script
+                      Salin Semua
                     </button>
                     <button id="send-to-kanban-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-900 text-xs font-bold transition cursor-pointer">
                       + Simpan ke Papan Ide
@@ -2274,22 +2289,43 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
       // =========================================================================
       // 10. RENDER: AI SCRIPT GENERATOR
       // =========================================================================
+      function parseTargetPlatformFormat(rawVal) {
+        const parts = String(rawVal || 'Instagram|Reels / Short Video').split('|');
+        return {
+          platform: parts[0] || 'Instagram',
+          format: parts[1] || 'Reels / Short Video'
+        };
+      }
+
       function renderScriptOutput(scriptObj) {
         state.lastGeneratedScript = scriptObj;
         const box = $('script-output-box');
         if (!box) return;
 
+        const isCarousel = scriptObj.format === 'Carousel';
+        const isSingle = scriptObj.format === 'Single Image';
+        const hookLabel = isCarousel
+          ? '01 · Cover Slide Hook (Slide 1)'
+          : isSingle
+            ? '01 · Headline Utama Visual'
+            : '01 · Hook (0–3 Detik Pertama)';
+        const bodyLabel = isCarousel
+          ? '02 · Rincian Slide per Slide (Slide 2–6)'
+          : isSingle
+            ? '02 · Arahan Desain Visual & Komposisi'
+            : '02 · Isi & Visual / Audio Cues';
+
         box.innerHTML = `
           <div class="p-3.5 rounded-xl bg-slate-900 text-white space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-lime-400">01 · Hook (0–3 Detik Pertama)</span>
-              <span class="text-[10px] text-slate-400">${escapeHtml(scriptObj.platform)} · ${escapeHtml(scriptObj.pillar)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-lime-400">${hookLabel}</span>
+              <span class="text-[10px] text-slate-300 font-semibold">${escapeHtml(scriptObj.platform)} · ${escapeHtml(scriptObj.format)} · ${escapeHtml(scriptObj.pillar)}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold leading-snug">"${escapeHtml(scriptObj.hook)}"</p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">02 · Isi & Visual / Audio Cues</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">${bodyLabel}</span>
             <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(scriptObj.body)}</p>
           </div>
 
@@ -2297,27 +2333,67 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">03 · Call to Action (CTA)</span>
             <p class="text-xs font-bold text-emerald-950">"${escapeHtml(scriptObj.cta)}"</p>
           </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800">04 · Caption Siap Posting & Hashtag</span>
+              <span class="text-[10px] font-semibold text-amber-700">Siap copy-paste</span>
+            </div>
+            <p class="text-xs text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(scriptObj.caption || '')}</p>
+          </div>
         `;
       }
 
-      function buildFallbackScript(topic, platform, pillar, tone, goal) {
+      function buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle = 'storytelling') {
+        const isCarousel = format === 'Carousel';
+        const isSingle = format === 'Single Image';
+
         const hookMap = {
-          friendly: `Jujur, dulu aku sering salah kaprah soal ${topic} sampai akhirnya nemu cara ini...`,
-          expert: `Data menunjukkan 7 dari 10 orang masih keliru saat memilih ${topic}. Ini alasannya:`,
-          bold: `Stop buang uang untuk ${topic} kalau kamu belum tahu 1 aturan dasar ini!`
+          friendly: isCarousel
+            ? `Swipe sampai akhir kalau kamu sering bingung soal ${topic} →`
+            : isSingle
+              ? `Checklist Wajib Sebelum Pilih ${topic}`
+              : `Jujur, dulu aku sering salah kaprah soal ${topic} sampai akhirnya nemu cara ini...`,
+          expert: isCarousel
+            ? `3 Fakta Penting Tentang ${topic} yang Jarang Dibahas (Slide 1–5)`
+            : isSingle
+              ? `Panduan Singkat ${topic} Berbasis Data`
+              : `Data menunjukkan 7 dari 10 orang masih keliru saat memilih ${topic}. Ini alasannya:`,
+          bold: isCarousel
+            ? `Stop Lakukan Kesalahan Ini Saat Pakai ${topic}!`
+            : isSingle
+              ? `Jangan Beli ${topic} Sebelum Cek 3 Poin Ini`
+              : `Stop buang uang untuk ${topic} kalau kamu belum tahu 1 aturan dasar ini!`
         };
+
+        const bodyText = isCarousel
+          ? `• Slide 1 (Cover): Judul besar kontras tinggi + visual close-up ${topic}.\n• Slide 2 (Masalah): Jelaskan 1 kesalahan umum yang sering dialami audiens.\n• Slide 3–4 (Solusi & Bukti): Uraikan langkah praktis atau keunggulan utama ${topic} dengan poin singkat (maks. 25 kata/slide).\n• Slide 5 (Ringkasan): Infografis perbandingan singkat agar mudah di-save.`
+          : isSingle
+            ? `• Focal Point Visual: Foto produk/objek ${topic} dengan pencahayaan bersih & teks headline maksimal 6–8 kata di area atas.\n• Sub-info: Tambahkan 3 badge/ikon manfaat utama di bagian bawah visual.\n• Kontras Warna: Gunakan warna latar netral dengan aksen tegas agar terbaca jelas di layar ponsel.`
+            : `• Visual Scene 1 (03-08s): Close-up tekstur/demonstrasi nyata ${topic} di pencahayaan natural.\n• Visual Scene 2 (08-18s): Tampilkan perbandingan Before vs After atau 3 poin kunci di layar (teks besar, kontras tinggi).\n• Audio/Narasi: Jelaskan manfaat spesifik tanpa jargon rumit, fokus pada solusi masalah audiens.`;
+
         const ctaMap = {
-          saves: 'Save dulu video ini biar nggak lupa pas mau belanja, dan share ke temanmu!',
+          saves: 'Save dulu postingan ini biar nggak lupa pas butuh nanti, dan share ke temanmu!',
           awareness: 'Menurut kamu tim setuju atau punya pengalaman beda? Tulis di kolom komentar!',
           conversion: 'Cek detail lengkap & link produknya di keranjang/bio sekarang sebelum kehabisan batch minggu ini.'
         };
+
+        const tagSlug = topic.replace(/[^a-zA-Z0-9]/g, '').slice(0, 18) || 'TipsKonten';
+        const captionMap = {
+          storytelling: `Masih sering bingung gimana cara memaksimalkan ${topic} tanpa ribet?\n\nKuncinya ada di konsistensi dan memahami kebutuhan dasarnya dulu. Banyak orang langsung terburu-buru tanpa mengecek detail kecil yang justru paling ngaruh ke hasil akhirnya.\n\nSimpan postingan ini sebagai panduan cepat kapan pun kamu butuh referensi ulang!\n\n#${tagSlug} #TipsHarian #EdukasiKonten #RekomendasiProduk`,
+          short: `Biar nggak salah langkah lagi soal ${topic} ✨\n\nCek poin pentingnya di atas dan langsung praktikkan hari ini. Kamu tim yang sudah coba atau baru mau mulai? Komen di bawah!\n\n#${tagSlug} #TipsSingkat #ContentCreatorID`,
+          conversion: `Solusi praktis buat kamu yang lagi cari ${topic} dengan hasil maksimal tanpa drama.\n\n✅ Praktis dipakai sehari-hari\n✅ Terbukti membantu mengatasi masalah utama audiens\n✅ Stok batch minggu ini terbatas\n\nKlik link di bio / keranjang sekarang sebelum kehabisan!\n\n#${tagSlug} #RekomendasiTerbaik #WajibPunya`
+        };
+
         return {
           title: `[${pillar}] ${topic}`,
           platform,
+          format,
           pillar,
           hook: hookMap[tone] || hookMap.friendly,
-          body: `• Visual Scene 1 (03-08s): Close-up tekstur/demonstrasi nyata ${topic} di pencahayaan natural.\n• Visual Scene 2 (08-18s): Tampilkan perbandingan Before vs After atau 3 poin kunci di layar (teks besar, kontras tinggi).\n• Audio/Narasi: Jelaskan manfaat spesifik tanpa jargon rumit, fokus pada solusi masalah audiens.`,
-          cta: ctaMap[goal] || ctaMap.saves
+          body: bodyText,
+          cta: ctaMap[goal] || ctaMap.saves,
+          caption: captionMap[captionStyle] || captionMap.storytelling
         };
       }
 
@@ -2905,15 +2981,16 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
       on('script-gen-form', 'submit', async (e) => {
         e.preventDefault();
         const topic = $('sg-topic')?.value.trim() || 'Konten Edukasi Produk';
-        const platform = $('sg-platform')?.value || 'Instagram';
+        const { platform, format } = parseTargetPlatformFormat($('sg-platform')?.value);
         const pillar = $('sg-pillar')?.value || 'Problem-Solution';
         const tone = $('sg-tone')?.value || 'friendly';
         const goal = $('sg-goal')?.value || 'saves';
+        const captionStyle = $('sg-caption-style')?.value || 'storytelling';
 
         const submitBtn = $('sg-submit-btn');
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Menyusun Script dengan Gemini AI...';
+          submitBtn.textContent = 'Menyusun Script & Caption dengan Gemini AI...';
         }
 
         try {
@@ -2925,21 +3002,30 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
               .map(p => `${p.title} (${p.content_pillar}, ER ${calcER(p.metrics).toFixed(1)}%)`)
               .join('; ');
 
-            const prompt = `Kamu adalah Senior Social Media Strategist Indonesia. Buat struktur script video pendek siap syuting.
+            const formatInstruction = format === 'Carousel'
+              ? 'Format adalah CAROUSEL (multi-slide). Hook adalah headline Cover Slide 1, sedangkan body adalah rincian isi Slide 2 sampai Slide 5/6.'
+              : format === 'Single Image'
+                ? 'Format adalah SINGLE IMAGE (1 gambar statis/infografis). Hook adalah headline utama pada gambar, sedangkan body adalah arahan komposisi visual & elemen teks pada gambar.'
+                : 'Format adalah VIDEO PENDEK (Reels/TikTok/Shorts). Hook adalah kalimat 3 detik pertama, sedangkan body adalah rincian scene visual & narasi/audio.';
+
+            const prompt = `Kamu adalah Senior Social Media Strategist Indonesia. Buat struktur konten lengkap (Script/Konsep Visual + Caption siap posting).
 Parameter:
 - Topik/Produk: ${topic}
 - Platform: ${platform}
+- Format Konten: ${format} (${formatInstruction})
 - Content Pillar: ${pillar}
 - Gaya Bahasa: ${tone}
 - Tujuan CTA: ${goal}
+- Gaya Caption: ${captionStyle}
 - Konten terbaik akun sebelumnya: ${topPosts || 'Belum ada data historis'}
 
 Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
 {
   "title": "judul ide konten singkat & menarik",
-  "hook": "kalimat hook 3 detik pertama yang memancing berhenti scroll",
-  "body": "poin-poin isi & arahan visual/audio per scene",
-  "cta": "kalimat penutup / call-to-action sesuai tujuan"
+  "hook": "kalimat hook 3 detik pertama / cover slide / headline utama",
+  "body": "poin-poin isi & arahan visual/slide/audio",
+  "cta": "kalimat penutup / call-to-action sesuai tujuan",
+  "caption": "caption lengkap siap posting di ${platform} dengan paragraf rapi, spasi enak dibaca, dan 4-6 hashtag relevan di akhir"
 }`;
 
             const res = await callGeminiWithBackoff({
@@ -2951,44 +3037,56 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
             renderScriptOutput({
               title: parsed.title || `[${pillar}] ${topic}`,
               platform,
+              format,
               pillar,
               hook: parsed.hook || '',
               body: parsed.body || '',
-              cta: parsed.cta || ''
+              cta: parsed.cta || '',
+              caption: parsed.caption || ''
             });
-            showToast('Script berhasil disusun oleh Gemini AI!', 'success');
+            showToast('Script & Caption berhasil disusun oleh Gemini AI!', 'success');
           } else {
-            renderScriptOutput(buildFallbackScript(topic, platform, pillar, tone, goal));
-            showToast('Draft script disusun dari template strategis (isi Gemini Key untuk hasil AI dinamis).', 'success');
+            renderScriptOutput(buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle));
+            showToast('Draft script & caption disusun dari template strategis (isi Gemini Key untuk hasil AI dinamis).', 'success');
           }
         } catch (err) {
-          renderScriptOutput(buildFallbackScript(topic, platform, pillar, tone, goal));
+          renderScriptOutput(buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle));
           showToast(`Menggunakan template cadangan (${err.message})`, 'warning');
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Generate Struktur Script Siap Syuting (Gemini AI)';
+            submitBtn.textContent = 'Generate Script & Caption (Gemini AI)';
           }
         }
       });
 
-      on('copy-script-btn', 'click', () => {
-        const s = state.lastGeneratedScript;
-        if (!s) return;
-        const fullText = `JUDUL: ${s.title}\nPLATFORM: ${s.platform} (${s.pillar})\n\nHOOK (0-3s):\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}`;
+      function copyTextToClipboard(text, successMsg) {
         const ta = document.createElement('textarea');
-        ta.value = fullText;
+        ta.value = text;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Script berhasil disalin ke clipboard!', 'success');
+          showToast(successMsg, 'success');
         } catch (_e) {
           showToast('Gagal menyalin teks.', 'error');
         }
         document.body.removeChild(ta);
+      }
+
+      on('copy-caption-btn', 'click', () => {
+        const s = state.lastGeneratedScript;
+        if (!s || !s.caption) return;
+        copyTextToClipboard(s.caption, 'Caption siap posting berhasil disalin!');
+      });
+
+      on('copy-script-btn', 'click', () => {
+        const s = state.lastGeneratedScript;
+        if (!s) return;
+        const fullText = `JUDUL: ${s.title}\nPLATFORM & FORMAT: ${s.platform} — ${s.format} (${s.pillar})\n\nHOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}\n\nCAPTION:\n${s.caption || ''}`;
+        copyTextToClipboard(fullText, 'Seluruh script & caption berhasil disalin!');
       });
 
       on('send-to-kanban-btn', async () => {
@@ -3005,11 +3103,11 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
             workspace_id: state.currentWorkspaceId,
             title: s.title,
             platform: s.platform,
-            format: 'Reels / Short Video',
+            format: s.format || 'Reels / Short Video',
             content_pillar: s.pillar,
             status: 'Ide',
             scheduled_date: new Date().toISOString().slice(0, 10),
-            script_body: `HOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}`
+            script_body: `HOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}\n\nCAPTION:\n${s.caption || ''}`
           }]);
 
         if (error) {
@@ -3017,7 +3115,7 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
           return;
         }
 
-        showToast('Draft script masuk ke kolom "Ide" di Content Planner!', 'success');
+        showToast(`Draft (${s.format}) & caption masuk ke kolom "Ide" di Content Planner!`, 'success');
         await loadPostsForCurrentWorkspace();
         switchView('planner');
       });
@@ -3143,9 +3241,11 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
           buildFallbackScript(
             'Sunscreen Gel Ringan Tanpa Whitecast',
             'Instagram',
+            'Reels / Short Video',
             'Problem-Solution',
             'friendly',
-            'saves'
+            'saves',
+            'storytelling'
           )
         );
 

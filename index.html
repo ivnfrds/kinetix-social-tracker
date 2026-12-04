@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -30,7 +31,24 @@
       }
     };
   </script>
+  <script>
+    // Terapkan preferensi dark mode lebih awal untuk mencegah kedipan layar putih
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('kinetix_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_e) {
+        // abaikan jika storage dibatasi
+      }
+    })();
+  </script>
   <style>
+    html.dark {
+      color-scheme: dark;
+    }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -38,12 +56,21 @@
     ::-webkit-scrollbar-track {
       background: #f8fafc;
     }
+    html.dark ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
     }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
+    }
+    html.dark ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
     }
     .fade-in {
       animation: fadeIn 0.2s ease-out forwards;
@@ -56,181 +83,291 @@
       background-color: #ecfdf5;
       border-color: #10b981;
     }
+    html.dark .kanban-col.drag-over {
+      background-color: rgba(16, 185, 129, 0.14);
+      border-color: #10b981;
+    }
+
+    /* Dark Mode Adaptive Surfaces & Contrast */
+    html.dark body {
+      background-color: #090d16 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .bg-white {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/60,
+    html.dark .bg-slate-50\/80 {
+      background-color: #151f32 !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-100\/70 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155 !important;
+    }
+    html.dark aside .bg-slate-900,
+    html.dark main .bg-slate-900 {
+      background-color: #131c2e !important;
+      border: 1px solid #293548 !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300 {
+      border-color: #243044 !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #1e293b !important;
+    }
+    html.dark .text-slate-900:not(.bg-lime-400):not(.bg-lime-300):not(.bg-lime-300\/80):not(.bg-lime-300\/70):not(.bg-amber-500),
+    html.dark .text-slate-800:not(.bg-amber-100):not(.bg-emerald-100):not(.bg-sky-100):not(.bg-slate-200) {
+      color: #f1f5f9 !important;
+    }
+    html.dark .bg-lime-400 *,
+    html.dark .bg-lime-300 *,
+    html.dark .bg-lime-300\/80 *,
+    html.dark .bg-lime-300\/70 * {
+      color: #0f172a !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-50\/80:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-800:hover {
+      background-color: #1e293b !important;
+    }
+    html.dark .hover\:text-slate-900:hover,
+    html.dark .hover\:text-slate-700:hover {
+      color: #f8fafc !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+    }
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.18) !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .border-emerald-200 {
+      border-color: rgba(16, 185, 129, 0.32) !important;
+    }
+    html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+    }
+    html.dark .text-amber-800 {
+      color: #fcd34d !important;
+    }
+    html.dark .border-amber-200 {
+      border-color: rgba(245, 158, 11, 0.32) !important;
+    }
+    html.dark .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.18) !important;
+    }
+    html.dark .text-sky-800 {
+      color: #7dd3fc !important;
+    }
+    html.dark .bg-sky-50 {
+      background-color: rgba(14, 165, 233, 0.14) !important;
+    }
+    html.dark .text-sky-900 {
+      color: #bae6fd !important;
+    }
+    html.dark .border-sky-200 {
+      border-color: rgba(14, 165, 233, 0.3) !important;
+    }
+    html.dark .bg-pink-50 {
+      background-color: rgba(236, 72, 153, 0.16) !important;
+    }
+    html.dark .text-pink-700 {
+      color: #f9a8d4 !important;
+    }
+    html.dark .border-pink-200 {
+      border-color: rgba(236, 72, 153, 0.32) !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+    }
+    html.dark .text-rose-700 {
+      color: #fda4af !important;
+    }
+    html.dark .border-rose-200 {
+      border-color: rgba(244, 63, 94, 0.32) !important;
+    }
+    html.dark .bg-lime-100 {
+      background-color: rgba(163, 230, 53, 0.18) !important;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-lime-200 selection:text-slate-900">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-lime-200 selection:text-slate-900 transition-colors duration-200">
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
-  <!-- Main App Shell -->
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
   <div class="min-h-screen flex flex-col lg:flex-row">
-
-    <!-- Mobile Header -->
-    <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-base shadow-xs">
-          K
-        </div>
-        <div>
-          <span class="font-bold text-slate-900 tracking-tight text-base">Kinetix</span>
-          <span class="text-[10px] font-bold bg-lime-300/80 text-slate-900 px-1.5 py-0.5 rounded-md ml-1">SOCIAL</span>
-        </div>
-      </div>
-      <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Buka Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </header>
-
-    <!-- Sidebar Backdrop (Mobile) -->
-    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
-
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
-      <div class="overflow-y-auto">
-        <!-- Brand Logo -->
-        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-lg shadow-xs">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+      <div class="space-y-6 overflow-y-auto pr-1">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-base shadow-xs">
               K
             </div>
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="font-extrabold text-slate-900 tracking-tight text-lg leading-none">Kinetix</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider bg-lime-400 text-slate-900 px-1.5 py-0.5 rounded-md">Social</span>
+                <span class="font-extrabold text-slate-900 tracking-tight text-base">Kinetix</span>
+                <span class="text-[10px] font-bold bg-lime-300/80 text-slate-900 px-1.5 py-0.5 rounded-md">SOCIAL</span>
               </div>
-              <p class="text-[11px] text-slate-500 mt-1">Content & Metrics OS</p>
+              <p class="text-[11px] text-slate-400 font-medium">Strategic Content & AI Suite</p>
             </div>
           </div>
-          <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+          <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700" aria-label="Tutup Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <!-- Workspace Switcher Card -->
-        <div class="px-4 pt-4 pb-3 border-b border-slate-100 space-y-2">
-          <div class="flex items-center justify-between px-1">
-            <label for="workspace-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Workspace Aktif
-            </label>
-            <button id="open-ws-modal-btn" type="button" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+        <!-- Workspace Switcher -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Workspace Aktif</span>
+            <button id="new-workspace-btn" type="button" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 transition cursor-pointer">
               + Baru
             </button>
           </div>
-          <div class="relative">
-            <select id="workspace-select" class="w-full appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 pr-8 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition cursor-pointer">
-              <option value="portfolio">Portfolio Demo — NaturaSkin ID (Read-Only)</option>
-            </select>
-            <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
-
-          <!-- Action Buttons: Rename, Pilar, Hapus -->
+          <select id="workspace-select" aria-label="Pilih Workspace" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500 cursor-pointer">
+            <option value="portfolio">Portfolio Demo — NaturaSkin ID (Read-Only)</option>
+          </select>
           <div class="grid grid-cols-3 gap-1.5 pt-0.5">
-            <button id="open-rename-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              <span>Rename</span>
+            <button id="rename-workspace-btn" type="button" class="py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition cursor-pointer" title="Rename & Atur Target Workspace">
+              Rename
             </button>
-            <button id="open-pillars-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-              </svg>
-              <span>Pilar</span>
+            <button id="manage-pillars-btn" type="button" class="py-1.5 px-2 rounded-lg bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 border border-slate-200 text-[11px] font-semibold text-slate-700 transition cursor-pointer" title="Atur Pilar Konten">
+              Pilar
             </button>
-            <button id="open-delete-ws-btn" type="button" class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-              <span>Hapus</span>
+            <button id="delete-workspace-btn" type="button" class="py-1.5 px-2 rounded-lg bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 border border-slate-200 text-[11px] font-semibold text-slate-700 transition cursor-pointer" title="Hapus Workspace">
+              Hapus
             </button>
           </div>
         </div>
 
-        <!-- 4 Navigation Views -->
-        <nav class="px-4 py-4 space-y-1">
-          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Operasional Konten</p>
+        <!-- Primary Navigation -->
+        <nav class="space-y-4">
+          <div class="space-y-1">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Menu Utama</p>
+            <button type="button" data-view="planner" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 transition cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Content Planner</span>
+              </span>
+              <span id="nav-count-planner" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-emerald-700 shadow-2xs">9</span>
+            </button>
 
-          <button type="button" data-view="planner" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700 cursor-pointer">
-            <span class="flex items-center gap-3">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-              <span>Content Planner</span>
-            </span>
-            <span id="nav-count-planner" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">0</span>
-          </button>
+            <button type="button" data-view="extractor" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>AI Metrics Extractor</span>
+              </span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-lime-300 text-slate-900">AI</span>
+            </button>
+          </div>
 
-          <button type="button" data-view="extractor" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
-            <span class="flex items-center gap-3">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span>AI Metrics Extractor</span>
-            </span>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-lime-300/80 text-slate-900">AI</span>
-          </button>
+          <div class="space-y-1">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Insight & Strategi</p>
+            <button type="button" data-view="analytics" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span>Analytics & Report</span>
+              </span>
+            </button>
 
-          <p class="px-3 pt-4 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Evaluasi & Strategi</p>
-
-          <button type="button" data-view="analytics" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            <span>Analytics & Report</span>
-          </button>
-
-          <button type="button" data-view="ai-script" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span>AI Script Generator</span>
-          </button>
+            <button type="button" data-view="ai-script" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>AI Script Generator</span>
+              </span>
+            </button>
+          </div>
         </nav>
       </div>
 
       <!-- Cloud Status Card -->
-      <div class="p-4 border-t border-slate-100">
-        <div class="bg-slate-900 text-white rounded-2xl p-3.5">
-          <div class="flex items-center justify-between mb-1.5">
-            <span id="cloud-status-label" class="text-[11px] font-semibold text-amber-300 flex items-center gap-1.5">
-              <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span>Mode Portofolio</span>
-            </span>
-            <span class="text-[10px] text-slate-400">Supabase v2</span>
-          </div>
-          <p id="cloud-status-desc" class="text-[11px] text-slate-300 leading-relaxed">
-            Login sebagai pemilik untuk mengelola workspace cloud lintas perangkat.
-          </p>
+      <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-1.5 mt-4">
+        <div id="cloud-status-label" class="text-[11px] font-semibold text-amber-300 flex items-center gap-1.5">
+          <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>Mode Portofolio</span>
         </div>
+        <p id="cloud-status-desc" class="text-[11px] text-slate-300 leading-relaxed">
+          Login sebagai pemilik untuk mengelola workspace cloud lintas perangkat.
+        </p>
       </div>
     </aside>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 min-w-0 flex flex-col">
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- Mobile Header -->
+      <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-lime-400 font-extrabold text-xs">
+            K
+          </div>
+          <span class="font-bold text-slate-900 tracking-tight text-base">Kinetix</span>
+          <span class="text-[10px] font-bold bg-lime-300/80 text-slate-900 px-1.5 py-0.5 rounded-md">SOCIAL</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="mobile-theme-toggle-btn" type="button" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition cursor-pointer" aria-label="Ganti Tema Dark/Light" title="Ganti Tema">
+            <svg class="theme-icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <svg class="theme-icon-sun w-5 h-5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </button>
+          <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Buka Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </header>
 
       <!-- Top Context Bar -->
       <div class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 sticky top-0 z-20">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 id="topbar-title" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-              Halo, NaturaSkin ID
-            </h1>
-            <span id="readonly-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              <span>Mode Portofolio (Read-Only)</span>
+            <h1 id="topbar-title" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Halo, NaturaSkin ID</h1>
+            <span id="readonly-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              Portfolio Demo (Read-Only)
             </span>
-            <span id="editable-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Cloud Terhubung</span>
+            <span id="editable-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Cloud Sync Aktif
             </span>
           </div>
           <p id="topbar-subtitle" class="text-xs text-slate-500 mt-0.5">
@@ -239,6 +376,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button id="theme-toggle-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer" title="Ganti Tampilan Dark / Light Mode">
+            <svg class="theme-icon-moon w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <svg class="theme-icon-sun w-3.5 h-3.5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span id="theme-toggle-label">Dark</span>
+          </button>
           <button id="open-gemini-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer" title="Atur Gemini API Key">
             <span id="gemini-key-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span>Gemini AI</span>
@@ -1232,6 +1378,31 @@
         if (el) el.addEventListener(eventName, handler);
       }
 
+      function copyTextToClipboard(text) {
+        const str = String(text ?? '');
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = str;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, str.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) return true;
+        } catch (_e) {
+          // fallback below
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).catch(() => {});
+          return true;
+        }
+        return false;
+      }
+
       // =========================================================================
       // 2. KONFIGURASI SUPABASE & GEMINI AI
       // =========================================================================
@@ -1722,6 +1893,23 @@
       // =========================================================================
       let lastPlannerWorkspaceId = null;
 
+      function formatMonthKeyLabel(ymKey) {
+        if (!ymKey || ymKey === 'NO_DATE') return 'Tanpa Tanggal Jadwal';
+        const parts = ymKey.split('-');
+        const y = Number(parts[0]);
+        const mIdx = Number(parts[1]) - 1;
+        return `${MONTH_NAMES_ID[mIdx] || parts[1]} ${y}`;
+      }
+
+      function formatShortDayMonth(dateStr) {
+        if (!dateStr || dateStr.length < 10) return 'Tanpa tgl';
+        const parts = dateStr.split('-');
+        const day = parts[2];
+        const mIdx = Number(parts[1]) - 1;
+        const shortMonth = (MONTH_NAMES_ID[mIdx] || '').slice(0, 3);
+        return `${day} ${shortMonth}`;
+      }
+
       function syncPlannerMonthOptions() {
         const monthSel = $('filter-month');
         if (!monthSel) return;
@@ -1981,23 +2169,6 @@
       // 8. RENDER: AI METRICS EXTRACTOR
       // =========================================================================
       let lastExtractorWorkspaceId = null;
-
-      function formatMonthKeyLabel(ymKey) {
-        if (!ymKey || ymKey === 'NO_DATE') return 'Tanpa Tanggal Jadwal';
-        const parts = ymKey.split('-');
-        const y = Number(parts[0]);
-        const mIdx = Number(parts[1]) - 1;
-        return `${MONTH_NAMES_ID[mIdx] || parts[1]} ${y}`;
-      }
-
-      function formatShortDayMonth(dateStr) {
-        if (!dateStr || dateStr.length < 10) return 'Tanpa tgl';
-        const parts = dateStr.split('-');
-        const day = parts[2];
-        const mIdx = Number(parts[1]) - 1;
-        const shortMonth = (MONTH_NAMES_ID[mIdx] || '').slice(0, 3);
-        return `${day} ${shortMonth}`;
-      }
 
       function renderExtractorSelect(keepCurrentFilter = false) {
         const sel = $('ext-post-select');
@@ -2526,13 +2697,13 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
 
           <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
             <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">03 · Call to Action (CTA)</span>
-            <p class="text-xs font-bold text-emerald-950">"${escapeHtml(scriptObj.cta)}"</p>
+            <p class="text-xs font-bold text-emerald-950 dark:text-emerald-200">"${escapeHtml(scriptObj.cta)}"</p>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800">04 · Caption Siap Posting & Hashtag</span>
-              <span class="text-[10px] font-semibold text-amber-700">Siap copy-paste</span>
+              <span class="text-[10px] font-semibold text-amber-700 dark:text-amber-300">Siap copy-paste</span>
             </div>
             <p class="text-xs text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(scriptObj.caption || '')}</p>
           </div>
@@ -2593,7 +2764,58 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
       }
 
       // =========================================================================
-      // 11. MODALS: CONTENT, WORKSPACE, RENAME, DELETE, PILLARS
+      // 11. MASTER RENDER & VIEW SWITCHING
+      // =========================================================================
+      function renderAll() {
+        updateAuthUI();
+        syncPillarSelectOptions();
+        renderPlanner();
+        renderExtractorSelect(true);
+        renderAnalytics();
+      }
+
+      function switchView(viewName) {
+        state.currentView = viewName;
+        document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+        const target = $(`view-${viewName}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-view') === viewName;
+          btn.className = isMatch
+            ? 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 transition cursor-pointer'
+            : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer';
+        });
+
+        // Tutup mobile drawer otomatis saat memilih menu
+        const sidebar = $('sidebar');
+        if (sidebar) sidebar.classList.add('-translate-x-full');
+        toggleHidden('sidebar-backdrop', true);
+      }
+
+      function switchPlannerSubView(sub) {
+        state.plannerSubView = sub;
+        const isKanban = sub === 'kanban';
+        toggleHidden('planner-kanban-view', !isKanban);
+        toggleHidden('planner-calendar-view', isKanban);
+        toggleHidden('filter-month', !isKanban);
+
+        setClass(
+          'toggle-kanban-btn',
+          isKanban
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer'
+        );
+        setClass(
+          'toggle-calendar-btn',
+          !isKanban
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer'
+        );
+      }
+
+      // =========================================================================
+      // 12. MODAL & WORKSPACE MANAGEMENT HANDLERS
       // =========================================================================
       function openNewContentModal(presetDate = '') {
         if (isReadOnlyMode()) {
@@ -2601,38 +2823,37 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
           return;
         }
         syncPillarSelectOptions();
-        setText('modal-title', '+ Tambah Konten Baru');
+        setText('modal-title', 'Tambah Konten Baru');
         if ($('modal-post-id')) $('modal-post-id').value = '';
         if ($('modal-post-title')) $('modal-post-title').value = '';
         if ($('modal-post-platform')) $('modal-post-platform').value = 'Instagram';
         if ($('modal-post-format')) $('modal-post-format').value = 'Reels / Short Video';
         if ($('modal-post-status')) $('modal-post-status').value = 'Ide';
+
         let defaultDate = presetDate;
         if (!defaultDate) {
           const activeFilterMonth = $('filter-month')?.value || 'ALL';
-          const todayIso = new Date().toISOString().slice(0, 10);
-          if (/^\d{4}-\d{2}$/.test(activeFilterMonth) && !todayIso.startsWith(activeFilterMonth)) {
+          if (activeFilterMonth !== 'ALL' && activeFilterMonth !== 'NO_DATE') {
             defaultDate = `${activeFilterMonth}-01`;
           } else {
-            defaultDate = todayIso;
+            defaultDate = new Date().toISOString().slice(0, 10);
           }
         }
         if ($('modal-post-date')) $('modal-post-date').value = defaultDate;
         if ($('modal-post-script')) $('modal-post-script').value = '';
         toggleHidden('delete-post-btn', true);
-        toggleHidden('save-modal-btn', false);
         openModal('content-modal');
       }
 
       function openEditContentModal(post) {
         syncPillarSelectOptions();
         const isDemo = isReadOnlyMode();
-        setText('modal-title', isDemo ? 'Detail Konten (Mode Portofolio)' : 'Edit Konten');
+        setText('modal-title', isDemo ? 'Detail Konten (Read-Only)' : 'Edit Konten');
         if ($('modal-post-id')) $('modal-post-id').value = post.id;
         if ($('modal-post-title')) $('modal-post-title').value = post.title || '';
         if ($('modal-post-platform')) $('modal-post-platform').value = post.platform || 'Instagram';
         if ($('modal-post-format')) $('modal-post-format').value = post.format || 'Reels / Short Video';
-        if ($('modal-post-pillar')) $('modal-post-pillar').value = post.content_pillar || getActivePillars()[0];
+        if ($('modal-post-pillar')) $('modal-post-pillar').value = post.content_pillar || DEFAULT_PILLARS[0];
         if ($('modal-post-status')) $('modal-post-status').value = post.status || 'Ide';
         if ($('modal-post-date')) $('modal-post-date').value = post.scheduled_date || '';
         if ($('modal-post-script')) $('modal-post-script').value = post.script_body || '';
@@ -2642,99 +2863,84 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         openModal('content-modal');
       }
 
-      function renderPillarsModalList() {
+      function openRenameWorkspaceModal() {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik terlebih dahulu.', 'warning');
+          return;
+        }
+        const ws = getActiveWorkspace();
+        if ($('rename-ws-name')) $('rename-ws-name').value = ws.name || '';
+        if ($('rename-ws-ig-target')) $('rename-ws-ig-target').value = Number(ws.target_ig_reach) || 100000;
+        if ($('rename-ws-tt-target')) $('rename-ws-tt-target').value = Number(ws.target_tt_reach) || 150000;
+        if ($('rename-ws-yt-target')) $('rename-ws-yt-target').value = Number(ws.target_yt_views) || 50000;
+        openModal('rename-ws-modal');
+      }
+
+      function openPillarsModal() {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengatur pilar.', 'warning');
+          return;
+        }
         const ws = getActiveWorkspace();
         setText('pillars-ws-name', ws.name);
+        renderPillarsModalList();
+        openModal('pillars-modal');
+      }
+
+      function renderPillarsModalList() {
         const container = $('pillars-list-container');
         if (!container) return;
-
         const pillars = getActivePillars();
-        container.innerHTML = pillars.map((p, idx) => `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="flex items-center gap-2 text-xs font-bold text-slate-800">
-              <span class="w-2.5 h-2.5 rounded-full ${PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length]}"></span>
-              ${escapeHtml(p)}
-            </span>
-            <button type="button" data-remove-pillar="${escapeHtml(p)}" class="remove-pillar-btn text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-0.5 rounded-lg hover:bg-rose-50 transition cursor-pointer">
-              Hapus
-            </button>
-          </div>
-        `).join('');
+        container.innerHTML = pillars.map((pil, idx) => {
+          const dot = PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length];
+          const canDelete = pillars.length > 1;
+          return `
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="flex items-center gap-2 text-xs font-bold text-slate-800">
+                <span class="w-2.5 h-2.5 rounded-full ${dot}"></span>
+                ${escapeHtml(pil)}
+              </span>
+              ${canDelete
+                ? `<button type="button" data-del-pillar="${escapeHtml(pil)}" class="del-pillar-btn text-[11px] font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition cursor-pointer">Hapus</button>`
+                : `<span class="text-[10px] text-slate-400">Default</span>`}
+            </div>
+          `;
+        }).join('');
 
-        container.querySelectorAll('.remove-pillar-btn').forEach(btn => {
+        container.querySelectorAll('.del-pillar-btn').forEach(btn => {
           btn.addEventListener('click', async () => {
-            const target = btn.getAttribute('data-remove-pillar');
-            await updateWorkspacePillars(pillars.filter(item => item !== target));
+            const targetPillar = btn.getAttribute('data-del-pillar');
+            await updateWorkspacePillars(pillars.filter(p => p !== targetPillar));
           });
         });
       }
 
-      async function updateWorkspacePillars(nextPillars) {
-        if (isReadOnlyMode()) {
-          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengubah pilar.', 'warning');
-          return;
-        }
-        if (!Array.isArray(nextPillars) || nextPillars.length === 0) {
-          showToast('Minimal harus ada 1 pilar konten.', 'warning');
-          return;
-        }
-
+      async function updateWorkspacePillars(newPillars) {
+        if (isReadOnlyMode() || !Array.isArray(newPillars) || newPillars.length === 0) return;
         const ws = getActiveWorkspace();
-        ws.content_pillars = nextPillars;
-
+        ws.content_pillars = newPillars;
         try {
-          localStorage.setItem(STORAGE_PILLARS_PREFIX + ws.id, JSON.stringify(nextPillars));
+          localStorage.setItem(STORAGE_PILLARS_PREFIX + ws.id, JSON.stringify(newPillars));
         } catch (_e) {
-          // ignore storage error
+          // ignore storage limit
         }
 
-        if (supabaseClient && state.user) {
-          const { error } = await supabaseClient
+        if (supabaseClient) {
+          await supabaseClient
             .from('workspaces')
-            .update({ content_pillars: nextPillars })
+            .update({ content_pillars: newPillars })
             .eq('id', ws.id);
-          if (error) {
-            console.info('Fallback localStorage pilar aktif:', error.message);
-          }
         }
 
-        syncPillarSelectOptions();
         renderPillarsModalList();
-        renderAnalytics();
+        renderAll();
         showToast('Daftar pilar konten diperbarui!', 'success');
       }
 
       // =========================================================================
-      // 12. MASTER RENDER & NAVIGATION
+      // 13. EVENT LISTENERS REGISTRATION
       // =========================================================================
-      function renderAll() {
-        updateAuthUI();
-        syncPillarSelectOptions();
-        renderPlanner();
-        renderExtractorSelect();
-        renderAnalytics();
-      }
-
-      function switchView(viewName) {
-        state.currentView = viewName;
-        document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
-        toggleHidden(`view-${viewName}`, false);
-
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          const isMatch = btn.getAttribute('data-view') === viewName;
-          btn.className = isMatch
-            ? 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700 cursor-pointer'
-            : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer';
-        });
-
-        const sidebar = $('sidebar');
-        if (sidebar) sidebar.classList.add('-translate-x-full');
-        toggleHidden('sidebar-backdrop', true);
-      }
-
-      // =========================================================================
-      // 13. EVENT LISTENERS
-      // =========================================================================
+      // Mobile sidebar toggle
       on('mobile-menu-btn', 'click', () => {
         const sidebar = $('sidebar');
         if (sidebar) sidebar.classList.remove('-translate-x-full');
@@ -2751,6 +2957,7 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         toggleHidden('sidebar-backdrop', true);
       });
 
+      // Sidebar Navigation Buttons
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const v = btn.getAttribute('data-view');
@@ -2758,33 +2965,161 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         });
       });
 
+      // Workspace Switcher
       on('workspace-select', 'change', async (e) => {
         state.currentWorkspaceId = e.target.value;
         await loadPostsForCurrentWorkspace();
       });
 
-      on('toggle-kanban-btn', 'click', () => {
-        state.plannerSubView = 'kanban';
-        setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
-        setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
-        toggleHidden('filter-month', false);
-        toggleHidden('planner-kanban-view', false);
-        toggleHidden('planner-calendar-view', true);
+      // Workspace Management Modals
+      on('new-workspace-btn', 'click', () => {
+        if (isReadOnlyMode()) {
+          showToast('Silakan Login Pemilik terlebih dahulu untuk membuat workspace cloud.', 'warning');
+          openModal('login-modal');
+          return;
+        }
+        openModal('workspace-modal');
+      });
+      on('close-ws-modal-btn', 'click', () => closeModal('workspace-modal'));
+      on('cancel-ws-modal-btn', 'click', () => closeModal('workspace-modal'));
+
+      on('workspace-form', 'submit', async (e) => {
+        e.preventDefault();
+        if (isReadOnlyMode() || !supabaseClient) return;
+        const name = ($('ws-name')?.value || '').trim();
+        const igTarget = Number($('ws-ig-target')?.value) || 100000;
+        const ttTarget = Number($('ws-tt-target')?.value) || 150000;
+        const ytTarget = Number($('ws-yt-target')?.value) || 50000;
+        if (!name) return;
+
+        const { data, error } = await supabaseClient
+          .from('workspaces')
+          .insert([{ owner_id: state.user.id, name, target_ig_reach: igTarget, target_tt_reach: ttTarget }])
+          .select()
+          .single();
+
+        if (error) {
+          showToast(`Gagal membuat workspace: ${error.message}`, 'error');
+          return;
+        }
+
+        if (data) {
+          data.target_yt_views = ytTarget;
+          try {
+            localStorage.setItem(STORAGE_YT_TARGET_PREFIX + data.id, String(ytTarget));
+          } catch (_e) {
+            // ignore
+          }
+          state.cloudWorkspaces.push(data);
+          state.currentWorkspaceId = data.id;
+          if ($('ws-name')) $('ws-name').value = '';
+          closeModal('workspace-modal');
+          await loadPostsForCurrentWorkspace();
+          showToast(`Workspace "${name}" berhasil dibuat!`, 'success');
+        }
       });
 
-      on('toggle-calendar-btn', 'click', () => {
-        state.plannerSubView = 'calendar';
-        setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
-        setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
-        toggleHidden('filter-month', true);
-        toggleHidden('planner-kanban-view', true);
-        toggleHidden('planner-calendar-view', false);
-        renderCalendar();
+      on('rename-workspace-btn', 'click', openRenameWorkspaceModal);
+      on('goal-health-edit-target-btn', 'click', openRenameWorkspaceModal);
+      on('close-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
+      on('cancel-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
+
+      on('rename-ws-form', 'submit', async (e) => {
+        e.preventDefault();
+        if (isReadOnlyMode() || !supabaseClient) return;
+        const ws = getActiveWorkspace();
+        const newName = ($('rename-ws-name')?.value || '').trim();
+        const igTarget = Number($('rename-ws-ig-target')?.value) || 100000;
+        const ttTarget = Number($('rename-ws-tt-target')?.value) || 150000;
+        const ytTarget = Number($('rename-ws-yt-target')?.value) || 50000;
+        if (!newName) return;
+
+        const { error } = await supabaseClient
+          .from('workspaces')
+          .update({ name: newName, target_ig_reach: igTarget, target_tt_reach: ttTarget })
+          .eq('id', ws.id);
+
+        if (error) {
+          showToast(`Gagal memperbarui workspace: ${error.message}`, 'error');
+          return;
+        }
+
+        ws.name = newName;
+        ws.target_ig_reach = igTarget;
+        ws.target_tt_reach = ttTarget;
+        ws.target_yt_views = ytTarget;
+        try {
+          localStorage.setItem(STORAGE_YT_TARGET_PREFIX + ws.id, String(ytTarget));
+        } catch (_e) {
+          // ignore
+        }
+
+        closeModal('rename-ws-modal');
+        renderAll();
+        showToast('Nama & target workspace berhasil disimpan!', 'success');
       });
 
-      on('filter-month', 'change', renderPlanner);
-      on('filter-platform', 'change', renderPlanner);
-      on('filter-pillar', 'change', renderPlanner);
+      on('delete-workspace-btn', 'click', () => {
+        if (isReadOnlyMode()) {
+          showToast('Workspace Portofolio Demo tidak dapat dihapus.', 'warning');
+          return;
+        }
+        if (state.cloudWorkspaces.length <= 1) {
+          showToast('Minimal 1 workspace aktif harus dipertahankan.', 'warning');
+          return;
+        }
+        const ws = getActiveWorkspace();
+        setText('delete-ws-target-name', ws.name);
+        openModal('delete-ws-modal');
+      });
+      on('close-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
+      on('cancel-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
+      on('confirm-delete-ws-btn', 'click', async () => {
+        if (isReadOnlyMode() || !supabaseClient) return;
+        const ws = getActiveWorkspace();
+        const { error } = await supabaseClient
+          .from('workspaces')
+          .delete()
+          .eq('id', ws.id);
+
+        if (error) {
+          showToast(`Gagal menghapus workspace: ${error.message}`, 'error');
+          return;
+        }
+
+        state.cloudWorkspaces = state.cloudWorkspaces.filter(w => w.id !== ws.id);
+        state.currentWorkspaceId = state.cloudWorkspaces[0]?.id || 'portfolio';
+        closeModal('delete-ws-modal');
+        await loadPostsForCurrentWorkspace();
+        showToast(`Workspace "${ws.name}" dihapus.`, 'success');
+      });
+
+      // Pillars Management
+      on('manage-pillars-btn', 'click', openPillarsModal);
+      on('planner-pillars-btn', 'click', openPillarsModal);
+      on('close-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
+      on('done-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
+
+      on('add-pillar-form', 'submit', async (e) => {
+        e.preventDefault();
+        const input = $('new-pillar-input');
+        const val = (input?.value || '').trim();
+        if (!val) return;
+        const current = getActivePillars();
+        if (current.some(p => p.toLowerCase() === val.toLowerCase())) {
+          showToast('Nama pilar tersebut sudah ada.', 'warning');
+          return;
+        }
+        if (input) input.value = '';
+        await updateWorkspacePillars([...current, val]);
+      });
+
+      // Content Planner Toolbar & Calendar Controls
+      on('toggle-kanban-btn', 'click', () => switchPlannerSubView('kanban'));
+      on('toggle-calendar-btn', 'click', () => switchPlannerSubView('calendar'));
+      on('filter-month', 'change', () => renderKanban());
+      on('filter-platform', 'change', () => { renderKanban(); renderCalendar(); });
+      on('filter-pillar', 'change', () => { renderKanban(); renderCalendar(); });
 
       on('cal-prev-btn', 'click', () => {
         state.calendarMonth -= 1;
@@ -2817,26 +3152,27 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         renderCalendar();
       });
 
+      // Content Modal (Create / Edit / Delete)
       on('open-new-modal-btn', 'click', () => openNewContentModal());
       on('close-modal-btn', 'click', () => closeModal('content-modal'));
       on('cancel-modal-btn', 'click', () => closeModal('content-modal'));
 
       on('content-modal-form', 'submit', async (e) => {
         e.preventDefault();
-        if (isReadOnlyMode()) {
+        if (isReadOnlyMode() || !supabaseClient) {
           showToast('Mode Portofolio bersifat Read-Only.', 'warning');
           return;
         }
-        const postId = $('modal-post-id')?.value || '';
+        const postId = ($('modal-post-id')?.value || '').trim();
         const payload = {
           workspace_id: state.currentWorkspaceId,
-          title: $('modal-post-title')?.value.trim(),
-          platform: $('modal-post-platform')?.value,
-          format: $('modal-post-format')?.value,
-          content_pillar: $('modal-post-pillar')?.value,
-          status: $('modal-post-status')?.value,
+          title: ($('modal-post-title')?.value || '').trim(),
+          platform: $('modal-post-platform')?.value || 'Instagram',
+          format: $('modal-post-format')?.value || 'Reels / Short Video',
+          content_pillar: $('modal-post-pillar')?.value || DEFAULT_PILLARS[0],
+          status: $('modal-post-status')?.value || 'Ide',
           scheduled_date: $('modal-post-date')?.value || null,
-          script_body: $('modal-post-script')?.value || ''
+          script_body: ($('modal-post-script')?.value || '').trim()
         };
 
         if (!payload.title) return;
@@ -2847,19 +3183,19 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
             .update(payload)
             .eq('id', postId);
           if (error) {
-            showToast(`Gagal memperbarui konten: ${error.message}`, 'error');
+            showToast(`Gagal menyimpan perubahan: ${error.message}`, 'error');
             return;
           }
-          showToast('Konten diperbarui!', 'success');
+          showToast('Perubahan konten tersimpan!', 'success');
         } else {
           const { error } = await supabaseClient
             .from('content_posts')
             .insert([payload]);
           if (error) {
-            showToast(`Gagal menyimpan konten: ${error.message}`, 'error');
+            showToast(`Gagal menambah konten: ${error.message}`, 'error');
             return;
           }
-          showToast('Konten baru ditambahkan ke Cloud!', 'success');
+          showToast('Konten baru ditambahkan ke jadwal!', 'success');
         }
 
         closeModal('content-modal');
@@ -2867,8 +3203,8 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
       });
 
       on('delete-post-btn', 'click', async () => {
-        if (isReadOnlyMode()) return;
-        const postId = $('modal-post-id')?.value || '';
+        if (isReadOnlyMode() || !supabaseClient) return;
+        const postId = ($('modal-post-id')?.value || '').trim();
         if (!postId) return;
         const { error } = await supabaseClient
           .from('content_posts')
@@ -2879,195 +3215,31 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
           return;
         }
         closeModal('content-modal');
-        showToast('Konten dihapus dari workspace.', 'success');
         await loadPostsForCurrentWorkspace();
-      });
-
-      // Workspace Create, Rename & Goal Health Targets
-      on('open-ws-modal-btn', 'click', () => {
-        if (!state.user) {
-          showToast('Silakan Login Pemilik terlebih dahulu untuk membuat workspace cloud.', 'warning');
-          openModal('login-modal');
-          return;
-        }
-        openModal('workspace-modal');
-      });
-      on('close-ws-modal-btn', 'click', () => closeModal('workspace-modal'));
-      on('cancel-ws-modal-btn', 'click', () => closeModal('workspace-modal'));
-
-      on('workspace-form', 'submit', async (e) => {
-        e.preventDefault();
-        if (!state.user || !supabaseClient) return;
-        const name = $('ws-name')?.value.trim();
-        const igTarget = Number($('ws-ig-target')?.value) || 100000;
-        const ttTarget = Number($('ws-tt-target')?.value) || 150000;
-        const ytTarget = Number($('ws-yt-target')?.value) || 50000;
-        if (!name) return;
-
-        const { data, error } = await supabaseClient
-          .from('workspaces')
-          .insert([{ owner_id: state.user.id, name, target_ig_reach: igTarget, target_tt_reach: ttTarget }])
-          .select()
-          .single();
-
-        if (error) {
-          showToast(`Gagal membuat workspace: ${error.message}`, 'error');
-          return;
-        }
-
-        data.target_yt_views = ytTarget;
-        try {
-          localStorage.setItem(STORAGE_YT_TARGET_PREFIX + data.id, String(ytTarget));
-        } catch (_e) {
-          // ignore storage error
-        }
-
-        state.cloudWorkspaces.push(data);
-        state.currentWorkspaceId = data.id;
-        closeModal('workspace-modal');
-        if ($('ws-name')) $('ws-name').value = '';
-        showToast(`Workspace "${name}" berhasil dibuat!`, 'success');
-        await loadPostsForCurrentWorkspace();
-      });
-
-      function handleOpenWorkspaceTargetModal(focusTarget = false) {
-        if (isReadOnlyMode()) {
-          showToast('Workspace Portfolio Demo bersifat Read-Only. Login Pemilik untuk mengubah target.', 'warning');
-          return;
-        }
-        const ws = getActiveWorkspace();
-        if ($('rename-ws-name')) $('rename-ws-name').value = ws.name;
-        if ($('rename-ws-ig-target')) $('rename-ws-ig-target').value = ws.target_ig_reach || 100000;
-        if ($('rename-ws-tt-target')) $('rename-ws-tt-target').value = ws.target_tt_reach || 150000;
-        if ($('rename-ws-yt-target')) $('rename-ws-yt-target').value = ws.target_yt_views || 50000;
-        openModal('rename-ws-modal');
-        if (focusTarget && $('rename-ws-ig-target')) {
-          setTimeout(() => $('rename-ws-ig-target').focus(), 50);
-        }
-      }
-
-      on('open-rename-ws-btn', 'click', () => handleOpenWorkspaceTargetModal(false));
-      on('goal-health-edit-target-btn', 'click', () => handleOpenWorkspaceTargetModal(true));
-      on('close-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
-      on('cancel-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
-
-      on('rename-ws-form', 'submit', async (e) => {
-        e.preventDefault();
-        if (isReadOnlyMode() || !supabaseClient) return;
-        const ws = getActiveWorkspace();
-        const newName = $('rename-ws-name')?.value.trim();
-        const newIg = Number($('rename-ws-ig-target')?.value) || 100000;
-        const newTt = Number($('rename-ws-tt-target')?.value) || 150000;
-        const newYt = Number($('rename-ws-yt-target')?.value) || 50000;
-        if (!newName) return;
-
-        const { error } = await supabaseClient
-          .from('workspaces')
-          .update({ name: newName, target_ig_reach: newIg, target_tt_reach: newTt })
-          .eq('id', ws.id);
-
-        if (error) {
-          showToast(`Gagal memperbarui workspace: ${error.message}`, 'error');
-          return;
-        }
-
-        ws.name = newName;
-        ws.target_ig_reach = newIg;
-        ws.target_tt_reach = newTt;
-        ws.target_yt_views = newYt;
-        try {
-          localStorage.setItem(STORAGE_YT_TARGET_PREFIX + ws.id, String(newYt));
-        } catch (_e) {
-          // ignore storage error
-        }
-        closeModal('rename-ws-modal');
-        renderAll();
-        showToast('Target Goal Health & workspace berhasil diperbarui!', 'success');
-      });
-
-      on('open-delete-ws-btn', 'click', () => {
-        if (isReadOnlyMode()) {
-          showToast('Workspace Portfolio Demo tidak dapat dihapus.', 'warning');
-          return;
-        }
-        if (state.cloudWorkspaces.length <= 1) {
-          showToast('Minimal 1 workspace cloud harus tetap tersedia.', 'warning');
-          return;
-        }
-        const ws = getActiveWorkspace();
-        setText('delete-ws-target-name', ws.name);
-        openModal('delete-ws-modal');
-      });
-      on('close-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
-      on('cancel-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
-
-      on('confirm-delete-ws-btn', 'click', async () => {
-        if (isReadOnlyMode() || !supabaseClient) return;
-        const ws = getActiveWorkspace();
-        const { error } = await supabaseClient
-          .from('workspaces')
-          .delete()
-          .eq('id', ws.id);
-
-        if (error) {
-          showToast(`Gagal menghapus workspace: ${error.message}`, 'error');
-          return;
-        }
-
-        state.cloudWorkspaces = state.cloudWorkspaces.filter(w => w.id !== ws.id);
-        state.currentWorkspaceId = state.cloudWorkspaces[0]?.id || 'portfolio';
-        closeModal('delete-ws-modal');
-        showToast(`Workspace "${ws.name}" dihapus.`, 'success');
-        await loadPostsForCurrentWorkspace();
-      });
-
-      function handleOpenPillarsModal() {
-        if (isReadOnlyMode()) {
-          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengatur pilar.', 'warning');
-          return;
-        }
-        renderPillarsModalList();
-        openModal('pillars-modal');
-      }
-      on('open-pillars-ws-btn', 'click', handleOpenPillarsModal);
-      on('planner-pillars-btn', 'click', handleOpenPillarsModal);
-      on('close-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
-      on('done-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
-
-      on('add-pillar-form', 'submit', async (e) => {
-        e.preventDefault();
-        const input = $('new-pillar-input');
-        const val = input?.value.trim();
-        if (!val) return;
-        const current = getActivePillars();
-        if (current.some(p => p.toLowerCase() === val.toLowerCase())) {
-          showToast('Nama pilar tersebut sudah ada.', 'warning');
-          return;
-        }
-        input.value = '';
-        await updateWorkspacePillars([...current, val]);
+        showToast('Konten berhasil dihapus.', 'success');
       });
 
       // AI Metrics Extractor Events
-      document.querySelectorAll('.ext-num-input').forEach(inp => {
-        inp.addEventListener('input', updateExtractorERPreview);
+      on('media-upload-input', 'change', (e) => {
+        const file = e.target?.files?.[0];
+        if (file) handleMediaUploadForExtraction(file);
       });
-      on('ext-filter-month', 'change', () => renderExtractorSelect(true));
-      on('ext-filter-platform', 'change', () => renderExtractorSelect(true));
       on('sim-ig-btn', 'click', () => runSimulatedScan('Instagram'));
       on('sim-tt-btn', 'click', () => runSimulatedScan('TikTok'));
-      on('media-upload-input', 'change', (e) => {
-        const file = e.target.files?.[0];
-        if (file) handleMediaUploadForExtraction(file);
+      on('ext-filter-month', 'change', () => renderExtractorSelect(true));
+      on('ext-filter-platform', 'change', () => renderExtractorSelect(true));
+
+      document.querySelectorAll('.ext-num-input').forEach(inp => {
+        inp.addEventListener('input', updateExtractorERPreview);
       });
 
       on('extractor-form', 'submit', async (e) => {
         e.preventDefault();
-        if (isReadOnlyMode()) {
-          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk menyimpan metrik.', 'warning');
+        if (isReadOnlyMode() || !supabaseClient) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk menyimpan metrik ke Supabase.', 'warning');
           return;
         }
-        const postId = $('ext-post-select')?.value;
+        const postId = ($('ext-post-select')?.value || '').trim();
         if (!postId) {
           showToast('Pilih konten target terlebih dahulu.', 'warning');
           return;
@@ -3080,15 +3252,16 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
           likes: Number($('ext-likes')?.value) || 0,
           comments: Number($('ext-comments')?.value) || 0,
           shares: Number($('ext-shares')?.value) || 0,
-          saves: Number($('ext-saves')?.value) || 0
+          saves: Number($('ext-saves')?.value) || 0,
+          extracted_at: new Date().toISOString()
         };
 
-        const { error } = await supabaseClient
+        const { error: mErr } = await supabaseClient
           .from('post_metrics')
           .upsert([metricsPayload], { onConflict: 'post_id' });
 
-        if (error) {
-          showToast(`Gagal menyimpan metrik: ${error.message}`, 'error');
+        if (mErr) {
+          showToast(`Gagal menyimpan metrik: ${mErr.message}`, 'error');
           return;
         }
 
@@ -3099,11 +3272,11 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
             .eq('id', postId);
         }
 
-        showToast('Metrik berhasil disimpan & disinkronkan ke Analytics!', 'success');
         await loadPostsForCurrentWorkspace();
+        showToast('Metrik performa berhasil disimpan ke cloud!', 'success');
       });
 
-      // Analytics Period Filter Events
+      // Analytics Period Filter & CSV Export
       on('analytics-period-mode', 'change', (e) => {
         state.analyticsPeriodMode = e.target.value;
         renderAnalytics();
@@ -3147,137 +3320,129 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         renderAnalytics();
       });
 
-      // Export CSV Report (Mengikuti Periode Terpilih)
       on('export-csv-btn', 'click', () => {
+        const posts = getAnalyticsFilteredPosts();
+        if (posts.length === 0) {
+          showToast('Tidak ada data konten pada periode ini untuk diekspor.', 'warning');
+          return;
+        }
         const ws = getActiveWorkspace();
-        const filteredPosts = getAnalyticsFilteredPosts();
-        const periodSlug = getAnalyticsPeriodLabel().replace(/[^a-zA-Z0-9]+/g, '-');
-        const headers = ['Judul Konten', 'Platform', 'Format', 'Pilar', 'Status', 'Tanggal', 'Views', 'Reach', 'Likes', 'Comments', 'Shares', 'Saves', 'ER (%)'];
-        const rows = filteredPosts.map(p => {
+        const headers = ['Tanggal', 'Platform', 'Format', 'Pilar', 'Judul', 'Status', 'Views', 'Reach', 'Likes', 'Comments', 'Shares', 'Saves', 'ER%'];
+        const rows = posts.map(p => {
           const m = p.metrics || {};
+          const er = calcER(p.metrics).toFixed(2);
           return [
-            `"${(p.title || '').replace(/"/g, '""')}"`,
-            p.platform,
-            p.format,
-            `"${(p.content_pillar || '').replace(/"/g, '""')}"`,
-            p.status,
             p.scheduled_date || '',
+            p.platform || '',
+            p.format || '',
+            p.content_pillar || '',
+            `"${String(p.title || '').replace(/"/g, '""')}"`,
+            p.status || '',
             m.views || 0,
             m.reach || 0,
             m.likes || 0,
             m.comments || 0,
             m.shares || 0,
             m.saves || 0,
-            calcER(p.metrics).toFixed(2)
+            er
           ].join(',');
         });
 
-        const csvContent = [headers.join(','), ...rows].join('\n');
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
+        const safeName = ws.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         link.href = url;
-        link.download = `Laporan-Performa-${ws.name.replace(/\s+/g, '-')}-${periodSlug}.csv`;
+        link.download = `laporan-${safeName}-${getAnalyticsPeriodLabel().replace(/\s+/g, '_')}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast(`Laporan CSV (${getAnalyticsPeriodLabel()}) berhasil diunduh!`, 'success');
+        showToast('Laporan performa (.CSV) berhasil diunduh!', 'success');
       });
 
       // AI Script Generator Events
       on('autofill-best-pillar-btn', 'click', () => {
         const pillars = getActivePillars();
-        let best = pillars[0] || 'Problem-Solution';
-        let bestER = -1;
-        pillars.forEach(name => {
-          const measured = state.currentPosts.filter(p => p.content_pillar === name && p.metrics && Number(p.metrics.reach) > 0);
-          if (measured.length > 0) {
-            const avg = measured.reduce((s, p) => s + calcER(p.metrics), 0) / measured.length;
-            if (avg > bestER) {
-              bestER = avg;
-              best = name;
-            }
-          }
-        });
-        if ($('sg-pillar')) $('sg-pillar').value = best;
-        showToast(`Pilar "${best}" diterapkan ke formulir script!`, 'success');
+        const best = pillars
+          .map(name => {
+            const measured = state.currentPosts.filter(p => p.content_pillar === name && p.metrics && Number(p.metrics.reach) > 0);
+            const avg = measured.length > 0 ? measured.reduce((s, p) => s + calcER(p.metrics), 0) / measured.length : 0;
+            return { name, avg };
+          })
+          .sort((a, b) => b.avg - a.avg)[0];
+
+        if (best && $('sg-pillar')) {
+          $('sg-pillar').value = best.name;
+          showToast(`Pilar "${best.name}" diterapkan ke parameter script.`, 'success');
+        }
       });
 
       on('script-gen-form', 'submit', async (e) => {
         e.preventDefault();
-        const topic = $('sg-topic')?.value.trim() || 'Konten Edukasi Produk';
+        const topic = ($('sg-topic')?.value || '').trim();
         const { platform, format } = parseTargetPlatformFormat($('sg-platform')?.value);
-        const pillar = $('sg-pillar')?.value || 'Problem-Solution';
+        const pillar = $('sg-pillar')?.value || DEFAULT_PILLARS[0];
         const tone = $('sg-tone')?.value || 'friendly';
         const goal = $('sg-goal')?.value || 'saves';
         const captionStyle = $('sg-caption-style')?.value || 'storytelling';
+        if (!topic) return;
 
         const submitBtn = $('sg-submit-btn');
+        if (!getEffectiveGeminiKey()) {
+          const fallback = buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle);
+          renderScriptOutput(fallback);
+          showToast('Draft dibuat dengan template bawaan (atur Gemini API Key untuk hasil AI kustom).', 'warning');
+          return;
+        }
+
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Menyusun Script & Caption dengan Gemini AI...';
+          submitBtn.textContent = 'Menyusun Script & Caption...';
         }
 
         try {
-          if (getEffectiveGeminiKey()) {
-            const topPosts = [...state.currentPosts]
-              .filter(p => p.metrics)
-              .sort((a, b) => calcER(b.metrics) - calcER(a.metrics))
-              .slice(0, 3)
-              .map(p => `${p.title} (${p.content_pillar}, ER ${calcER(p.metrics).toFixed(1)}%)`)
-              .join('; ');
-
-            const formatInstruction = format === 'Carousel'
-              ? 'Format adalah CAROUSEL (multi-slide). Hook adalah headline Cover Slide 1, sedangkan body adalah rincian isi Slide 2 sampai Slide 5/6.'
-              : format === 'Single Image'
-                ? 'Format adalah SINGLE IMAGE (1 gambar statis/infografis). Hook adalah headline utama pada gambar, sedangkan body adalah arahan komposisi visual & elemen teks pada gambar.'
-                : 'Format adalah VIDEO PENDEK (Reels/TikTok/Shorts). Hook adalah kalimat 3 detik pertama, sedangkan body adalah rincian scene visual & narasi/audio.';
-
-            const prompt = `Kamu adalah Senior Social Media Strategist Indonesia. Buat struktur konten lengkap (Script/Konsep Visual + Caption siap posting).
-Parameter:
+          const prompt = `Kamu adalah Senior Social Media Strategist Indonesia. Buat draft script konten dan caption siap posting untuk:
 - Topik/Produk: ${topic}
 - Platform: ${platform}
-- Format Konten: ${format} (${formatInstruction})
+- Format: ${format}
 - Content Pillar: ${pillar}
 - Gaya Bahasa: ${tone}
-- Tujuan CTA: ${goal}
+- Tujuan Utama: ${goal}
 - Gaya Caption: ${captionStyle}
-- Konten terbaik akun sebelumnya: ${topPosts || 'Belum ada data historis'}
 
-Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
+Keluarkan HANYA objek JSON valid tanpa markdown dengan struktur:
 {
-  "title": "judul ide konten singkat & menarik",
-  "hook": "kalimat hook 3 detik pertama / cover slide / headline utama",
-  "body": "poin-poin isi & arahan visual/slide/audio",
-  "cta": "kalimat penutup / call-to-action sesuai tujuan",
-  "caption": "caption lengkap siap posting di ${platform} dengan paragraf rapi, spasi enak dibaca, dan 4-6 hashtag relevan di akhir"
+  "title": "judul singkat konsep konten",
+  "hook": "kalimat hook 3 detik pertama atau headline slide 1",
+  "body": "rincian visual/audio scene atau slide-by-slide yang terstruktur",
+  "cta": "kalimat call to action yang kuat",
+  "caption": "caption lengkap siap posting beserta hashtag relevan"
 }`;
 
-            const res = await callGeminiWithBackoff({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: 'application/json' }
-            });
-            const raw = res?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-            const parsed = JSON.parse(raw);
-            renderScriptOutput({
-              title: parsed.title || `[${pillar}] ${topic}`,
-              platform,
-              format,
-              pillar,
-              hook: parsed.hook || '',
-              body: parsed.body || '',
-              cta: parsed.cta || '',
-              caption: parsed.caption || ''
-            });
-            showToast('Script & Caption berhasil disusun oleh Gemini AI!', 'success');
-          } else {
-            renderScriptOutput(buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle));
-            showToast('Draft script & caption disusun dari template strategis (isi Gemini Key untuk hasil AI dinamis).', 'success');
-          }
+          const res = await callGeminiWithBackoff({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          });
+
+          const rawText = res?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          const parsed = JSON.parse(rawText);
+          renderScriptOutput({
+            title: parsed.title || `[${pillar}] ${topic}`,
+            platform,
+            format,
+            pillar,
+            hook: parsed.hook || '',
+            body: parsed.body || '',
+            cta: parsed.cta || '',
+            caption: parsed.caption || ''
+          });
+          showToast('Script & Caption berhasil dibuat oleh Gemini AI!', 'success');
         } catch (err) {
-          renderScriptOutput(buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle));
-          showToast(`Menggunakan template cadangan (${err.message})`, 'warning');
+          const fallback = buildFallbackScript(topic, platform, format, pillar, tone, goal, captionStyle);
+          renderScriptOutput(fallback);
+          showToast(`Menggunakan kerangka cadangan (${err.message}).`, 'warning');
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
@@ -3286,69 +3451,57 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
         }
       });
 
-      function copyTextToClipboard(text, successMsg) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg, 'success');
-        } catch (_e) {
-          showToast('Gagal menyalin teks.', 'error');
-        }
-        document.body.removeChild(ta);
-      }
-
       on('copy-caption-btn', 'click', () => {
-        const s = state.lastGeneratedScript;
-        if (!s || !s.caption) return;
-        copyTextToClipboard(s.caption, 'Caption siap posting berhasil disalin!');
+        if (!state.lastGeneratedScript?.caption) return;
+        copyTextToClipboard(state.lastGeneratedScript.caption);
+        showToast('Caption siap posting disalin ke clipboard!', 'success');
       });
 
       on('copy-script-btn', 'click', () => {
         const s = state.lastGeneratedScript;
         if (!s) return;
-        const fullText = `JUDUL: ${s.title}\nPLATFORM & FORMAT: ${s.platform} — ${s.format} (${s.pillar})\n\nHOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}\n\nCAPTION:\n${s.caption || ''}`;
-        copyTextToClipboard(fullText, 'Seluruh script & caption berhasil disalin!');
+        const fullText = `JUDUL: ${s.title}\nPLATFORM: ${s.platform} (${s.format}) | PILAR: ${s.pillar}\n\nHOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}\n\nCAPTION:\n${s.caption}`;
+        copyTextToClipboard(fullText);
+        showToast('Seluruh draft script & caption disalin!', 'success');
       });
 
       on('send-to-kanban-btn', async () => {
-        if (isReadOnlyMode()) {
-          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengirim script ke papan Ide.', 'warning');
+        const s = state.lastGeneratedScript;
+        if (!s) return;
+        if (isReadOnlyMode() || !supabaseClient) {
+          showToast('Login Pemilik terlebih dahulu untuk menyimpan ide ke papan Kanban cloud.', 'warning');
           return;
         }
-        const s = state.lastGeneratedScript;
-        if (!s || !supabaseClient) return;
-
+        const scriptCombined = `HOOK: ${s.hook}\n\nISI:\n${s.body}\n\nCTA: ${s.cta}\n\nCAPTION:\n${s.caption}`;
         const { error } = await supabaseClient
           .from('content_posts')
           .insert([{
             workspace_id: state.currentWorkspaceId,
             title: s.title,
             platform: s.platform,
-            format: s.format || 'Reels / Short Video',
+            format: s.format,
             content_pillar: s.pillar,
             status: 'Ide',
             scheduled_date: new Date().toISOString().slice(0, 10),
-            script_body: `HOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}\n\nCAPTION:\n${s.caption || ''}`
+            script_body: scriptCombined
           }]);
 
         if (error) {
           showToast(`Gagal mengirim ke papan Ide: ${error.message}`, 'error');
           return;
         }
-
-        showToast(`Draft (${s.format}) & caption masuk ke kolom "Ide" di Content Planner!`, 'success');
         await loadPostsForCurrentWorkspace();
         switchView('planner');
+        showToast('Draft script & caption masuk ke kolom Ide!', 'success');
       });
 
       // Login & Logout Modals
       on('open-login-btn', 'click', () => {
         toggleHidden('login-error-box', true);
+        const existingKey = getEffectiveSupabaseKey();
+        if ($('login-sb-key') && existingKey) {
+          $('login-sb-key').value = existingKey;
+        }
         openModal('login-modal');
       });
       on('close-login-btn', 'click', () => closeModal('login-modal'));
@@ -3357,39 +3510,34 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
       on('login-form', 'submit', async (e) => {
         e.preventDefault();
         toggleHidden('login-error-box', true);
-
-        const email = $('login-email')?.value.trim();
+        const email = ($('login-email')?.value || '').trim();
         const password = $('login-password')?.value || '';
-        const customKey = $('login-sb-key')?.value.trim() || '';
+        const customKey = ($('login-sb-key')?.value || '').trim();
 
         if (customKey) {
           try {
             localStorage.setItem(STORAGE_SB_KEY, customKey);
           } catch (_e) {
-            // ignore storage error
+            // ignore
           }
           initSupabaseClient(customKey);
         }
 
         if (!supabaseClient) {
-          setText('login-error-box', 'Koneksi Supabase belum siap. Masukkan Supabase Publishable Key di kolom di atas.');
+          setText('login-error-box', 'Kunci koneksi Supabase belum tersedia. Masukkan Supabase Publishable Key di atas.');
           toggleHidden('login-error-box', false);
           return;
         }
 
-        const btn = $('submit-login-btn');
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = 'Memverifikasi...';
+        const submitBtn = $('submit-login-btn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Memproses...';
         }
 
         try {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) {
-            setText('login-error-box', `Login gagal: ${error.message}`);
-            toggleHidden('login-error-box', false);
-            return;
-          }
+          if (error) throw error;
 
           state.user = data.user;
           closeModal('login-modal');
@@ -3400,9 +3548,9 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
           setText('login-error-box', `Login gagal: ${err.message}`);
           toggleHidden('login-error-box', false);
         } finally {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = 'Masuk ke Cloud';
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Masuk ke Cloud';
           }
         }
       });
@@ -3416,7 +3564,7 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
         state.currentWorkspaceId = 'portfolio';
         state.currentPosts = PORTFOLIO_DEMO_WORKSPACE.posts;
         renderAll();
-        showToast('Berhasil keluar. Kembali ke Mode Portofolio.', 'success');
+        showToast('Berhasil keluar. Beralih ke Mode Portofolio.', 'success');
       });
 
       // Gemini API Key Modal
@@ -3431,37 +3579,60 @@ Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
 
       on('gemini-key-form', 'submit', (e) => {
         e.preventDefault();
-        const key = $('gemini-api-key-input')?.value.trim() || '';
+        const keyVal = ($('gemini-api-key-input')?.value || '').trim();
         try {
-          if (key) {
-            localStorage.setItem(STORAGE_GEMINI_KEY, key);
+          if (keyVal) {
+            localStorage.setItem(STORAGE_GEMINI_KEY, keyVal);
           } else {
             localStorage.removeItem(STORAGE_GEMINI_KEY);
           }
         } catch (_e) {
-          // ignore storage error
+          // ignore
         }
         updateGeminiKeyIndicator();
         closeModal('gemini-modal');
-        showToast(key ? 'Gemini API Key tersimpan di browser perangkat ini!' : 'Gemini API Key dihapus.', 'success');
+        showToast(keyVal ? 'Gemini API Key tersimpan di browser!' : 'Gemini API Key dihapus.', 'success');
       });
 
       on('clear-gemini-key-btn', 'click', () => {
         try {
           localStorage.removeItem(STORAGE_GEMINI_KEY);
         } catch (_e) {
-          // ignore storage error
+          // ignore
         }
         if ($('gemini-api-key-input')) $('gemini-api-key-input').value = '';
         updateGeminiKeyIndicator();
         closeModal('gemini-modal');
-        showToast('Gemini API Key dihapus dari perangkat ini.', 'success');
+        showToast('Gemini API Key dihapus dari browser.', 'success');
       });
 
       // =========================================================================
-      // 14. INITIAL BOOTSTRAP
+      // 14. DARK MODE THEME CONTROLLER & INITIAL BOOTSTRAP
       // =========================================================================
+      const STORAGE_THEME = 'kinetix_theme';
+
+      function updateThemeToggleUI() {
+        const isDark = document.documentElement.classList.contains('dark');
+        document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', isDark));
+        document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', !isDark));
+        setText('theme-toggle-label', isDark ? 'Light' : 'Dark');
+      }
+
+      function toggleDarkMode() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
+        } catch (_e) {
+          // ignore storage error
+        }
+        updateThemeToggleUI();
+      }
+
+      on('theme-toggle-btn', 'click', toggleDarkMode);
+      on('mobile-theme-toggle-btn', 'click', toggleDarkMode);
+
       async function bootstrap() {
+        updateThemeToggleUI();
         updateGeminiKeyIndicator();
         renderScriptOutput(
           buildFallbackScript(

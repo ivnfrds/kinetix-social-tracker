@@ -630,14 +630,22 @@
                   <span>Goal Health</span>
                   <span id="goal-health-period-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Target Reach Bulanan</span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Progres pencapaian jangkauan aktual terhadap target Instagram, TikTok, dan ringkasan YouTube</p>
+                <p class="text-xs text-slate-500 mt-0.5">Progres pencapaian aktual terhadap target Instagram, TikTok, dan YouTube</p>
               </div>
-              <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition self-start sm:self-auto cursor-pointer">
-                <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Export Laporan (.CSV)</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <button id="goal-health-edit-target-btn" type="button" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                  <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                  </svg>
+                  <span>Atur Target</span>
+                </button>
+                <button id="export-csv-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+                  <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>Export Laporan (.CSV)</span>
+                </button>
+              </div>
             </div>
 
             <div id="goal-health-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -874,17 +882,21 @@
 
       <form id="workspace-form" class="space-y-3.5">
         <div>
-          <label for="ws-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
-          <input id="ws-name" type="text" required placeholder="Contoh: Akun Brand Kantor" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
+          <label for="ws-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Akun</label>
+          <input id="ws-name" type="text" required placeholder="Contoh: Brand Skincare Kantor / Akun Pribadi" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="ws-ig-target" class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
-            <input id="ws-ig-target" type="number" min="1000" step="1000" value="100000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+            <input id="ws-ig-target" type="number" min="1000" step="1000" value="100000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
             <label for="ws-tt-target" class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
-            <input id="ws-tt-target" type="number" min="1000" step="1000" value="150000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+            <input id="ws-tt-target" type="number" min="1000" step="1000" value="150000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="ws-yt-target" class="block text-xs font-semibold text-slate-700 mb-1">Target YT Views / Bln</label>
+            <input id="ws-yt-target" type="number" min="1000" step="1000" value="50000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -904,8 +916,8 @@
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4 fade-in">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 class="text-base font-bold text-slate-900">Rename & Target Workspace</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Perbarui nama akun dan target jangkauan bulanan</p>
+          <h3 class="text-base font-bold text-slate-900">Rename & Target Goal Health</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Perbarui nama workspace dan target bulanan tiap platform</p>
         </div>
         <button id="close-rename-ws-btn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -916,17 +928,21 @@
 
       <form id="rename-ws-form" class="space-y-3.5">
         <div>
-          <label for="rename-ws-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand / Workspace</label>
+          <label for="rename-ws-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Workspace</label>
           <input id="rename-ws-name" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-500" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="rename-ws-ig-target" class="block text-xs font-semibold text-slate-700 mb-1">Target IG Reach / Bln</label>
-            <input id="rename-ws-ig-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+            <input id="rename-ws-ig-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
             <label for="rename-ws-tt-target" class="block text-xs font-semibold text-slate-700 mb-1">Target TikTok Reach / Bln</label>
-            <input id="rename-ws-tt-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+            <input id="rename-ws-tt-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="rename-ws-yt-target" class="block text-xs font-semibold text-slate-700 mb-1">Target YT Views / Bln</label>
+            <input id="rename-ws-yt-target" type="number" min="1000" step="1000" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -1198,75 +1214,57 @@
       const STORAGE_SB_KEY = 'kinetix_sb_anon_key';
       const STORAGE_GEMINI_KEY = 'kinetix_gemini_api_key';
       const STORAGE_PILLARS_PREFIX = 'kinetix_pillars_';
+      const STORAGE_YT_TARGET_PREFIX = 'kinetix_yt_target_';
       const GEMINI_MODEL = 'gemini-3-flash-preview';
 
-      let supabaseClient = null;
-
       function getEffectiveSupabaseKey() {
-        if (typeof SUPABASE_ANON_KEY === 'string' && !SUPABASE_ANON_KEY.startsWith('TEMPEL_') && SUPABASE_ANON_KEY.trim().length > 20) {
+        if (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('TEMPEL_')) {
           return SUPABASE_ANON_KEY.trim();
         }
         try {
-          const saved = localStorage.getItem(STORAGE_SB_KEY);
-          if (saved && saved.trim().length > 20) return saved.trim();
+          return (localStorage.getItem(STORAGE_SB_KEY) || '').trim();
         } catch (_e) {
-          // ignore storage error
+          return '';
         }
-        return '';
       }
 
-      function initSupabaseClient(overrideKey = '') {
-        const keyToUse = (overrideKey || getEffectiveSupabaseKey()).trim();
-        if (
-          typeof SUPABASE_URL === 'string' &&
-          SUPABASE_URL.startsWith('https://') &&
-          keyToUse.length > 20 &&
-          !keyToUse.startsWith('TEMPEL_') &&
-          window.supabase &&
-          typeof window.supabase.createClient === 'function'
-        ) {
-          try {
-            supabaseClient = window.supabase.createClient(SUPABASE_URL, keyToUse);
-            return true;
-          } catch (err) {
-            console.warn('Inisialisasi Supabase gagal:', err);
-            supabaseClient = null;
-          }
+      let supabaseClient = null;
+      function initSupabaseClient(key) {
+        const effectiveKey = (key || getEffectiveSupabaseKey()).trim();
+        if (window.supabase && SUPABASE_URL && effectiveKey) {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL.trim(), effectiveKey);
+          return true;
         }
         return false;
       }
-
       initSupabaseClient();
 
       function getEffectiveGeminiKey() {
         try {
-          const saved = localStorage.getItem(STORAGE_GEMINI_KEY);
-          if (saved && saved.trim().length > 10) return saved.trim();
+          return (localStorage.getItem(STORAGE_GEMINI_KEY) || '').trim();
         } catch (_e) {
-          // ignore storage error
+          return '';
         }
-        return '';
       }
 
       function updateGeminiKeyIndicator() {
-        const dot = $('gemini-key-dot');
-        if (!dot) return;
         const hasKey = Boolean(getEffectiveGeminiKey());
-        dot.className = hasKey
-          ? 'w-2 h-2 rounded-full bg-emerald-500'
-          : 'w-2 h-2 rounded-full bg-amber-400';
+        setClass(
+          'gemini-key-dot',
+          hasKey ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-amber-400'
+        );
       }
 
       async function callGeminiWithBackoff(payload) {
         const apiKey = getEffectiveGeminiKey();
         if (!apiKey) {
-          throw new Error('Gemini API Key belum diisi. Klik tombol "Gemini AI" di pojok kanan atas.');
+          throw new Error('Gemini API Key belum diatur.');
         }
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-        const delays = [1000, 2000, 4000];
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const delays = [1000, 2000, 4000, 8000, 16000];
 
         for (let attempt = 0; attempt <= delays.length; attempt++) {
-          const response = await fetch(apiUrl, {
+          const response = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -1317,6 +1315,7 @@
         is_public_demo: true,
         target_ig_reach: 120000,
         target_tt_reach: 180000,
+        target_yt_views: 50000,
         content_pillars: [...DEFAULT_PILLARS],
         posts: [
           {
@@ -1522,6 +1521,14 @@
               found.content_pillars = [...DEFAULT_PILLARS];
             }
           }
+          if (found.target_yt_views == null) {
+            try {
+              const cachedYt = Number(localStorage.getItem(STORAGE_YT_TARGET_PREFIX + found.id));
+              found.target_yt_views = cachedYt > 0 ? cachedYt : 50000;
+            } catch (_e) {
+              found.target_yt_views = 50000;
+            }
+          }
           return found;
         }
         return PORTFOLIO_DEMO_WORKSPACE;
@@ -1532,7 +1539,6 @@
         const base = Array.isArray(ws.content_pillars) && ws.content_pillars.length > 0
           ? [...ws.content_pillars]
           : [...DEFAULT_PILLARS];
-        // Pastikan pilar lama yang sudah terpakai di konten tetap muncul
         state.currentPosts.forEach(p => {
           if (p.content_pillar && !base.includes(p.content_pillar)) {
             base.push(p.content_pillar);
@@ -1754,7 +1760,6 @@
           `;
         }).join('');
 
-        // Bind card clicks & drag events
         container.querySelectorAll('.kanban-card').forEach(card => {
           card.addEventListener('click', () => {
             const id = card.getAttribute('data-post-id');
@@ -2020,7 +2025,6 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
 
           fillExtractorFields(parsed);
 
-          // Auto-match konten target jika judul mirip ditemukan
           if (parsed.detected_title && state.currentPosts.length > 0) {
             const needle = parsed.detected_title.toLowerCase().slice(0, 20);
             const matched = state.currentPosts.find(p => (p.title || '').toLowerCase().includes(needle));
@@ -2126,7 +2130,7 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         setText('kpi-scheduled', scheduled.length);
         setText('kpi-er', `${avgER.toFixed(1)}%`);
 
-        // Goal Health
+        // Goal Health (Instagram Reach, TikTok Reach, YouTube Views)
         const goalGrid = $('goal-health-grid');
         if (goalGrid) {
           const igReach = posts
@@ -2140,8 +2144,10 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
 
           const igTarget = Number(ws.target_ig_reach) || 100000;
           const ttTarget = Number(ws.target_tt_reach) || 150000;
+          const ytTarget = Number(ws.target_yt_views) || 50000;
           const igPct = Math.min(100, Math.round((igReach / igTarget) * 100));
           const ttPct = Math.min(100, Math.round((ttReach / ttTarget) * 100));
+          const ytPct = Math.min(100, Math.round((ytViews / ytTarget) * 100));
 
           goalGrid.innerHTML = `
             <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
@@ -2179,15 +2185,17 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
             <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-rose-600"></span> YouTube Ringkasan
+                  <span class="w-2 h-2 rounded-full bg-rose-600"></span> YouTube Views (${ytPosts.length} Konten)
                 </span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${ytPosts.length} Konten</span>
+                <span class="text-xs font-extrabold ${ytPct >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${ytPct}%</span>
               </div>
-              <div class="flex items-baseline gap-1.5 pt-0.5">
-                <span class="text-xl font-extrabold text-slate-900">${formatCompact(ytViews)}</span>
-                <span class="text-xs text-slate-500">Total Views</span>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-rose-600 rounded-full transition-all duration-500" style="width: ${ytPct}%"></div>
               </div>
-              <p class="text-[11px] text-slate-500">Shorts & Long-form pada periode ini</p>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>Aktual: <strong class="text-slate-800">${formatCompact(ytViews)}</strong></span>
+                <span>Target: <strong class="text-slate-800">${formatCompact(ytTarget)}</strong></span>
+              </div>
             </div>
           `;
         }
@@ -2415,6 +2423,7 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         if ($('modal-post-date')) $('modal-post-date').value = presetDate || new Date().toISOString().slice(0, 10);
         if ($('modal-post-script')) $('modal-post-script').value = '';
         toggleHidden('delete-post-btn', true);
+        toggleHidden('save-modal-btn', false);
         openModal('content-modal');
       }
 
@@ -2521,7 +2530,6 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
             : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer';
         });
 
-        // Close mobile sidebar
         const sidebar = $('sidebar');
         if (sidebar) sidebar.classList.add('-translate-x-full');
         toggleHidden('sidebar-backdrop', true);
@@ -2530,7 +2538,6 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
       // =========================================================================
       // 13. EVENT LISTENERS
       // =========================================================================
-      // Mobile Sidebar
       on('mobile-menu-btn', 'click', () => {
         const sidebar = $('sidebar');
         if (sidebar) sidebar.classList.remove('-translate-x-full');
@@ -2547,7 +2554,6 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         toggleHidden('sidebar-backdrop', true);
       });
 
-      // View Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const v = btn.getAttribute('data-view');
@@ -2555,13 +2561,11 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         });
       });
 
-      // Workspace Switcher
       on('workspace-select', 'change', async (e) => {
         state.currentWorkspaceId = e.target.value;
         await loadPostsForCurrentWorkspace();
       });
 
-      // Planner Sub-view Toggle & Filters
       on('toggle-kanban-btn', 'click', () => {
         state.plannerSubView = 'kanban';
         setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
@@ -2582,7 +2586,6 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
       on('filter-platform', 'change', renderPlanner);
       on('filter-pillar', 'change', renderPlanner);
 
-      // Calendar Navigation
       on('cal-prev-btn', 'click', () => {
         state.calendarMonth -= 1;
         if (state.calendarMonth < 0) {
@@ -2614,7 +2617,6 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         renderCalendar();
       });
 
-      // Content Modal Events
       on('open-new-modal-btn', 'click', () => openNewContentModal());
       on('close-modal-btn', 'click', () => closeModal('content-modal'));
       on('cancel-modal-btn', 'click', () => closeModal('content-modal'));
@@ -2681,7 +2683,7 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         await loadPostsForCurrentWorkspace();
       });
 
-      // Workspace Create, Rename, Delete & Pillars Modals
+      // Workspace Create, Rename & Goal Health Targets
       on('open-ws-modal-btn', 'click', () => {
         if (!state.user) {
           showToast('Silakan Login Pemilik terlebih dahulu untuk membuat workspace cloud.', 'warning');
@@ -2699,6 +2701,7 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         const name = $('ws-name')?.value.trim();
         const igTarget = Number($('ws-ig-target')?.value) || 100000;
         const ttTarget = Number($('ws-tt-target')?.value) || 150000;
+        const ytTarget = Number($('ws-yt-target')?.value) || 50000;
         if (!name) return;
 
         const { data, error } = await supabaseClient
@@ -2712,6 +2715,13 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
           return;
         }
 
+        data.target_yt_views = ytTarget;
+        try {
+          localStorage.setItem(STORAGE_YT_TARGET_PREFIX + data.id, String(ytTarget));
+        } catch (_e) {
+          // ignore storage error
+        }
+
         state.cloudWorkspaces.push(data);
         state.currentWorkspaceId = data.id;
         closeModal('workspace-modal');
@@ -2720,17 +2730,24 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         await loadPostsForCurrentWorkspace();
       });
 
-      on('open-rename-ws-btn', 'click', () => {
+      function handleOpenWorkspaceTargetModal(focusTarget = false) {
         if (isReadOnlyMode()) {
-          showToast('Workspace Portfolio Demo tidak dapat diubah.', 'warning');
+          showToast('Workspace Portfolio Demo bersifat Read-Only. Login Pemilik untuk mengubah target.', 'warning');
           return;
         }
         const ws = getActiveWorkspace();
         if ($('rename-ws-name')) $('rename-ws-name').value = ws.name;
         if ($('rename-ws-ig-target')) $('rename-ws-ig-target').value = ws.target_ig_reach || 100000;
         if ($('rename-ws-tt-target')) $('rename-ws-tt-target').value = ws.target_tt_reach || 150000;
+        if ($('rename-ws-yt-target')) $('rename-ws-yt-target').value = ws.target_yt_views || 50000;
         openModal('rename-ws-modal');
-      });
+        if (focusTarget && $('rename-ws-ig-target')) {
+          setTimeout(() => $('rename-ws-ig-target').focus(), 50);
+        }
+      }
+
+      on('open-rename-ws-btn', 'click', () => handleOpenWorkspaceTargetModal(false));
+      on('goal-health-edit-target-btn', 'click', () => handleOpenWorkspaceTargetModal(true));
       on('close-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
       on('cancel-rename-ws-btn', 'click', () => closeModal('rename-ws-modal'));
 
@@ -2741,6 +2758,7 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         const newName = $('rename-ws-name')?.value.trim();
         const newIg = Number($('rename-ws-ig-target')?.value) || 100000;
         const newTt = Number($('rename-ws-tt-target')?.value) || 150000;
+        const newYt = Number($('rename-ws-yt-target')?.value) || 50000;
         if (!newName) return;
 
         const { error } = await supabaseClient
@@ -2756,9 +2774,15 @@ Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), s
         ws.name = newName;
         ws.target_ig_reach = newIg;
         ws.target_tt_reach = newTt;
+        ws.target_yt_views = newYt;
+        try {
+          localStorage.setItem(STORAGE_YT_TARGET_PREFIX + ws.id, String(newYt));
+        } catch (_e) {
+          // ignore storage error
+        }
         closeModal('rename-ws-modal');
         renderAll();
-        showToast('Workspace berhasil diperbarui!', 'success');
+        showToast('Target Goal Health & workspace berhasil diperbarui!', 'success');
       });
 
       on('open-delete-ws-btn', 'click', () => {

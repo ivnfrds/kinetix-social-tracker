@@ -489,6 +489,84 @@
 
         <!-- ==================== VIEW 3: ANALYTICS & REPORT ==================== -->
         <section id="view-analytics" class="app-view hidden space-y-6 fade-in">
+          <!-- Period Filter Toolbar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shadow-2xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                </svg>
+                <span>Periode Laporan:</span>
+              </div>
+
+              <!-- Mode Switcher -->
+              <select id="analytics-period-mode" aria-label="Mode Periode Laporan" class="bg-slate-900 text-white rounded-xl px-3 py-1.5 text-xs font-bold focus:outline-none cursor-pointer">
+                <option value="month">Per Bulan</option>
+                <option value="range">Rentang Tanggal</option>
+                <option value="all">Semua Waktu</option>
+              </select>
+
+              <!-- Controls: Per Bulan -->
+              <div id="analytics-month-controls" class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center bg-slate-100 rounded-xl p-1">
+                  <button id="analytics-prev-month-btn" type="button" title="Bulan Sebelumnya" class="p-1 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <select id="analytics-month-select" aria-label="Pilih Bulan Laporan" class="bg-transparent text-xs font-bold text-slate-900 px-2 py-0.5 focus:outline-none cursor-pointer">
+                    <option value="0">Januari</option>
+                    <option value="1">Februari</option>
+                    <option value="2">Maret</option>
+                    <option value="3">April</option>
+                    <option value="4">Mei</option>
+                    <option value="5">Juni</option>
+                    <option value="6">Juli</option>
+                    <option value="7">Agustus</option>
+                    <option value="8">September</option>
+                    <option value="9">Oktober</option>
+                    <option value="10">November</option>
+                    <option value="11">Desember</option>
+                  </select>
+                  <select id="analytics-year-select" aria-label="Pilih Tahun Laporan" class="bg-transparent text-xs font-bold text-slate-900 pr-2 py-0.5 focus:outline-none cursor-pointer">
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                  </select>
+                  <button id="analytics-next-month-btn" type="button" title="Bulan Berikutnya" class="p-1 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+                <button id="analytics-this-month-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 transition cursor-pointer">
+                  Bulan Ini
+                </button>
+              </div>
+
+              <!-- Controls: Rentang Tanggal -->
+              <div id="analytics-range-controls" class="hidden flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                  <span class="text-[11px] font-semibold text-slate-500">Dari</span>
+                  <input id="analytics-start-date" type="date" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
+                  <span class="text-[11px] font-semibold text-slate-500">Sampai</span>
+                  <input id="analytics-end-date" type="date" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-start lg:self-auto">
+              <span id="analytics-active-period-badge" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Desember 2026
+              </span>
+            </div>
+          </div>
+
           <!-- 4 Summary KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
@@ -501,7 +579,7 @@
                 </span>
               </div>
               <div id="kpi-total" class="text-3xl font-extrabold text-slate-900">0</div>
-              <p class="text-xs text-slate-500 mt-1">Semua status di workspace aktif</p>
+              <p id="kpi-total-sub" class="text-xs text-slate-500 mt-1">Periode terpilih</p>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
@@ -550,7 +628,7 @@
               <div>
                 <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
                   <span>Goal Health</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Target Reach Bulanan</span>
+                  <span id="goal-health-period-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Target Reach Bulanan</span>
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">Progres pencapaian jangkauan aktual terhadap target Instagram, TikTok, dan ringkasan YouTube</p>
               </div>
@@ -1101,9 +1179,10 @@
       // 2. KONFIGURASI SUPABASE & GEMINI AI
       // =========================================================================
       const SUPABASE_URL = "https://qcmxmdfjshvkxvzvuulo.supabase.co";
-      const SUPABASE_ANON_KEY = "TEMPEL_PUBLISHABLE_KEY_SUPABASE_KAMU_DI_SINI";
+      const SUPABASE_ANON_KEY = "sb_publishable_DWyO4AJ9bby1mHP1nnAndg_KQpTHyAL";
       const STORAGE_SB_KEY = 'kinetix_sb_anon_key';
       const STORAGE_GEMINI_KEY = 'kinetix_gemini_api_key';
+      const STORAGE_PILLARS_PREFIX = 'kinetix_pillars_';
       const GEMINI_MODEL = 'gemini-3-flash-preview';
 
       let supabaseClient = null;
@@ -1331,6 +1410,11 @@
       // 4. APPLICATION STATE
       // =========================================================================
       const nowDate = new Date();
+      const initYear = nowDate.getFullYear();
+      const initMonth = nowDate.getMonth();
+      const initMonthPad = String(initMonth + 1).padStart(2, '0');
+      const initLastDay = new Date(initYear, initMonth + 1, 0).getDate();
+
       let state = {
         user: null,
         cloudWorkspaces: [],
@@ -1338,8 +1422,13 @@
         currentPosts: PORTFOLIO_DEMO_WORKSPACE.posts,
         currentView: 'planner',
         plannerSubView: 'kanban',
-        calendarYear: nowDate.getFullYear(),
-        calendarMonth: nowDate.getMonth(),
+        calendarYear: initYear,
+        calendarMonth: initMonth,
+        analyticsPeriodMode: 'month',
+        analyticsYear: initYear,
+        analyticsMonth: initMonth,
+        analyticsStartDate: `${initYear}-${initMonthPad}-01`,
+        analyticsEndDate: `${initYear}-${initMonthPad}-${String(initLastDay).padStart(2, '0')}`,
         draggedPostId: null,
         lastGeneratedScript: null
       };
@@ -1347,531 +1436,326 @@
       // =========================================================================
       // 5. FORMATTING & WORKSPACE HELPERS
       // =========================================================================
-      function escapeHTML(str) {
+      const MONTH_NAMES_ID = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      function escapeHtml(str) {
         return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/"/g, '&quot;');
       }
 
-      function formatNumber(num) {
+      function formatCompact(num) {
         const n = Number(num) || 0;
-        if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-        if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-        return n.toLocaleString('id-ID');
+        if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+        if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+        return String(n);
       }
 
       function calcER(metrics) {
-        if (!metrics || !metrics.reach || Number(metrics.reach) <= 0) return 0;
+        if (!metrics) return 0;
+        const reach = Number(metrics.reach) || 0;
+        if (reach <= 0) return 0;
         const interactions =
           (Number(metrics.likes) || 0) +
           (Number(metrics.comments) || 0) +
           (Number(metrics.shares) || 0) +
           (Number(metrics.saves) || 0);
-        return (interactions / Number(metrics.reach)) * 100;
+        return (interactions / reach) * 100;
       }
 
-      function showToast(message, type = 'info') {
+      function showToast(message, type = 'success') {
         const container = $('toast-container');
         if (!container) return;
-        const colors = {
-          success: 'bg-slate-900 text-white border-emerald-500',
-          warning: 'bg-amber-500 text-slate-950 border-amber-600',
-          error: 'bg-rose-600 text-white border-rose-700',
-          info: 'bg-slate-800 text-white border-slate-700'
-        };
-        const dotColors = {
-          success: 'bg-lime-400',
-          warning: 'bg-slate-900',
-          error: 'bg-white',
-          info: 'bg-sky-400'
-        };
         const toast = document.createElement('div');
-        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-lg text-xs font-semibold fade-in ${colors[type] || colors.info}`;
-        toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${dotColors[type] || dotColors.info}"></span><span>${escapeHTML(message)}</span>`;
+        const colors = {
+          success: 'bg-slate-900 text-white border-slate-700',
+          warning: 'bg-amber-500 text-slate-950 border-amber-400',
+          error: 'bg-rose-600 text-white border-rose-500'
+        };
+        const dotColor = type === 'success' ? 'bg-lime-400' : type === 'warning' ? 'bg-slate-900' : 'bg-white';
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-lg text-xs font-semibold fade-in ${colors[type] || colors.success}`;
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${dotColor}"></span><span>${escapeHtml(message)}</span>`;
         container.appendChild(toast);
         setTimeout(() => {
           toast.style.opacity = '0';
-          toast.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => toast.remove(), 260);
-        }, 3600);
-      }
-
-      function getActiveWorkspace() {
-        if (state.currentWorkspaceId === 'portfolio') {
-          return PORTFOLIO_DEMO_WORKSPACE;
-        }
-        return state.cloudWorkspaces.find(w => w.id === state.currentWorkspaceId) || PORTFOLIO_DEMO_WORKSPACE;
+          toast.style.transform = 'translateY(6px)';
+          toast.style.transition = 'all 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 3200);
       }
 
       function isReadOnlyMode() {
         return state.currentWorkspaceId === 'portfolio' || !state.user;
       }
 
-      function guardEditable() {
+      function getActiveWorkspace() {
         if (state.currentWorkspaceId === 'portfolio') {
-          showToast('Mode Portofolio bersifat Read-Only. Pindah ke Workspace Cloud milikmu untuk mengedit.', 'warning');
-          return false;
+          return PORTFOLIO_DEMO_WORKSPACE;
         }
-        if (!state.user || !supabaseClient) {
-          showToast('Silakan Login Pemilik terlebih dahulu untuk menyimpan perubahan ke cloud.', 'warning');
-          return false;
-        }
-        return true;
-      }
-
-      function getStoredPillarsForWorkspace(wsId) {
-        try {
-          const raw = localStorage.getItem(`kinetix_pillars_${wsId}`);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const found = state.cloudWorkspaces.find(w => w.id === state.currentWorkspaceId);
+        if (found) {
+          if (!Array.isArray(found.content_pillars) || found.content_pillars.length === 0) {
+            try {
+              const cached = JSON.parse(localStorage.getItem(STORAGE_PILLARS_PREFIX + found.id) || 'null');
+              found.content_pillars = Array.isArray(cached) && cached.length > 0 ? cached : [...DEFAULT_PILLARS];
+            } catch (_e) {
+              found.content_pillars = [...DEFAULT_PILLARS];
+            }
           }
-        } catch (_e) {
-          // ignore
+          return found;
         }
-        return null;
+        return PORTFOLIO_DEMO_WORKSPACE;
       }
 
       function getActivePillars() {
         const ws = getActiveWorkspace();
-        if (Array.isArray(ws.content_pillars) && ws.content_pillars.length > 0) {
-          return ws.content_pillars;
-        }
-        const localSaved = getStoredPillarsForWorkspace(ws.id);
-        if (localSaved) return localSaved;
-        return [...DEFAULT_PILLARS];
+        const base = Array.isArray(ws.content_pillars) && ws.content_pillars.length > 0
+          ? [...ws.content_pillars]
+          : [...DEFAULT_PILLARS];
+        // Pastikan pilar lama yang sudah terpakai di konten tetap muncul
+        state.currentPosts.forEach(p => {
+          if (p.content_pillar && !base.includes(p.content_pillar)) {
+            base.push(p.content_pillar);
+          }
+        });
+        return base;
       }
 
-      function syncAllPillarSelects() {
+      function syncPillarSelectOptions() {
         const pillars = getActivePillars();
 
-        const filterSelect = $('filter-pillar');
-        if (filterSelect) {
-          const prevFilter = filterSelect.value;
-          filterSelect.innerHTML = `<option value="ALL">Semua Pilar</option>` +
-            pillars.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
-          filterSelect.value = (prevFilter === 'ALL' || pillars.includes(prevFilter)) ? prevFilter : 'ALL';
+        const filterPillar = $('filter-pillar');
+        if (filterPillar) {
+          const prevVal = filterPillar.value;
+          filterPillar.innerHTML = `<option value="ALL">Semua Pilar</option>` +
+            pillars.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+          filterPillar.value = pillars.includes(prevVal) ? prevVal : 'ALL';
         }
 
-        const modalSelect = $('modal-post-pillar');
-        if (modalSelect) {
-          const prevModal = modalSelect.value;
-          modalSelect.innerHTML = pillars.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
-          if (prevModal && pillars.includes(prevModal)) {
-            modalSelect.value = prevModal;
-          }
+        const modalPillar = $('modal-post-pillar');
+        if (modalPillar) {
+          const prevVal = modalPillar.value;
+          modalPillar.innerHTML = pillars.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+          if (pillars.includes(prevVal)) modalPillar.value = prevVal;
         }
 
-        const sgSelect = $('sg-pillar');
-        if (sgSelect) {
-          const prevSg = sgSelect.value;
-          sgSelect.innerHTML = pillars.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
-          if (prevSg && pillars.includes(prevSg)) {
-            sgSelect.value = prevSg;
-          }
+        const sgPillar = $('sg-pillar');
+        if (sgPillar) {
+          const prevVal = sgPillar.value;
+          sgPillar.innerHTML = pillars.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+          if (pillars.includes(prevVal)) sgPillar.value = prevVal;
         }
       }
 
-      function getPlatformBadgeClass(platform) {
-        if (platform === 'Instagram') return 'bg-pink-50 text-pink-700 border border-pink-200';
-        if (platform === 'TikTok') return 'bg-slate-900 text-white';
-        return 'bg-rose-50 text-rose-700 border border-rose-200';
+      function platformBadge(platform) {
+        if (platform === 'Instagram') {
+          return '<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-pink-50 text-pink-700 border border-pink-200">Instagram</span>';
+        }
+        if (platform === 'TikTok') {
+          return '<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-900 text-white">TikTok</span>';
+        }
+        return '<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">YouTube</span>';
       }
 
       // =========================================================================
-      // 6. CLOUD AUTHENTICATION & WORKSPACE SYNC
+      // 6. SUPABASE AUTH & DATA SYNC
       // =========================================================================
-      function updateCloudStatusUI() {
-        const label = $('cloud-status-label');
-        const desc = $('cloud-status-desc');
-        const hasKey = Boolean(getEffectiveSupabaseKey());
+      async function refreshCloudWorkspaces() {
+        if (!supabaseClient || !state.user) return;
+        const { data, error } = await supabaseClient
+          .from('workspaces')
+          .select('*')
+          .order('created_at', { ascending: true });
 
-        if (state.user && supabaseClient) {
-          if (label) {
-            label.className = 'text-[11px] font-semibold text-lime-400 flex items-center gap-1.5';
-            label.innerHTML = `<span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span><span>Cloud Terhubung</span>`;
+        if (error) {
+          showToast(`Gagal memuat daftar workspace: ${error.message}`, 'error');
+          return;
+        }
+
+        let list = data || [];
+        if (list.length === 0) {
+          const { data: created, error: insErr } = await supabaseClient
+            .from('workspaces')
+            .insert([
+              { owner_id: state.user.id, name: 'Workspace Utama (Cloud)', target_ig_reach: 100000, target_tt_reach: 150000 },
+              { owner_id: state.user.id, name: 'Brand & Proyek Pribadi (Cloud)', target_ig_reach: 50000, target_tt_reach: 80000 }
+            ])
+            .select();
+          if (!insErr && created) {
+            list = created;
           }
-          setText('cloud-status-desc', `Tersinkronisasi otomatis untuk ${state.user.email || 'Pemilik'}.`);
-          toggleHidden('open-login-btn', true);
-          toggleHidden('logout-btn', false);
-          setText('user-email-pill', state.user.email || '');
-          toggleHidden('user-email-pill', false);
-        } else {
-          if (label) {
-            label.className = 'text-[11px] font-semibold text-amber-300 flex items-center gap-1.5';
-            label.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${hasKey ? 'Mode Portofolio (Siap Login)' : 'Mode Portofolio'}</span>`;
-          }
-          if (desc) {
-            desc.textContent = 'Login sebagai pemilik untuk mengelola workspace cloud lintas perangkat.';
-          }
-          toggleHidden('open-login-btn', false);
-          toggleHidden('logout-btn', true);
-          toggleHidden('user-email-pill', true);
+        }
+
+        state.cloudWorkspaces = list;
+        if (state.currentWorkspaceId !== 'portfolio' && !list.some(w => w.id === state.currentWorkspaceId)) {
+          state.currentWorkspaceId = list[0]?.id || 'portfolio';
+        } else if (state.currentWorkspaceId === 'portfolio' && list.length > 0) {
+          state.currentWorkspaceId = list[0].id;
         }
       }
 
-      function refreshWorkspaceDropdown() {
-        const select = $('workspace-select');
-        if (!select) return;
-
-        let optionsHTML = `<option value="portfolio">Portfolio Demo — NaturaSkin ID (Read-Only)</option>`;
-        state.cloudWorkspaces.forEach(ws => {
-          optionsHTML += `<option value="${escapeHTML(ws.id)}">${escapeHTML(ws.name)}</option>`;
-        });
-        select.innerHTML = optionsHTML;
-        select.value = state.currentWorkspaceId;
-      }
-
-      async function selectWorkspace(wsId) {
-        state.currentWorkspaceId = wsId;
-        const select = $('workspace-select');
-        if (select) select.value = wsId;
-
-        if (wsId === 'portfolio') {
+      async function loadPostsForCurrentWorkspace() {
+        if (state.currentWorkspaceId === 'portfolio' || !supabaseClient || !state.user) {
           state.currentPosts = PORTFOLIO_DEMO_WORKSPACE.posts;
           renderAll();
           return;
         }
 
-        await loadWorkspacePosts(wsId);
-      }
+        const { data, error } = await supabaseClient
+          .from('content_posts')
+          .select('*, post_metrics(*)')
+          .eq('workspace_id', state.currentWorkspaceId)
+          .order('scheduled_date', { ascending: true });
 
-      async function loadWorkspacePosts(wsId) {
-        if (!supabaseClient || !state.user) return;
-
-        try {
-          const { data: postsData, error: postsErr } = await supabaseClient
-            .from('content_posts')
-            .select(`
-              id,
-              workspace_id,
-              title,
-              platform,
-              format,
-              content_pillar,
-              status,
-              scheduled_date,
-              script_body,
-              created_at,
-              post_metrics (
-                id,
-                views,
-                reach,
-                likes,
-                comments,
-                shares,
-                saves
-              )
-            `)
-            .eq('workspace_id', wsId)
-            .order('scheduled_date', { ascending: true, nullsFirst: false });
-
-          if (postsErr) throw postsErr;
-
-          state.currentPosts = (postsData || []).map(row => {
-            const rawMetrics = Array.isArray(row.post_metrics)
-              ? (row.post_metrics[0] || null)
-              : (row.post_metrics || null);
+        if (error) {
+          showToast(`Gagal memuat konten: ${error.message}`, 'error');
+          state.currentPosts = [];
+        } else {
+          state.currentPosts = (data || []).map(row => {
+            const pm = Array.isArray(row.post_metrics) ? row.post_metrics[0] : row.post_metrics;
             return {
               ...row,
-              metrics: rawMetrics
+              metrics: pm || null
             };
           });
-
-          renderAll();
-        } catch (err) {
-          console.error('Gagal memuat konten workspace:', err);
-          showToast('Gagal memuat konten dari Supabase: ' + (err.message || 'Unknown error'), 'error');
         }
+        renderAll();
       }
 
-      async function seedInitialCloudWorkspaces() {
-        if (!supabaseClient || !state.user) return;
-        try {
-          const initialPayload = [
-            {
-              owner_id: state.user.id,
-              name: 'Workspace Utama (Cloud)',
-              is_public_demo: false,
-              target_ig_reach: 100000,
-              target_tt_reach: 150000
-            },
-            {
-              owner_id: state.user.id,
-              name: 'Brand & Proyek Pribadi (Cloud)',
-              is_public_demo: false,
-              target_ig_reach: 50000,
-              target_tt_reach: 80000
-            }
-          ];
-
-          const { data, error } = await supabaseClient
-            .from('workspaces')
-            .insert(initialPayload)
-            .select();
-
-          if (error) throw error;
-          state.cloudWorkspaces = (data || []).map(w => ({
-            ...w,
-            content_pillars: Array.isArray(w.content_pillars) && w.content_pillars.length > 0
-              ? w.content_pillars
-              : (getStoredPillarsForWorkspace(w.id) || [...DEFAULT_PILLARS])
-          }));
-        } catch (err) {
-          console.error('Gagal membuat workspace awal:', err);
+      function updateAuthUI() {
+        const loggedIn = Boolean(state.user);
+        toggleHidden('open-login-btn', loggedIn);
+        toggleHidden('logout-btn', !loggedIn);
+        toggleHidden('user-email-pill', !loggedIn);
+        if (loggedIn) {
+          setText('user-email-pill', state.user.email || 'Pemilik');
         }
-      }
 
-      async function loadCloudWorkspaces() {
-        if (!supabaseClient || !state.user) return;
-
-        try {
-          const { data, error } = await supabaseClient
-            .from('workspaces')
-            .select('*')
-            .order('created_at', { ascending: true });
-
-          if (error) throw error;
-
-          state.cloudWorkspaces = (data || []).map(w => ({
-            ...w,
-            content_pillars: Array.isArray(w.content_pillars) && w.content_pillars.length > 0
-              ? w.content_pillars
-              : (getStoredPillarsForWorkspace(w.id) || [...DEFAULT_PILLARS])
-          }));
-
-          if (state.cloudWorkspaces.length === 0) {
-            await seedInitialCloudWorkspaces();
-          }
-
-          refreshWorkspaceDropdown();
-
-          if (state.cloudWorkspaces.length > 0) {
-            const targetId = state.cloudWorkspaces.some(w => w.id === state.currentWorkspaceId)
-              ? state.currentWorkspaceId
-              : state.cloudWorkspaces[0].id;
-            await selectWorkspace(targetId);
-          } else {
-            renderAll();
-          }
-        } catch (err) {
-          console.error('Gagal memuat daftar workspace:', err);
-          showToast('Gagal memuat daftar workspace: ' + (err.message || 'Periksa tabel Supabase'), 'error');
-        }
-      }
-
-      async function bindSupabaseAuthListener() {
-        updateCloudStatusUI();
-        if (!supabaseClient) return;
-
-        try {
-          const { data: { session } } = await supabaseClient.auth.getSession();
-          if (session && session.user) {
-            state.user = session.user;
-            updateCloudStatusUI();
-            await loadCloudWorkspaces();
-          }
-
-          supabaseClient.auth.onAuthStateChange(async (_event, newSession) => {
-            const prevUserId = state.user ? state.user.id : null;
-            const nextUser = newSession ? newSession.user : null;
-            const nextUserId = nextUser ? nextUser.id : null;
-
-            state.user = nextUser;
-            updateCloudStatusUI();
-
-            if (nextUser && nextUserId !== prevUserId) {
-              await loadCloudWorkspaces();
-            } else if (!nextUser) {
-              state.cloudWorkspaces = [];
-              state.currentWorkspaceId = 'portfolio';
-              state.currentPosts = PORTFOLIO_DEMO_WORKSPACE.posts;
-              refreshWorkspaceDropdown();
-              renderAll();
-            }
+        const selectEl = $('workspace-select');
+        if (selectEl) {
+          let opts = `<option value="portfolio">Portfolio Demo — NaturaSkin ID (Read-Only)</option>`;
+          state.cloudWorkspaces.forEach(ws => {
+            opts += `<option value="${escapeHtml(ws.id)}">${escapeHtml(ws.name)}</option>`;
           });
-        } catch (err) {
-          console.warn('Auth check error:', err);
+          selectEl.innerHTML = opts;
+          selectEl.value = state.currentWorkspaceId;
         }
-      }
 
-      // =========================================================================
-      // 7. RENDERING ALL 4 VIEWS
-      // =========================================================================
-      function renderAll() {
+        const isDemo = isReadOnlyMode();
         const ws = getActiveWorkspace();
-        const readOnly = isReadOnlyMode();
-
         setText('topbar-title', `Halo, ${ws.name}`);
-        toggleHidden('readonly-badge', !readOnly);
-        toggleHidden('editable-badge', readOnly);
 
-        setText(
-          'topbar-subtitle',
-          readOnly
-            ? 'Studi kasus portofolio teranonimisasi — Login Pemilik untuk menyinkronkan data cloud'
-            : 'Workspace Cloud Aktif — Perubahan tersinkronisasi otomatis dengan Supabase'
-        );
+        toggleHidden('readonly-badge', !isDemo);
+        toggleHidden('editable-badge', isDemo);
 
-        setText('nav-count-planner', state.currentPosts.length);
-
-        const delWsBtn = $('open-delete-ws-btn');
-        if (delWsBtn) {
-          delWsBtn.disabled = readOnly;
-          delWsBtn.classList.toggle('opacity-50', readOnly);
-          delWsBtn.classList.toggle('cursor-not-allowed', readOnly);
-        }
-
-        syncAllPillarSelects();
-        renderPlanner();
-        renderExtractor();
-        renderAnalytics();
-        renderStrategist();
-      }
-
-      function renderPlanner() {
-        const platEl = $('filter-platform');
-        const pilEl = $('filter-pillar');
-        const platformFilter = platEl ? platEl.value : 'ALL';
-        const pillarFilter = pilEl ? pilEl.value : 'ALL';
-        const readOnly = isReadOnlyMode();
-
-        const filteredPosts = state.currentPosts.filter(p => {
-          const matchPlat = platformFilter === 'ALL' || p.platform === platformFilter;
-          const matchPil = pillarFilter === 'ALL' || p.content_pillar === pillarFilter;
-          return matchPlat && matchPil;
-        });
-
-        const kanbanView = $('planner-kanban-view');
-
-        if (state.plannerSubView === 'kanban') {
-          setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
-          setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
-          toggleHidden('planner-kanban-view', false);
-          toggleHidden('planner-calendar-view', true);
+        if (isDemo) {
+          setText('topbar-subtitle', 'Studi kasus portofolio teranonimisasi — Login Pemilik untuk menyinkronkan data cloud');
+          setClass('cloud-status-dot', 'w-2 h-2 rounded-full bg-amber-400');
+          setClass('cloud-status-label', 'text-[11px] font-semibold text-amber-300 flex items-center gap-1.5');
+          const lbl = $('cloud-status-label')?.querySelector('span:last-child');
+          if (lbl) lbl.textContent = 'Mode Portofolio';
+          setText('cloud-status-desc', 'Login sebagai pemilik untuk mengelola workspace cloud lintas perangkat.');
         } else {
-          setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
-          setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
-          toggleHidden('planner-calendar-view', false);
-          toggleHidden('planner-kanban-view', true);
-        }
-
-        // Kanban Board
-        if (kanbanView) {
-          const statuses = ['Ide', 'Produksi', 'Terjadwal', 'Published'];
-          kanbanView.innerHTML = statuses.map(status => {
-            const colPosts = filteredPosts.filter(p => p.status === status);
-            return `
-              <div data-status="${status}" class="kanban-col bg-slate-100/80 border border-slate-200/80 rounded-2xl p-3.5 flex flex-col gap-3 min-h-[380px] transition">
-                <div class="flex items-center justify-between px-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-extrabold text-slate-800">${status}</span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">${colPosts.length}</span>
-                  </div>
-                </div>
-                <div class="space-y-2.5 flex-1">
-                  ${colPosts.length === 0 ? `<div class="text-[11px] text-slate-400 text-center py-8 border border-dashed border-slate-300/70 rounded-xl">Tarik kartu ke sini atau kosong</div>` : ''}
-                  ${colPosts.map(p => `
-                    <div draggable="${!readOnly}" data-post-id="${escapeHTML(p.id)}" class="kanban-card bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs hover:border-emerald-400 transition ${readOnly ? '' : 'cursor-grab active:cursor-grabbing'}">
-                      <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span>
-                        <span class="text-[10px] font-medium text-slate-400">${escapeHTML(p.scheduled_date || '-')}</span>
-                      </div>
-                      <h4 data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn text-xs font-bold text-slate-900 hover:text-emerald-700 cursor-pointer leading-snug mb-2">
-                        ${escapeHTML(p.title)}
-                      </h4>
-                      <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate">${escapeHTML(p.content_pillar)}</span>
-                        ${p.metrics
-                          ? `<span class="text-[10px] font-extrabold text-emerald-600 shrink-0">ER ${calcER(p.metrics).toFixed(1)}%</span>`
-                          : `<select data-status-id="${escapeHTML(p.id)}" class="quick-status-select bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 cursor-pointer">
-                              ${statuses.map(s => `<option value="${s}" ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}
-                            </select>`
-                        }
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            `;
-          }).join('');
-          bindKanbanDragAndDrop();
-        }
-
-        // Dynamic Multi-Month & Multi-Year Calendar
-        const calGrid = $('calendar-grid');
-        if (calGrid) {
-          const year = state.calendarYear;
-          const month = state.calendarMonth;
-          const monthSelect = $('cal-month-select');
-          const yearSelect = $('cal-year-select');
-
-          if (monthSelect) monthSelect.value = String(month);
-          if (yearSelect) {
-            if (!Array.from(yearSelect.options).some(o => Number(o.value) === year)) {
-              const opt = document.createElement('option');
-              opt.value = String(year);
-              opt.textContent = String(year);
-              yearSelect.appendChild(opt);
-            }
-            yearSelect.value = String(year);
-          }
-
-          const startOffset = new Date(year, month, 1).getDay();
-          const totalDays = new Date(year, month + 1, 0).getDate();
-          const todayObj = new Date();
-          const todayStr = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
-          let cells = '';
-
-          for (let i = 0; i < startOffset; i++) {
-            cells += `<div class="min-h-[90px] rounded-xl bg-slate-50/70 border border-slate-100"></div>`;
-          }
-
-          for (let day = 1; day <= totalDays; day++) {
-            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            const isToday = dateStr === todayStr;
-            const dayPosts = filteredPosts.filter(p => p.scheduled_date === dateStr);
-            const badges = dayPosts.map(p => `
-              <button type="button" data-edit-id="${escapeHTML(p.id)}" class="edit-post-btn w-full text-left block truncate text-[10px] font-semibold px-1.5 py-0.5 rounded-md cursor-pointer ${getPlatformBadgeClass(p.platform)}">
-                ${escapeHTML(p.title)}
-              </button>
-            `).join('');
-
-            cells += `
-              <div class="group min-h-[90px] rounded-xl border ${isToday ? 'border-emerald-400 bg-emerald-50/20' : 'border-slate-200 bg-white'} p-1.5 flex flex-col gap-1 transition hover:border-slate-300">
-                <div class="flex items-center justify-between px-1">
-                  <span class="text-[11px] font-bold ${isToday ? 'bg-emerald-600 text-white px-1.5 py-0.2 rounded-md' : 'text-slate-500'}">${day}</span>
-                  <button type="button" data-add-date="${dateStr}" title="Jadwalkan konten di tanggal ini" class="add-date-post-btn opacity-0 group-hover:opacity-100 focus:opacity-100 w-4 h-4 rounded-md bg-slate-100 hover:bg-lime-300 text-slate-600 hover:text-slate-900 text-[11px] font-extrabold flex items-center justify-center transition cursor-pointer">
-                    +
-                  </button>
-                </div>
-                <div class="space-y-1 overflow-hidden">${badges}</div>
-              </div>
-            `;
-          }
-          calGrid.innerHTML = cells;
+          setText('topbar-subtitle', 'Workspace cloud aktif — perubahan tersinkronisasi otomatis ke Supabase');
+          setClass('cloud-status-dot', 'w-2 h-2 rounded-full bg-lime-400');
+          setClass('cloud-status-label', 'text-[11px] font-semibold text-lime-300 flex items-center gap-1.5');
+          const lbl = $('cloud-status-label')?.querySelector('span:last-child');
+          if (lbl) lbl.textContent = 'Cloud Aktif';
+          setText('cloud-status-desc', `Terhubung sebagai ${state.user.email}. Semua perubahan tersimpan di database.`);
         }
       }
 
-      function bindKanbanDragAndDrop() {
-        const cards = document.querySelectorAll('.kanban-card');
-        const cols = document.querySelectorAll('.kanban-col');
+      // =========================================================================
+      // 7. RENDER: CONTENT PLANNER (KANBAN & KALENDER)
+      // =========================================================================
+      function getFilteredPosts() {
+        const plat = $('filter-platform')?.value || 'ALL';
+        const pil = $('filter-pillar')?.value || 'ALL';
+        return state.currentPosts.filter(p => {
+          if (plat !== 'ALL' && p.platform !== plat) return false;
+          if (pil !== 'ALL' && p.content_pillar !== pil) return false;
+          return true;
+        });
+      }
 
-        cards.forEach(card => {
+      function renderKanban() {
+        const container = $('planner-kanban-view');
+        if (!container) return;
+
+        const statuses = [
+          { key: 'Ide', label: 'Ide & Konsep', badge: 'bg-slate-200 text-slate-800' },
+          { key: 'Produksi', label: 'Dalam Produksi', badge: 'bg-amber-100 text-amber-800' },
+          { key: 'Terjadwal', label: 'Terjadwal', badge: 'bg-sky-100 text-sky-800' },
+          { key: 'Published', label: 'Published', badge: 'bg-emerald-100 text-emerald-800' }
+        ];
+
+        const filtered = getFilteredPosts();
+        const isDemo = isReadOnlyMode();
+
+        container.innerHTML = statuses.map(col => {
+          const items = filtered.filter(p => p.status === col.key);
+          const cardsHtml = items.length > 0
+            ? items.map(post => {
+                const erVal = calcER(post.metrics);
+                const metricsChip = post.metrics
+                  ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">ER ${erVal.toFixed(1)}% · ${formatCompact(post.metrics.reach)} reach</span>`
+                  : '';
+                return `
+                  <div
+                    draggable="${!isDemo}"
+                    data-post-id="${escapeHtml(post.id)}"
+                    class="kanban-card bg-white rounded-xl border border-slate-200 hover:border-emerald-400 p-3.5 shadow-2xs transition cursor-pointer space-y-2.5"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      ${platformBadge(post.platform)}
+                      <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(post.scheduled_date || 'Tanpa jadwal')}</span>
+                    </div>
+                    <h4 class="text-xs font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(post.title)}</h4>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(post.content_pillar)}</span>
+                      <span class="text-[10px] font-medium text-slate-400">${escapeHtml(post.format)}</span>
+                    </div>
+                    ${metricsChip ? `<div class="pt-1">${metricsChip}</div>` : ''}
+                  </div>
+                `;
+              }).join('')
+            : `<div class="border border-dashed border-slate-200 rounded-xl p-6 text-center text-[11px] text-slate-400">Belum ada konten di kolom ini</div>`;
+
+          return `
+            <div data-status="${col.key}" class="kanban-col bg-slate-100/70 rounded-2xl border border-slate-200/80 p-3.5 flex flex-col gap-3 min-h-[340px] transition">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-bold text-slate-800">${col.label}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${col.badge}">${items.length}</span>
+              </div>
+              <div class="space-y-2.5 flex-1">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind card clicks & drag events
+        container.querySelectorAll('.kanban-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-post-id');
+            const post = state.currentPosts.find(p => String(p.id) === String(id));
+            if (post) openEditContentModal(post);
+          });
           card.addEventListener('dragstart', () => {
-            state.draggedPostId = card.dataset.postId;
+            state.draggedPostId = card.getAttribute('data-post-id');
             card.classList.add('opacity-50');
           });
           card.addEventListener('dragend', () => {
             card.classList.remove('opacity-50');
-            state.draggedPostId = null;
           });
         });
 
-        cols.forEach(col => {
+        container.querySelectorAll('.kanban-col').forEach(col => {
           col.addEventListener('dragover', (e) => {
             e.preventDefault();
             col.classList.add('drag-over');
@@ -1882,182 +1766,338 @@
           col.addEventListener('drop', async (e) => {
             e.preventDefault();
             col.classList.remove('drag-over');
-            const newStatus = col.dataset.status;
-            const postId = state.draggedPostId;
-            if (!postId || !newStatus) return;
-            await updatePostStatusCloud(postId, newStatus);
+            const newStatus = col.getAttribute('data-status');
+            if (!state.draggedPostId || !newStatus) return;
+            await updatePostStatus(state.draggedPostId, newStatus);
+            state.draggedPostId = null;
           });
         });
       }
 
-      async function updatePostStatusCloud(postId, newStatus) {
-        if (!guardEditable()) {
-          renderPlanner();
+      async function updatePostStatus(postId, newStatus) {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengubah status.', 'warning');
           return;
         }
-        try {
-          const { error } = await supabaseClient
-            .from('content_posts')
-            .update({ status: newStatus })
-            .eq('id', postId);
-          if (error) throw error;
+        const post = state.currentPosts.find(p => String(p.id) === String(postId));
+        if (!post || post.status === newStatus) return;
 
-          const post = state.currentPosts.find(p => p.id === postId);
-          if (post) post.status = newStatus;
-          showToast(`Status diubah ke "${newStatus}"`, 'success');
-          renderAll();
-        } catch (err) {
-          showToast('Gagal memperbarui status: ' + (err.message || 'Error'), 'error');
-        }
-      }
+        const oldStatus = post.status;
+        post.status = newStatus;
+        renderPlanner();
 
-      function renderExtractor() {
-        const select = $('ext-post-select');
-        if (!select) return;
+        const { error } = await supabaseClient
+          .from('content_posts')
+          .update({ status: newStatus })
+          .eq('id', postId);
 
-        if (state.currentPosts.length === 0) {
-          select.innerHTML = `<option value="">Belum ada konten di workspace ini</option>`;
+        if (error) {
+          post.status = oldStatus;
+          renderPlanner();
+          showToast(`Gagal memperbarui status: ${error.message}`, 'error');
         } else {
-          select.innerHTML = state.currentPosts.map(p => `
-            <option value="${escapeHTML(p.id)}">[${escapeHTML(p.platform)}] ${escapeHTML(p.title)} (${escapeHTML(p.status)})</option>
-          `).join('');
+          showToast(`Status dipindahkan ke "${newStatus}"`, 'success');
         }
-        updateLiveExtractorER();
       }
 
-      function updateLiveExtractorER() {
-        const reach = Number(($('ext-reach') || {}).value) || 0;
-        const likes = Number(($('ext-likes') || {}).value) || 0;
-        const comments = Number(($('ext-comments') || {}).value) || 0;
-        const shares = Number(($('ext-shares') || {}).value) || 0;
-        const saves = Number(($('ext-saves') || {}).value) || 0;
+      function renderCalendar() {
+        const grid = $('calendar-grid');
+        if (!grid) return;
+
+        const mSelect = $('cal-month-select');
+        const ySelect = $('cal-year-select');
+        if (mSelect) mSelect.value = String(state.calendarMonth);
+        if (ySelect) {
+          if (!Array.from(ySelect.options).some(o => Number(o.value) === state.calendarYear)) {
+            const opt = document.createElement('option');
+            opt.value = String(state.calendarYear);
+            opt.textContent = String(state.calendarYear);
+            ySelect.appendChild(opt);
+          }
+          ySelect.value = String(state.calendarYear);
+        }
+
+        const year = state.calendarYear;
+        const month = state.calendarMonth;
+        const firstDayOfWeek = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const filtered = getFilteredPosts();
+        const todayStr = new Date().toISOString().slice(0, 10);
+
+        let cellsHtml = '';
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          cellsHtml += `<div class="min-h-[96px] bg-slate-50/60 rounded-xl border border-slate-100 p-2"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const dayPosts = filtered.filter(p => p.scheduled_date === dateStr);
+          const isToday = dateStr === todayStr;
+
+          const pillsHtml = dayPosts.map(p => {
+            const dot = p.platform === 'Instagram' ? 'bg-pink-500' : p.platform === 'TikTok' ? 'bg-slate-900' : 'bg-rose-600';
+            return `
+              <button type="button" data-cal-post-id="${escapeHtml(p.id)}" class="cal-post-pill w-full text-left flex items-center gap-1.5 px-1.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-[10px] font-semibold text-slate-800 truncate transition cursor-pointer">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dot}"></span>
+                <span class="truncate">${escapeHtml(p.title)}</span>
+              </button>
+            `;
+          }).join('');
+
+          cellsHtml += `
+            <div class="group min-h-[96px] bg-white hover:border-slate-300 rounded-xl border ${isToday ? 'border-emerald-500 ring-1 ring-emerald-500/20' : 'border-slate-200'} p-2 flex flex-col gap-1 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold ${isToday ? 'px-1.5 py-0.5 rounded-md bg-emerald-600 text-white' : 'text-slate-700'}">${day}</span>
+                <button type="button" data-add-date="${dateStr}" title="Tambah konten di tanggal ini" class="cal-add-btn opacity-0 group-hover:opacity-100 w-5 h-5 rounded-md bg-slate-100 hover:bg-lime-400 text-slate-700 font-bold text-xs flex items-center justify-center transition cursor-pointer">+</button>
+              </div>
+              <div class="space-y-1 overflow-y-auto max-h-20">
+                ${pillsHtml}
+              </div>
+            </div>
+          `;
+        }
+
+        grid.innerHTML = cellsHtml;
+
+        grid.querySelectorAll('.cal-post-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-cal-post-id');
+            const post = state.currentPosts.find(p => String(p.id) === String(id));
+            if (post) openEditContentModal(post);
+          });
+        });
+
+        grid.querySelectorAll('.cal-add-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dt = btn.getAttribute('data-add-date');
+            openNewContentModal(dt);
+          });
+        });
+      }
+
+      function renderPlanner() {
+        setText('nav-count-planner', state.currentPosts.length);
+        renderKanban();
+        renderCalendar();
+      }
+
+      // =========================================================================
+      // 8. RENDER: AI METRICS EXTRACTOR
+      // =========================================================================
+      function renderExtractorSelect() {
+        const sel = $('ext-post-select');
+        if (!sel) return;
+        const prev = sel.value;
+        if (state.currentPosts.length === 0) {
+          sel.innerHTML = `<option value="">(Belum ada konten di workspace ini)</option>`;
+          return;
+        }
+        sel.innerHTML = state.currentPosts.map(p =>
+          `<option value="${escapeHtml(p.id)}">[${escapeHtml(p.platform)}] ${escapeHtml(p.title)}</option>`
+        ).join('');
+        if (state.currentPosts.some(p => String(p.id) === String(prev))) {
+          sel.value = prev;
+        }
+      }
+
+      function updateExtractorERPreview() {
+        const reach = Number($('ext-reach')?.value) || 0;
+        const likes = Number($('ext-likes')?.value) || 0;
+        const comments = Number($('ext-comments')?.value) || 0;
+        const shares = Number($('ext-shares')?.value) || 0;
+        const saves = Number($('ext-saves')?.value) || 0;
         const er = reach > 0 ? ((likes + comments + shares + saves) / reach) * 100 : 0;
         setText('ext-calculated-er', `${er.toFixed(2)}%`);
       }
 
-      function runScanSimulation(platformPreset) {
-        const bar = $('extractor-bar');
-        toggleHidden('extractor-progress-wrap', false);
-        toggleHidden('extractor-ai-note', true);
-        setText('extractor-badge', 'Scanning...');
-        setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800');
-        setText('extractor-step-label', 'Mengekstrak frame OCR dari screen record...');
-        setText('extractor-pct', '35%');
-        if (bar) bar.style.width = '35%';
-
-        setTimeout(() => {
-          setText('extractor-step-label', 'Memetakan Reach, Likes, Saves & Shares...');
-          setText('extractor-pct', '78%');
-          if (bar) bar.style.width = '78%';
-        }, 420);
-
-        setTimeout(() => {
-          toggleHidden('extractor-progress-wrap', true);
-          setText('extractor-badge', 'Simulasi (99.1%)');
-          setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800');
-
-          const isTikTok = platformPreset === 'TikTok';
-          if ($('ext-views')) $('ext-views').value = isTikTok ? 58400 : 31900;
-          if ($('ext-reach')) $('ext-reach').value = isTikTok ? 46200 : 25400;
-          if ($('ext-likes')) $('ext-likes').value = isTikTok ? 2740 : 1380;
-          if ($('ext-comments')) $('ext-comments').value = isTikTok ? 134 : 79;
-          if ($('ext-shares')) $('ext-shares').value = isTikTok ? 390 : 210;
-          if ($('ext-saves')) $('ext-saves').value = isTikTok ? 920 : 640;
-          updateLiveExtractorER();
-
-          showToast('Angka simulasi siap! Klik Simpan Metrik ke Cloud.', 'success');
-        }, 900);
+      function fillExtractorFields(metrics) {
+        if ($('ext-views')) $('ext-views').value = Number(metrics.views) || 0;
+        if ($('ext-reach')) $('ext-reach').value = Number(metrics.reach) || 0;
+        if ($('ext-likes')) $('ext-likes').value = Number(metrics.likes) || 0;
+        if ($('ext-comments')) $('ext-comments').value = Number(metrics.comments) || 0;
+        if ($('ext-shares')) $('ext-shares').value = Number(metrics.shares) || 0;
+        if ($('ext-saves')) $('ext-saves').value = Number(metrics.saves) || 0;
+        updateExtractorERPreview();
       }
 
-      async function extractMetricsWithGemini(file) {
-        const maxBytes = 18 * 1024 * 1024;
-        if (file.size > maxBytes) {
-          showToast('Ukuran file melebihi 18 MB. Potong video screen record menjadi 5–15 detik atau gunakan screenshot.', 'warning');
+      async function runSimulatedScan(platform) {
+        toggleHidden('extractor-progress-wrap', false);
+        toggleHidden('extractor-ai-note', true);
+        setText('extractor-badge', 'Memindai...');
+        setText('extractor-step-label', `Mengekstrak OCR metrik ${platform}...`);
+        setText('extractor-pct', '45%');
+        const bar = $('extractor-bar');
+        if (bar) bar.style.width = '45%';
+
+        await new Promise(r => setTimeout(r, 450));
+        setText('extractor-pct', '100%');
+        if (bar) bar.style.width = '100%';
+
+        const sample = platform === 'Instagram'
+          ? { views: 38400, reach: 29100, likes: 1640, comments: 94, shares: 240, saves: 780 }
+          : { views: 74200, reach: 58900, likes: 3810, comments: 175, shares: 520, saves: 1190 };
+
+        fillExtractorFields(sample);
+        setText('extractor-badge', 'Ekstraksi Selesai');
+        setText('extractor-ai-note', `Simulasi ${platform} berhasil: periksa konten target di bawah lalu klik "Simpan Metrik ke Cloud".`);
+        toggleHidden('extractor-ai-note', false);
+        setTimeout(() => toggleHidden('extractor-progress-wrap', true), 600);
+      }
+
+      async function handleMediaUploadForExtraction(file) {
+        if (!file) return;
+        setText('uploaded-file-name', file.name);
+
+        if (file.size > 18 * 1024 * 1024) {
+          showToast('Ukuran file melebihi 18 MB. Kompres video terlebih dahulu atau gunakan screenshot.', 'warning');
           return;
         }
 
-        const bar = $('extractor-bar');
+        if (!getEffectiveGeminiKey()) {
+          showToast('Masukkan Gemini API Key terlebih dahulu lewat tombol "Gemini AI" di pojok kanan atas.', 'warning');
+          openModal('gemini-modal');
+          return;
+        }
+
         toggleHidden('extractor-progress-wrap', false);
         toggleHidden('extractor-ai-note', true);
-        setText('extractor-badge', 'Gemini AI Reading...');
-        setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800');
-        setText('extractor-step-label', 'Mengunggah & memindai video/screenshot dengan Gemini 3 Flash...');
-        setText('extractor-pct', '45%');
-        if (bar) bar.style.width = '45%';
+        setText('extractor-badge', 'Membaca Media...');
+        setText('extractor-step-label', 'Mengonversi file & mengirim ke Gemini 3 Flash...');
+        setText('extractor-pct', '40%');
+        const bar = $('extractor-bar');
+        if (bar) bar.style.width = '40%';
 
         try {
           const base64Data = await fileToBase64(file);
-          const mimeType = file.type || (file.name.toLowerCase().endsWith('.mp4') ? 'video/mp4' : 'image/png');
+          setText('extractor-step-label', 'AI sedang mengekstrak angka Views, Reach, Likes, Comments, Shares & Saves...');
+          setText('extractor-pct', '75%');
+          if (bar) bar.style.width = '75%';
 
-          setText('extractor-step-label', 'Mengekstrak angka metrik performa sosial media...');
-          setText('extractor-pct', '80%');
-          if (bar) bar.style.width = '80%';
+          const promptText = `Kamu adalah AI Social Media Metrics Extractor. Baca angka insight dari rekaman layar atau screenshot media sosial ini.
+Keluarkan HANYA objek JSON valid tanpa markdown dengan struktur persis berikut:
+{
+  "detected_platform": "Instagram" | "TikTok" | "YouTube",
+  "detected_title": "judul atau potongan caption yang terlihat jika ada, atau string kosong",
+  "views": 0,
+  "reach": 0,
+  "likes": 0,
+  "comments": 0,
+  "shares": 0,
+  "saves": 0,
+  "notes": "catatan singkat hasil pembacaan"
+}
+Jika salah satu metrik tidak terlihat (misalnya reach tidak tampil di TikTok), samakan nilai reach dengan views.`;
 
-          const prompt = `Analisis rekaman layar (screen record) atau tangkapan layar (screenshot) halaman Insight / Analytics media sosial (Instagram Reels/Post, TikTok, atau YouTube) pada media ini.
-Ekstrak angka metrik performa konten secara akurat. Jika ada singkatan seperti 12.5K atau 1.2M, ubah menjadi angka bulat penuh (misal 12500 atau 1200000). Jika salah satu metrik tidak terlihat di layar, isi dengan 0 (untuk reach, jika hanya views/tayangan yang terlihat dan reach tidak terpisah, samakan reach dengan views).`;
-
-          const payload = {
+          const result = await callGeminiWithBackoff({
             contents: [{
-              role: 'user',
               parts: [
-                { text: prompt },
-                { inlineData: { mimeType, data: base64Data } }
+                { text: promptText },
+                { inlineData: { mimeType: file.type || 'image/png', data: base64Data } }
               ]
             }],
             generationConfig: {
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: 'OBJECT',
-                properties: {
-                  detected_platform: { type: 'STRING' },
-                  views: { type: 'INTEGER' },
-                  reach: { type: 'INTEGER' },
-                  likes: { type: 'INTEGER' },
-                  comments: { type: 'INTEGER' },
-                  shares: { type: 'INTEGER' },
-                  saves: { type: 'INTEGER' },
-                  summary_note: { type: 'STRING' }
-                },
-                required: ['detected_platform', 'views', 'reach', 'likes', 'comments', 'shares', 'saves', 'summary_note']
-              }
+              responseMimeType: 'application/json'
             }
-          };
+          });
 
-          const result = await callGeminiWithBackoff(payload);
-          const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawJson) throw new Error('Respons Gemini kosong.');
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          const parsed = JSON.parse(rawText);
 
-          const parsed = JSON.parse(rawJson);
+          fillExtractorFields(parsed);
 
-          if ($('ext-views')) $('ext-views').value = Number(parsed.views) || 0;
-          if ($('ext-reach')) $('ext-reach').value = Number(parsed.reach) || 0;
-          if ($('ext-likes')) $('ext-likes').value = Number(parsed.likes) || 0;
-          if ($('ext-comments')) $('ext-comments').value = Number(parsed.comments) || 0;
-          if ($('ext-shares')) $('ext-shares').value = Number(parsed.shares) || 0;
-          if ($('ext-saves')) $('ext-saves').value = Number(parsed.saves) || 0;
-          updateLiveExtractorER();
-
-          toggleHidden('extractor-progress-wrap', true);
-          setText('extractor-badge', `Gemini AI (${parsed.detected_platform || 'Terbaca'})`);
-          setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800');
-
-          if (parsed.summary_note) {
-            setText('extractor-ai-note', `Catatan AI (${parsed.detected_platform}): ${parsed.summary_note}`);
-            toggleHidden('extractor-ai-note', false);
+          // Auto-match konten target jika judul mirip ditemukan
+          if (parsed.detected_title && state.currentPosts.length > 0) {
+            const needle = parsed.detected_title.toLowerCase().slice(0, 20);
+            const matched = state.currentPosts.find(p => (p.title || '').toLowerCase().includes(needle));
+            if (matched && $('ext-post-select')) {
+              $('ext-post-select').value = matched.id;
+            }
           }
 
-          showToast('Metrik berhasil diekstrak oleh Gemini AI! Periksa angka lalu simpan ke Cloud.', 'success');
+          setText('extractor-pct', '100%');
+          if (bar) bar.style.width = '100%';
+          setText('extractor-badge', 'Terbaca oleh AI');
+          setText('extractor-ai-note', `Gemini AI (${parsed.detected_platform || 'Social'}): ${parsed.notes || 'Metrik berhasil diekstrak. Silakan verifikasi sebelum menyimpan.'}`);
+          toggleHidden('extractor-ai-note', false);
+          showToast('Metrik berhasil diekstrak oleh Gemini AI!', 'success');
         } catch (err) {
-          toggleHidden('extractor-progress-wrap', true);
-          setText('extractor-badge', 'Gagal Scan');
-          setClass('extractor-badge', 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800');
-          showToast('Ekstraksi Gemini gagal: ' + (err.message || 'Pastikan Gemini API Key sudah diisi di tombol Gemini AI.'), 'error');
+          setText('extractor-badge', 'Gagal');
+          showToast(`Ekstraksi AI gagal: ${err.message}`, 'error');
+        } finally {
+          setTimeout(() => toggleHidden('extractor-progress-wrap', true), 700);
         }
+      }
+
+      // =========================================================================
+      // 9. RENDER: ANALYTICS & REPORT (PER BULAN / RENTANG TANGGAL / SEMUA)
+      // =========================================================================
+      function getAnalyticsPeriodLabel() {
+        if (state.analyticsPeriodMode === 'all') {
+          return 'Semua Waktu';
+        }
+        if (state.analyticsPeriodMode === 'range') {
+          const s = state.analyticsStartDate || '...';
+          const e = state.analyticsEndDate || '...';
+          return `${s} s.d. ${e}`;
+        }
+        return `${MONTH_NAMES_ID[state.analyticsMonth] || ''} ${state.analyticsYear}`;
+      }
+
+      function getAnalyticsFilteredPosts() {
+        if (state.analyticsPeriodMode === 'all') {
+          return state.currentPosts;
+        }
+        if (state.analyticsPeriodMode === 'month') {
+          const prefix = `${state.analyticsYear}-${String(state.analyticsMonth + 1).padStart(2, '0')}`;
+          return state.currentPosts.filter(p => (p.scheduled_date || '').startsWith(prefix));
+        }
+        const start = state.analyticsStartDate || '';
+        const end = state.analyticsEndDate || '';
+        return state.currentPosts.filter(p => {
+          const d = p.scheduled_date || '';
+          if (!d) return false;
+          if (start && d < start) return false;
+          if (end && d > end) return false;
+          return true;
+        });
       }
 
       function renderAnalytics() {
         const ws = getActiveWorkspace();
-        const posts = state.currentPosts;
+        const modeSelect = $('analytics-period-mode');
+        const monthSelect = $('analytics-month-select');
+        const yearSelect = $('analytics-year-select');
+        const startInput = $('analytics-start-date');
+        const endInput = $('analytics-end-date');
+
+        if (modeSelect) modeSelect.value = state.analyticsPeriodMode;
+        toggleHidden('analytics-month-controls', state.analyticsPeriodMode !== 'month');
+        toggleHidden('analytics-range-controls', state.analyticsPeriodMode !== 'range');
+
+        if (monthSelect) monthSelect.value = String(state.analyticsMonth);
+        if (yearSelect) {
+          if (!Array.from(yearSelect.options).some(o => Number(o.value) === state.analyticsYear)) {
+            const opt = document.createElement('option');
+            opt.value = String(state.analyticsYear);
+            opt.textContent = String(state.analyticsYear);
+            yearSelect.appendChild(opt);
+          }
+          yearSelect.value = String(state.analyticsYear);
+        }
+        if (startInput) startInput.value = state.analyticsStartDate;
+        if (endInput) endInput.value = state.analyticsEndDate;
+
+        const periodLabel = getAnalyticsPeriodLabel();
+        setText('analytics-active-period-badge', periodLabel);
+        setText('kpi-total-sub', `Periode: ${periodLabel}`);
+        setText(
+          'goal-health-period-badge',
+          state.analyticsPeriodMode === 'month'
+            ? `Target Bulanan (${periodLabel})`
+            : `Benchmark Bulanan (${periodLabel})`
+        );
+
+        const posts = getAnalyticsFilteredPosts();
         const published = posts.filter(p => p.status === 'Published');
         const scheduled = posts.filter(p => p.status === 'Terjadwal');
         const measured = posts.filter(p => p.metrics && Number(p.metrics.reach) > 0);
@@ -2074,421 +2114,323 @@ Ekstrak angka metrik performa konten secara akurat. Jika ada singkatan seperti 1
         // Goal Health
         const goalGrid = $('goal-health-grid');
         if (goalGrid) {
-          const igReach = posts.filter(p => p.platform === 'Instagram' && p.metrics).reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
-          const ttReach = posts.filter(p => p.platform === 'TikTok' && p.metrics).reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
+          const igReach = posts
+            .filter(p => p.platform === 'Instagram' && p.metrics)
+            .reduce((sum, p) => sum + (Number(p.metrics.reach) || 0), 0);
+          const ttReach = posts
+            .filter(p => p.platform === 'TikTok' && p.metrics)
+            .reduce((sum, p) => sum + (Number(p.metrics.reach) || 0), 0);
           const ytPosts = posts.filter(p => p.platform === 'YouTube');
-          const ytViews = ytPosts.filter(p => p.metrics).reduce((s, p) => s + (Number(p.metrics.views) || 0), 0);
+          const ytViews = ytPosts.reduce((sum, p) => sum + (Number(p.metrics?.views) || 0), 0);
 
-          const targetIG = Number(ws.target_ig_reach) || 100000;
-          const targetTT = Number(ws.target_tt_reach) || 150000;
-          const pctIG = Math.min(100, Math.round((igReach / targetIG) * 100));
-          const pctTT = Math.min(100, Math.round((ttReach / targetTT) * 100));
+          const igTarget = Number(ws.target_ig_reach) || 100000;
+          const ttTarget = Number(ws.target_tt_reach) || 150000;
+          const igPct = Math.min(100, Math.round((igReach / igTarget) * 100));
+          const ttPct = Math.min(100, Math.round((ttReach / ttTarget) * 100));
 
           goalGrid.innerHTML = `
-            <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Instagram Reach
+            <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-pink-500"></span> Instagram Reach
                 </span>
-                <span class="text-sm font-extrabold ${pctIG >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pctIG}%</span>
+                <span class="text-xs font-extrabold ${igPct >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${igPct}%</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
-                <div class="h-full rounded-full transition-all duration-500 ${pctIG >= 75 ? 'bg-emerald-500' : 'bg-amber-400'}" style="width: ${pctIG}%"></div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-pink-500 rounded-full transition-all duration-500" style="width: ${igPct}%"></div>
               </div>
               <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span>Aktual: <strong class="text-slate-800">${formatNumber(igReach)}</strong></span>
-                <span>Target: <strong class="text-slate-800">${formatNumber(targetIG)}</strong></span>
+                <span>Aktual: <strong class="text-slate-800">${formatCompact(igReach)}</strong></span>
+                <span>Target: <strong class="text-slate-800">${formatCompact(igTarget)}</strong></span>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> TikTok Reach
+            <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-900"></span> TikTok Reach
                 </span>
-                <span class="text-sm font-extrabold ${pctTT >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${pctTT}%</span>
+                <span class="text-xs font-extrabold ${ttPct >= 80 ? 'text-emerald-600' : 'text-amber-600'}">${ttPct}%</span>
               </div>
-              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2">
-                <div class="h-full rounded-full transition-all duration-500 ${pctTT >= 75 ? 'bg-emerald-500' : 'bg-amber-400'}" style="width: ${pctTT}%"></div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-slate-900 rounded-full transition-all duration-500" style="width: ${ttPct}%"></div>
               </div>
               <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span>Aktual: <strong class="text-slate-800">${formatNumber(ttReach)}</strong></span>
-                <span>Target: <strong class="text-slate-800">${formatNumber(targetTT)}</strong></span>
+                <span>Aktual: <strong class="text-slate-800">${formatCompact(ttReach)}</strong></span>
+                <span>Target: <strong class="text-slate-800">${formatCompact(ttTarget)}</strong></span>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60 flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> YouTube Ringkasan
+            <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-600"></span> YouTube Ringkasan
                 </span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">${ytPosts.length} Konten</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${ytPosts.length} Konten</span>
               </div>
-              <div class="text-lg font-extrabold text-slate-900 my-1">${formatNumber(ytViews)} <span class="text-xs font-medium text-slate-500">Total Views</span></div>
-              <p class="text-[11px] text-slate-500">Shorts & Long-form dalam antrean/tayang</p>
+              <div class="flex items-baseline gap-1.5 pt-0.5">
+                <span class="text-xl font-extrabold text-slate-900">${formatCompact(ytViews)}</span>
+                <span class="text-xs text-slate-500">Total Views</span>
+              </div>
+              <p class="text-[11px] text-slate-500">Shorts & Long-form pada periode ini</p>
             </div>
           `;
         }
 
-        // Content Pillar Performance Breakdown
+        // Pillar Breakdown
         const pillars = getActivePillars();
-        const statsByPillar = pillars.map((pillar, idx) => {
-          const items = measured.filter(p => p.content_pillar === pillar);
-          const totalReach = items.reduce((s, p) => s + (Number(p.metrics.reach) || 0), 0);
-          const pAvgER = items.length > 0
-            ? items.reduce((s, p) => s + calcER(p.metrics), 0) / items.length
+        const pillarStats = pillars.map((name, idx) => {
+          const pPosts = posts.filter(p => p.content_pillar === name);
+          const pMeasured = pPosts.filter(p => p.metrics && Number(p.metrics.reach) > 0);
+          const totalReach = pPosts.reduce((s, p) => s + (Number(p.metrics?.reach) || 0), 0);
+          const pillarAvgER = pMeasured.length > 0
+            ? pMeasured.reduce((s, p) => s + calcER(p.metrics), 0) / pMeasured.length
             : 0;
           return {
-            pillar,
-            count: items.length,
+            name,
+            count: pPosts.length,
             totalReach,
-            avgER: pAvgER,
-            color: PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length]
+            avgER: pillarAvgER,
+            dot: PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length]
           };
         });
 
-        const maxER = Math.max(8, ...statsByPillar.map(s => s.avgER));
-        const barsEl = $('pillar-bars-container');
-        if (barsEl) {
-          barsEl.innerHTML = statsByPillar.map(s => {
+        const barsContainer = $('pillar-bars-container');
+        if (barsContainer) {
+          const maxER = Math.max(10, ...pillarStats.map(s => s.avgER));
+          barsContainer.innerHTML = pillarStats.map(s => {
             const widthPct = Math.min(100, Math.round((s.avgER / maxER) * 100));
             return `
-              <div>
-                <div class="flex items-center justify-between text-xs mb-1.5">
-                  <span class="font-bold text-slate-800 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full ${s.color}"></span>
-                    ${escapeHTML(s.pillar)}
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="flex items-center gap-2 text-slate-800">
+                    <span class="w-2.5 h-2.5 rounded-full ${s.dot}"></span>
+                    ${escapeHtml(s.name)}
                   </span>
-                  <span class="font-extrabold text-slate-900">${s.avgER.toFixed(2)}%</span>
+                  <span class="text-slate-900">${s.avgER.toFixed(2)}%</span>
                 </div>
-                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full rounded-full ${s.color} transition-all duration-500" style="width: ${widthPct}%"></div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${widthPct}%"></div>
                 </div>
               </div>
             `;
           }).join('');
         }
 
-        const pilTable = $('pillar-table-body');
-        if (pilTable) {
-          pilTable.innerHTML = statsByPillar.map(s => `
+        const pillarTableBody = $('pillar-table-body');
+        if (pillarTableBody) {
+          pillarTableBody.innerHTML = pillarStats.map(s => `
             <tr>
-              <td class="py-3 font-semibold text-slate-800">${escapeHTML(s.pillar)}</td>
+              <td class="py-3 font-semibold text-slate-800">${escapeHtml(s.name)}</td>
               <td class="py-3 text-right text-slate-600">${s.count}</td>
-              <td class="py-3 text-right font-semibold text-slate-800">${formatNumber(s.totalReach)}</td>
-              <td class="py-3 text-right font-extrabold text-emerald-600">${s.avgER.toFixed(2)}%</td>
+              <td class="py-3 text-right font-semibold text-slate-800">${formatCompact(s.totalReach)}</td>
+              <td class="py-3 text-right font-bold text-emerald-600">${s.avgER.toFixed(2)}%</td>
             </tr>
           `).join('');
         }
 
-        const leaderboardEl = $('leaderboard-table-body');
-        if (leaderboardEl) {
-          if (measured.length === 0) {
-            leaderboardEl.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada konten dengan metrik di workspace ini.</td></tr>`;
+        // Leaderboard Table
+        const leaderboardBody = $('leaderboard-table-body');
+        if (leaderboardBody) {
+          const ranked = [...measured].sort((a, b) => calcER(b.metrics) - calcER(a.metrics));
+          if (ranked.length === 0) {
+            leaderboardBody.innerHTML = `
+              <tr>
+                <td colspan="7" class="py-8 text-center text-xs text-slate-400">
+                  Belum ada konten dengan metrik pada periode ${escapeHtml(periodLabel)}.
+                </td>
+              </tr>
+            `;
           } else {
-            const ranked = [...measured].sort((a, b) => calcER(b.metrics) - calcER(a.metrics));
-            leaderboardEl.innerHTML = ranked.map((p, i) => {
+            leaderboardBody.innerHTML = ranked.map((p, idx) => {
               const m = p.metrics;
               const savesShares = (Number(m.saves) || 0) + (Number(m.shares) || 0);
+              const er = calcER(m);
               return `
-                <tr class="hover:bg-slate-50/80">
-                  <td class="py-3 font-bold text-slate-900">
-                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-900 text-lime-400 text-[10px] font-extrabold mr-2">${i + 1}</span>
-                    ${escapeHTML(p.title)}
+                <tr class="hover:bg-slate-50/80 transition">
+                  <td class="py-3 pr-3 font-bold text-slate-900">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-extrabold mr-2">#${idx + 1}</span>
+                    ${escapeHtml(p.title)}
                   </td>
-                  <td class="py-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${getPlatformBadgeClass(p.platform)}">${escapeHTML(p.platform)}</span></td>
-                  <td class="py-3 text-slate-600">${escapeHTML(p.content_pillar)}</td>
-                  <td class="py-3 text-right font-medium text-slate-700">${formatNumber(m.views)}</td>
-                  <td class="py-3 text-right font-medium text-slate-700">${formatNumber(m.reach)}</td>
-                  <td class="py-3 text-right font-semibold text-slate-800">${formatNumber(savesShares)}</td>
-                  <td class="py-3 text-right font-extrabold text-emerald-600">${calcER(m).toFixed(2)}%</td>
+                  <td class="py-3">${platformBadge(p.platform)}</td>
+                  <td class="py-3 text-slate-600 font-medium">${escapeHtml(p.content_pillar)}</td>
+                  <td class="py-3 text-right font-semibold text-slate-700">${formatCompact(m.views)}</td>
+                  <td class="py-3 text-right font-semibold text-slate-700">${formatCompact(m.reach)}</td>
+                  <td class="py-3 text-right font-semibold text-slate-700">${formatCompact(savesShares)}</td>
+                  <td class="py-3 text-right font-extrabold text-emerald-600">${er.toFixed(2)}%</td>
                 </tr>
               `;
             }).join('');
           }
         }
-      }
 
-      function renderStrategist() {
-        const pillars = getActivePillars();
-        const measured = state.currentPosts.filter(p => p.metrics && Number(p.metrics.reach) > 0);
-        let bestPillar = pillars[0] || 'Problem-Solution';
-        let bestER = 0;
-
-        pillars.forEach(pil => {
-          const items = measured.filter(p => p.content_pillar === pil);
-          if (items.length > 0) {
-            const avg = items.reduce((s, p) => s + calcER(p.metrics), 0) / items.length;
-            if (avg > bestER) {
-              bestER = avg;
-              bestPillar = pil;
-            }
-          }
-        });
-
-        setText(
-          'ai-insight-headline',
-          bestER > 0
-            ? `Pilar "${bestPillar}" menghasilkan Engagement Rate tertinggi (${bestER.toFixed(2)}%).`
-            : `Rekomendasi Fokus Awal: Pilar "${bestPillar}" untuk membangun retensi audiens.`
-        );
-
-        const autofillBtn = $('autofill-best-pillar-btn');
-        if (autofillBtn) autofillBtn.dataset.bestPillar = bestPillar;
-
-        if (!state.lastGeneratedScript) {
-          renderFallbackScript();
+        // Update AI Script Generator banner insight
+        const bestPillar = [...pillarStats].sort((a, b) => b.avgER - a.avgER)[0];
+        if (bestPillar && bestPillar.avgER > 0) {
+          setText('ai-insight-headline', `Pilar "${bestPillar.name}" menghasilkan Engagement Rate tertinggi (${bestPillar.avgER.toFixed(2)}%).`);
         }
       }
 
-      function renderFallbackScript() {
-        const topic = (($('sg-topic') || {}).value || '').trim() || 'Produk Utama Brand';
-        const platform = ($('sg-platform') || {}).value || 'Instagram';
-        const pillar = ($('sg-pillar') || {}).value || 'Problem-Solution';
-        const goal = ($('sg-goal') || {}).value || 'saves';
-        const tone = ($('sg-tone') || {}).value || 'friendly';
+      // =========================================================================
+      // 10. RENDER: AI SCRIPT GENERATOR
+      // =========================================================================
+      function renderScriptOutput(scriptObj) {
+        state.lastGeneratedScript = scriptObj;
+        const box = $('script-output-box');
+        if (!box) return;
 
-        const hookMap = {
-          friendly: `Jujur, awalnya aku kira "${topic}" cuma gimmick—sampai aku tes sendiri selama 7 hari penuh.`,
-          expert: `Data lapangan nunjukin 73% orang masih salah langkah soal "${topic}". Ini cara benernya dalam 30 detik.`,
-          bold: `Stop buang uang kamu kalau belum tahu 1 fakta penting di balik "${topic}" ini!`
-        };
+        box.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-900 text-white space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-lime-400">01 · Hook (0–3 Detik Pertama)</span>
+              <span class="text-[10px] text-slate-400">${escapeHtml(scriptObj.platform)} · ${escapeHtml(scriptObj.pillar)}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold leading-snug">"${escapeHtml(scriptObj.hook)}"</p>
+          </div>
 
-        const ctaMap = {
-          saves: `Save postingan ini sekarang biar nggak lupa pas mau praktik nanti, dan share ke temanmu yang butuh!`,
-          awareness: `Tulis pengalamanmu di kolom komentar—kamu tim yang setuju atau punya cara lain?`,
-          conversion: `Cek detail lengkapnya lewat tautan di bio / keranjang sebelum stok batch ini habis.`
-        };
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">02 · Isi & Visual / Audio Cues</span>
+            <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(scriptObj.body)}</p>
+          </div>
 
-        const hook = hookMap[tone] || hookMap.friendly;
-        const body = `1. [00:03 - 00:12] Visual: Close-up masalah nyata yang sering dialami audiens terkait ${topic}.\n2. [00:12 - 00:25] Audio/Visual: Demonstrasikan solusi praktis dengan angle "${pillar}" secara to-the-point.\n3. [00:25 - 00:35] Bukti: Tunjukkan hasil before-after atau poin kunci agar penonton merasa mendapat nilai ekstra.`;
-        const cta = ctaMap[goal] || ctaMap.saves;
-
-        displayGeneratedScript({
-          topic,
-          platform,
-          pillar,
-          hook,
-          body,
-          cta,
-          whyItWorks: `Struktur pembuka langsung menyentuh pain-point audiens pada pilar ${pillar} untuk mendorong retensi 3 detik pertama.`
-        });
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">03 · Call to Action (CTA)</span>
+            <p class="text-xs font-bold text-emerald-950">"${escapeHtml(scriptObj.cta)}"</p>
+          </div>
+        `;
       }
 
-      function displayGeneratedScript({ topic, platform, pillar, hook, body, cta, whyItWorks }) {
-        const fullText = `HOOK (0-3 Detik):\n${hook}\n\nVISUAL & AUDIO SCRIPT (${pillar}):\n${body}\n\nCTA:\n${cta}`;
-        state.lastGeneratedScript = {
+      function buildFallbackScript(topic, platform, pillar, tone, goal) {
+        const hookMap = {
+          friendly: `Jujur, dulu aku sering salah kaprah soal ${topic} sampai akhirnya nemu cara ini...`,
+          expert: `Data menunjukkan 7 dari 10 orang masih keliru saat memilih ${topic}. Ini alasannya:`,
+          bold: `Stop buang uang untuk ${topic} kalau kamu belum tahu 1 aturan dasar ini!`
+        };
+        const ctaMap = {
+          saves: 'Save dulu video ini biar nggak lupa pas mau belanja, dan share ke temanmu!',
+          awareness: 'Menurut kamu tim setuju atau punya pengalaman beda? Tulis di kolom komentar!',
+          conversion: 'Cek detail lengkap & link produknya di keranjang/bio sekarang sebelum kehabisan batch minggu ini.'
+        };
+        return {
           title: `[${pillar}] ${topic}`,
           platform,
           pillar,
-          scriptBody: fullText
+          hook: hookMap[tone] || hookMap.friendly,
+          body: `• Visual Scene 1 (03-08s): Close-up tekstur/demonstrasi nyata ${topic} di pencahayaan natural.\n• Visual Scene 2 (08-18s): Tampilkan perbandingan Before vs After atau 3 poin kunci di layar (teks besar, kontras tinggi).\n• Audio/Narasi: Jelaskan manfaat spesifik tanpa jargon rumit, fokus pada solusi masalah audiens.`,
+          cta: ctaMap[goal] || ctaMap.saves
         };
-
-        const outputBox = $('script-output-box');
-        if (outputBox) {
-          outputBox.innerHTML = `
-            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Hook (0–3 Detik Pertama)</span>
-              <p class="text-slate-900 font-bold mt-1">${escapeHTML(hook)}</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Visual & Audio Breakdown (${escapeHTML(pillar)})</span>
-              <pre class="whitespace-pre-wrap font-sans text-slate-800 mt-1">${escapeHTML(body)}</pre>
-            </div>
-            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Call To Action (CTA)</span>
-              <p class="text-slate-900 font-semibold mt-1">${escapeHTML(cta)}</p>
-            </div>
-            ${whyItWorks ? `
-            <div class="p-3 rounded-xl bg-slate-900 text-slate-200 text-[11px]">
-              <span class="font-bold text-lime-400">Alasan Strategis:</span> ${escapeHTML(whyItWorks)}
-            </div>` : ''}
-          `;
-        }
-      }
-
-      async function generateScriptWithGemini() {
-        const ws = getActiveWorkspace();
-        const topic = (($('sg-topic') || {}).value || '').trim() || 'Produk Utama Brand';
-        const platform = ($('sg-platform') || {}).value || 'Instagram';
-        const pillar = ($('sg-pillar') || {}).value || 'Problem-Solution';
-        const goal = ($('sg-goal') || {}).value || 'saves';
-        const tone = ($('sg-tone') || {}).value || 'friendly';
-        const submitBtn = $('sg-submit-btn');
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Menyusun Script dengan Gemini AI...';
-        }
-
-        try {
-          const topPosts = [...state.currentPosts]
-            .filter(p => p.metrics && Number(p.metrics.reach) > 0)
-            .sort((a, b) => calcER(b.metrics) - calcER(a.metrics))
-            .slice(0, 3)
-            .map(p => `- "${p.title}" (${p.platform}, Pilar: ${p.content_pillar}, ER: ${calcER(p.metrics).toFixed(2)}%, Saves: ${p.metrics.saves || 0})`)
-            .join('\n');
-
-          const systemInstruction = 'Kamu adalah Senior Social Media Strategist & Short-Form Scriptwriter berbahasa Indonesia yang tajam, natural, tidak klise, dan berorientasi retensi audiens.';
-          const prompt = `Buatkan script video pendek siap syuting untuk brand/workspace "${ws.name}".
-Parameter konten:
-- Topik/Produk: ${topic}
-- Platform: ${platform}
-- Content Pillar: ${pillar}
-- Gaya Bahasa: ${tone}
-- Tujuan Utama CTA: ${goal}
-
-Data performa konten terbaik di workspace ini sebagai referensi pola audiens:
-${topPosts || 'Belum ada data historis, gunakan best-practice retensi tinggi.'}
-
-Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per detik yang konkret, CTA spesifik sesuai tujuan, dan penjelasan singkat mengapa formula ini efektif.`;
-
-          const payload = {
-            contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            generationConfig: {
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: 'OBJECT',
-                properties: {
-                  hook: { type: 'STRING' },
-                  body: { type: 'STRING' },
-                  cta: { type: 'STRING' },
-                  why_it_works: { type: 'STRING' }
-                },
-                required: ['hook', 'body', 'cta', 'why_it_works']
-              }
-            }
-          };
-
-          const result = await callGeminiWithBackoff(payload);
-          const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawJson) throw new Error('Respons Gemini kosong.');
-
-          const parsed = JSON.parse(rawJson);
-          displayGeneratedScript({
-            topic,
-            platform,
-            pillar,
-            hook: parsed.hook,
-            body: parsed.body,
-            cta: parsed.cta,
-            whyItWorks: parsed.why_it_works
-          });
-          showToast('Script berbasis data berhasil disusun oleh Gemini AI!', 'success');
-        } catch (err) {
-          renderFallbackScript();
-          showToast('Menggunakan template lokal (' + (err.message || 'Atur Gemini API Key di tombol kanan atas') + ')', 'warning');
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Generate Struktur Script Siap Syuting (Gemini AI)';
-          }
-        }
       }
 
       // =========================================================================
-      // 8. MODALS (CONTENT, PILLARS, WORKSPACE, LOGIN)
+      // 11. MODALS: CONTENT, WORKSPACE, RENAME, DELETE, PILLARS
       // =========================================================================
-      function openContentModal(post = null, defaultDate = null) {
-        const readOnly = isReadOnlyMode();
-        const activePillars = getActivePillars();
-        syncAllPillarSelects();
-
-        if (post) {
-          setText('modal-title', readOnly ? 'Detail Konten (Read-Only)' : 'Edit Konten');
-          if ($('modal-post-id')) $('modal-post-id').value = post.id;
-          if ($('modal-post-title')) $('modal-post-title').value = post.title;
-          if ($('modal-post-platform')) $('modal-post-platform').value = post.platform;
-          if ($('modal-post-format')) $('modal-post-format').value = post.format;
-
-          const pillarSelect = $('modal-post-pillar');
-          if (pillarSelect) {
-            if (post.content_pillar && !Array.from(pillarSelect.options).some(o => o.value === post.content_pillar)) {
-              const opt = document.createElement('option');
-              opt.value = post.content_pillar;
-              opt.textContent = post.content_pillar;
-              pillarSelect.appendChild(opt);
-            }
-            pillarSelect.value = post.content_pillar || activePillars[0];
-          }
-          if ($('modal-post-status')) $('modal-post-status').value = post.status;
-          if ($('modal-post-date')) $('modal-post-date').value = post.scheduled_date || '';
-          if ($('modal-post-script')) $('modal-post-script').value = post.script_body || '';
-          toggleHidden('delete-post-btn', readOnly);
-        } else {
-          if (!guardEditable()) return;
-          const fallbackDate = defaultDate || new Date().toISOString().slice(0, 10);
-          setText('modal-title', 'Tambah Konten Baru');
-          if ($('modal-post-id')) $('modal-post-id').value = '';
-          if ($('modal-post-title')) $('modal-post-title').value = '';
-          if ($('modal-post-platform')) $('modal-post-platform').value = 'Instagram';
-          if ($('modal-post-format')) $('modal-post-format').value = 'Reels / Short Video';
-          if ($('modal-post-pillar')) $('modal-post-pillar').value = activePillars[0] || 'Edukasi';
-          if ($('modal-post-status')) $('modal-post-status').value = defaultDate ? 'Terjadwal' : 'Ide';
-          if ($('modal-post-date')) $('modal-post-date').value = fallbackDate;
-          if ($('modal-post-script')) $('modal-post-script').value = '';
-          toggleHidden('delete-post-btn', true);
+      function openNewContentModal(presetDate = '') {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk menambah konten.', 'warning');
+          return;
         }
-
-        toggleHidden('save-modal-btn', readOnly);
+        syncPillarSelectOptions();
+        setText('modal-title', '+ Tambah Konten Baru');
+        if ($('modal-post-id')) $('modal-post-id').value = '';
+        if ($('modal-post-title')) $('modal-post-title').value = '';
+        if ($('modal-post-platform')) $('modal-post-platform').value = 'Instagram';
+        if ($('modal-post-format')) $('modal-post-format').value = 'Reels / Short Video';
+        if ($('modal-post-status')) $('modal-post-status').value = 'Ide';
+        if ($('modal-post-date')) $('modal-post-date').value = presetDate || new Date().toISOString().slice(0, 10);
+        if ($('modal-post-script')) $('modal-post-script').value = '';
+        toggleHidden('delete-post-btn', true);
         openModal('content-modal');
       }
 
-      function openPillarsModal() {
-        if (!guardEditable()) return;
-        const ws = getActiveWorkspace();
-        setText('pillars-ws-name', ws.name);
-        renderPillarsModalList();
-        openModal('pillars-modal');
+      function openEditContentModal(post) {
+        syncPillarSelectOptions();
+        const isDemo = isReadOnlyMode();
+        setText('modal-title', isDemo ? 'Detail Konten (Mode Portofolio)' : 'Edit Konten');
+        if ($('modal-post-id')) $('modal-post-id').value = post.id;
+        if ($('modal-post-title')) $('modal-post-title').value = post.title || '';
+        if ($('modal-post-platform')) $('modal-post-platform').value = post.platform || 'Instagram';
+        if ($('modal-post-format')) $('modal-post-format').value = post.format || 'Reels / Short Video';
+        if ($('modal-post-pillar')) $('modal-post-pillar').value = post.content_pillar || getActivePillars()[0];
+        if ($('modal-post-status')) $('modal-post-status').value = post.status || 'Ide';
+        if ($('modal-post-date')) $('modal-post-date').value = post.scheduled_date || '';
+        if ($('modal-post-script')) $('modal-post-script').value = post.script_body || '';
+
+        toggleHidden('delete-post-btn', isDemo);
+        toggleHidden('save-modal-btn', isDemo);
+        openModal('content-modal');
       }
 
       function renderPillarsModalList() {
-        const pillars = getActivePillars();
+        const ws = getActiveWorkspace();
+        setText('pillars-ws-name', ws.name);
         const container = $('pillars-list-container');
         if (!container) return;
+
+        const pillars = getActivePillars();
         container.innerHTML = pillars.map((p, idx) => `
           <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <span class="flex items-center gap-2 text-xs font-bold text-slate-800">
               <span class="w-2.5 h-2.5 rounded-full ${PILLAR_DOT_COLORS[idx % PILLAR_DOT_COLORS.length]}"></span>
-              ${escapeHTML(p)}
+              ${escapeHtml(p)}
             </span>
-            ${pillars.length > 1
-              ? `<button type="button" data-remove-pillar="${escapeHTML(p)}" class="remove-pillar-btn text-[11px] font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 cursor-pointer">Hapus</button>`
-              : `<span class="text-[10px] text-slate-400">Wajib</span>`
-            }
+            <button type="button" data-remove-pillar="${escapeHtml(p)}" class="remove-pillar-btn text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-0.5 rounded-lg hover:bg-rose-50 transition cursor-pointer">
+              Hapus
+            </button>
           </div>
         `).join('');
+
+        container.querySelectorAll('.remove-pillar-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const target = btn.getAttribute('data-remove-pillar');
+            await updateWorkspacePillars(pillars.filter(item => item !== target));
+          });
+        });
       }
 
-      async function saveWorkspacePillars(newPillars) {
-        const ws = getActiveWorkspace();
-        if (!ws || ws.id === 'portfolio') return;
-
-        ws.content_pillars = newPillars;
-        try {
-          localStorage.setItem(`kinetix_pillars_${ws.id}`, JSON.stringify(newPillars));
-        } catch (_e) {
-          // ignore storage quota
+      async function updateWorkspacePillars(nextPillars) {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengubah pilar.', 'warning');
+          return;
+        }
+        if (!Array.isArray(nextPillars) || nextPillars.length === 0) {
+          showToast('Minimal harus ada 1 pilar konten.', 'warning');
+          return;
         }
 
-        renderPillarsModalList();
-        renderAll();
+        const ws = getActiveWorkspace();
+        ws.content_pillars = nextPillars;
+
+        try {
+          localStorage.setItem(STORAGE_PILLARS_PREFIX + ws.id, JSON.stringify(nextPillars));
+        } catch (_e) {
+          // ignore storage error
+        }
 
         if (supabaseClient && state.user) {
-          try {
-            const { error } = await supabaseClient
-              .from('workspaces')
-              .update({ content_pillars: newPillars })
-              .eq('id', ws.id);
-
-            if (error) {
-              console.warn('Sync kolom content_pillars fallback ke localStorage:', error.message);
-            }
-          } catch (err) {
-            console.warn('Sync pilar dilewati:', err);
+          const { error } = await supabaseClient
+            .from('workspaces')
+            .update({ content_pillars: nextPillars })
+            .eq('id', ws.id);
+          if (error) {
+            console.info('Fallback localStorage pilar aktif:', error.message);
           }
         }
+
+        syncPillarSelectOptions();
+        renderPillarsModalList();
+        renderAnalytics();
+        showToast('Daftar pilar konten diperbarui!', 'success');
+      }
+
+      // =========================================================================
+      // 12. MASTER RENDER & NAVIGATION
+      // =========================================================================
+      function renderAll() {
+        updateAuthUI();
+        syncPillarSelectOptions();
+        renderPlanner();
+        renderExtractorSelect();
+        renderAnalytics();
       }
 
       function switchView(viewName) {
@@ -2497,48 +2439,177 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
         toggleHidden(`view-${viewName}`, false);
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          const isMatch = btn.dataset.view === viewName;
+          const isMatch = btn.getAttribute('data-view') === viewName;
           btn.className = isMatch
             ? 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-50 text-emerald-700 cursor-pointer'
             : 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer';
         });
 
+        // Close mobile sidebar
         const sidebar = $('sidebar');
         if (sidebar) sidebar.classList.add('-translate-x-full');
         toggleHidden('sidebar-backdrop', true);
       }
 
       // =========================================================================
-      // 9. EVENT LISTENERS (ALL NULL-SAFE)
+      // 13. EVENT LISTENERS
       // =========================================================================
+      // Mobile Sidebar
       on('mobile-menu-btn', 'click', () => {
-        const sb = $('sidebar');
-        if (sb) sb.classList.remove('-translate-x-full');
+        const sidebar = $('sidebar');
+        if (sidebar) sidebar.classList.remove('-translate-x-full');
         toggleHidden('sidebar-backdrop', false);
       });
       on('close-sidebar-btn', 'click', () => {
-        const sb = $('sidebar');
-        if (sb) sb.classList.add('-translate-x-full');
+        const sidebar = $('sidebar');
+        if (sidebar) sidebar.classList.add('-translate-x-full');
         toggleHidden('sidebar-backdrop', true);
       });
       on('sidebar-backdrop', 'click', () => {
-        const sb = $('sidebar');
-        if (sb) sb.classList.add('-translate-x-full');
+        const sidebar = $('sidebar');
+        if (sidebar) sidebar.classList.add('-translate-x-full');
         toggleHidden('sidebar-backdrop', true);
       });
 
+      // View Navigation
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchView(btn.dataset.view));
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-view');
+          if (v) switchView(v);
+        });
       });
 
-      on('workspace-select', 'change', (e) => {
-        selectWorkspace(e.target.value);
+      // Workspace Switcher
+      on('workspace-select', 'change', async (e) => {
+        state.currentWorkspaceId = e.target.value;
+        await loadPostsForCurrentWorkspace();
       });
 
-      // New Workspace Modal
+      // Planner Sub-view Toggle & Filters
+      on('toggle-kanban-btn', 'click', () => {
+        state.plannerSubView = 'kanban';
+        setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
+        setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
+        toggleHidden('planner-kanban-view', false);
+        toggleHidden('planner-calendar-view', true);
+      });
+
+      on('toggle-calendar-btn', 'click', () => {
+        state.plannerSubView = 'calendar';
+        setClass('toggle-calendar-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer');
+        setClass('toggle-kanban-btn', 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer');
+        toggleHidden('planner-kanban-view', true);
+        toggleHidden('planner-calendar-view', false);
+        renderCalendar();
+      });
+
+      on('filter-platform', 'change', renderPlanner);
+      on('filter-pillar', 'change', renderPlanner);
+
+      // Calendar Navigation
+      on('cal-prev-btn', 'click', () => {
+        state.calendarMonth -= 1;
+        if (state.calendarMonth < 0) {
+          state.calendarMonth = 11;
+          state.calendarYear -= 1;
+        }
+        renderCalendar();
+      });
+      on('cal-next-btn', 'click', () => {
+        state.calendarMonth += 1;
+        if (state.calendarMonth > 11) {
+          state.calendarMonth = 0;
+          state.calendarYear += 1;
+        }
+        renderCalendar();
+      });
+      on('cal-month-select', 'change', (e) => {
+        state.calendarMonth = Number(e.target.value);
+        renderCalendar();
+      });
+      on('cal-year-select', 'change', (e) => {
+        state.calendarYear = Number(e.target.value);
+        renderCalendar();
+      });
+      on('cal-today-btn', 'click', () => {
+        const d = new Date();
+        state.calendarYear = d.getFullYear();
+        state.calendarMonth = d.getMonth();
+        renderCalendar();
+      });
+
+      // Content Modal Events
+      on('open-new-modal-btn', 'click', () => openNewContentModal());
+      on('close-modal-btn', 'click', () => closeModal('content-modal'));
+      on('cancel-modal-btn', 'click', () => closeModal('content-modal'));
+
+      on('content-modal-form', 'submit', async (e) => {
+        e.preventDefault();
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only.', 'warning');
+          return;
+        }
+        const postId = $('modal-post-id')?.value || '';
+        const payload = {
+          workspace_id: state.currentWorkspaceId,
+          title: $('modal-post-title')?.value.trim(),
+          platform: $('modal-post-platform')?.value,
+          format: $('modal-post-format')?.value,
+          content_pillar: $('modal-post-pillar')?.value,
+          status: $('modal-post-status')?.value,
+          scheduled_date: $('modal-post-date')?.value || null,
+          script_body: $('modal-post-script')?.value || ''
+        };
+
+        if (!payload.title) return;
+
+        if (postId) {
+          const { error } = await supabaseClient
+            .from('content_posts')
+            .update(payload)
+            .eq('id', postId);
+          if (error) {
+            showToast(`Gagal memperbarui konten: ${error.message}`, 'error');
+            return;
+          }
+          showToast('Konten diperbarui!', 'success');
+        } else {
+          const { error } = await supabaseClient
+            .from('content_posts')
+            .insert([payload]);
+          if (error) {
+            showToast(`Gagal menyimpan konten: ${error.message}`, 'error');
+            return;
+          }
+          showToast('Konten baru ditambahkan ke Cloud!', 'success');
+        }
+
+        closeModal('content-modal');
+        await loadPostsForCurrentWorkspace();
+      });
+
+      on('delete-post-btn', 'click', async () => {
+        if (isReadOnlyMode()) return;
+        const postId = $('modal-post-id')?.value || '';
+        if (!postId) return;
+        const { error } = await supabaseClient
+          .from('content_posts')
+          .delete()
+          .eq('id', postId);
+        if (error) {
+          showToast(`Gagal menghapus konten: ${error.message}`, 'error');
+          return;
+        }
+        closeModal('content-modal');
+        showToast('Konten dihapus dari workspace.', 'success');
+        await loadPostsForCurrentWorkspace();
+      });
+
+      // Workspace Create, Rename, Delete & Pillars Modals
       on('open-ws-modal-btn', 'click', () => {
-        if (!state.user || !supabaseClient) {
+        if (!state.user) {
           showToast('Silakan Login Pemilik terlebih dahulu untuk membuat workspace cloud.', 'warning');
+          openModal('login-modal');
           return;
         }
         openModal('workspace-modal');
@@ -2549,40 +2620,35 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
       on('workspace-form', 'submit', async (e) => {
         e.preventDefault();
         if (!state.user || !supabaseClient) return;
-        const name = (($('ws-name') || {}).value || '').trim();
-        const igTarget = Number(($('ws-ig-target') || {}).value) || 100000;
-        const ttTarget = Number(($('ws-tt-target') || {}).value) || 150000;
+        const name = $('ws-name')?.value.trim();
+        const igTarget = Number($('ws-ig-target')?.value) || 100000;
+        const ttTarget = Number($('ws-tt-target')?.value) || 150000;
         if (!name) return;
 
-        try {
-          const { data, error } = await supabaseClient
-            .from('workspaces')
-            .insert({
-              owner_id: state.user.id,
-              name,
-              is_public_demo: false,
-              target_ig_reach: igTarget,
-              target_tt_reach: ttTarget
-            })
-            .select()
-            .single();
+        const { data, error } = await supabaseClient
+          .from('workspaces')
+          .insert([{ owner_id: state.user.id, name, target_ig_reach: igTarget, target_tt_reach: ttTarget }])
+          .select()
+          .single();
 
-          if (error) throw error;
-          data.content_pillars = [...DEFAULT_PILLARS];
-          state.cloudWorkspaces.push(data);
-          refreshWorkspaceDropdown();
-          await selectWorkspace(data.id);
-          closeModal('workspace-modal');
-          if ($('ws-name')) $('ws-name').value = '';
-          showToast(`Workspace "${name}" berhasil dibuat!`, 'success');
-        } catch (err) {
-          showToast('Gagal membuat workspace: ' + (err.message || 'Error'), 'error');
+        if (error) {
+          showToast(`Gagal membuat workspace: ${error.message}`, 'error');
+          return;
         }
+
+        state.cloudWorkspaces.push(data);
+        state.currentWorkspaceId = data.id;
+        closeModal('workspace-modal');
+        if ($('ws-name')) $('ws-name').value = '';
+        showToast(`Workspace "${name}" berhasil dibuat!`, 'success');
+        await loadPostsForCurrentWorkspace();
       });
 
-      // Rename Workspace Modal
       on('open-rename-ws-btn', 'click', () => {
-        if (!guardEditable()) return;
+        if (isReadOnlyMode()) {
+          showToast('Workspace Portfolio Demo tidak dapat diubah.', 'warning');
+          return;
+        }
         const ws = getActiveWorkspace();
         if ($('rename-ws-name')) $('rename-ws-name').value = ws.name;
         if ($('rename-ws-ig-target')) $('rename-ws-ig-target').value = ws.target_ig_reach || 100000;
@@ -2594,35 +2660,36 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
 
       on('rename-ws-form', 'submit', async (e) => {
         e.preventDefault();
-        if (!guardEditable()) return;
+        if (isReadOnlyMode() || !supabaseClient) return;
         const ws = getActiveWorkspace();
-        const newName = (($('rename-ws-name') || {}).value || '').trim();
-        const newIg = Number(($('rename-ws-ig-target') || {}).value) || 100000;
-        const newTt = Number(($('rename-ws-tt-target') || {}).value) || 150000;
+        const newName = $('rename-ws-name')?.value.trim();
+        const newIg = Number($('rename-ws-ig-target')?.value) || 100000;
+        const newTt = Number($('rename-ws-tt-target')?.value) || 150000;
         if (!newName) return;
 
-        try {
-          const { error } = await supabaseClient
-            .from('workspaces')
-            .update({ name: newName, target_ig_reach: newIg, target_tt_reach: newTt })
-            .eq('id', ws.id);
-          if (error) throw error;
+        const { error } = await supabaseClient
+          .from('workspaces')
+          .update({ name: newName, target_ig_reach: newIg, target_tt_reach: newTt })
+          .eq('id', ws.id);
 
-          ws.name = newName;
-          ws.target_ig_reach = newIg;
-          ws.target_tt_reach = newTt;
-          refreshWorkspaceDropdown();
-          renderAll();
-          closeModal('rename-ws-modal');
-          showToast('Workspace berhasil diperbarui!', 'success');
-        } catch (err) {
-          showToast('Gagal menyimpan perubahan workspace: ' + (err.message || 'Error'), 'error');
+        if (error) {
+          showToast(`Gagal memperbarui workspace: ${error.message}`, 'error');
+          return;
         }
+
+        ws.name = newName;
+        ws.target_ig_reach = newIg;
+        ws.target_tt_reach = newTt;
+        closeModal('rename-ws-modal');
+        renderAll();
+        showToast('Workspace berhasil diperbarui!', 'success');
       });
 
-      // Delete Workspace Modal
       on('open-delete-ws-btn', 'click', () => {
-        if (!guardEditable()) return;
+        if (isReadOnlyMode()) {
+          showToast('Workspace Portfolio Demo tidak dapat dihapus.', 'warning');
+          return;
+        }
         if (state.cloudWorkspaces.length <= 1) {
           showToast('Minimal 1 workspace cloud harus tetap tersedia.', 'warning');
           return;
@@ -2635,272 +2702,70 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
       on('cancel-delete-ws-btn', 'click', () => closeModal('delete-ws-modal'));
 
       on('confirm-delete-ws-btn', 'click', async () => {
-        if (!guardEditable()) return;
+        if (isReadOnlyMode() || !supabaseClient) return;
         const ws = getActiveWorkspace();
-        try {
-          const { error } = await supabaseClient
-            .from('workspaces')
-            .delete()
-            .eq('id', ws.id);
-          if (error) throw error;
+        const { error } = await supabaseClient
+          .from('workspaces')
+          .delete()
+          .eq('id', ws.id);
 
-          state.cloudWorkspaces = state.cloudWorkspaces.filter(w => w.id !== ws.id);
-          refreshWorkspaceDropdown();
-          const nextId = state.cloudWorkspaces.length > 0 ? state.cloudWorkspaces[0].id : 'portfolio';
-          await selectWorkspace(nextId);
-          closeModal('delete-ws-modal');
-          showToast(`Workspace "${ws.name}" telah dihapus.`, 'success');
-        } catch (err) {
-          showToast('Gagal menghapus workspace: ' + (err.message || 'Error'), 'error');
+        if (error) {
+          showToast(`Gagal menghapus workspace: ${error.message}`, 'error');
+          return;
         }
+
+        state.cloudWorkspaces = state.cloudWorkspaces.filter(w => w.id !== ws.id);
+        state.currentWorkspaceId = state.cloudWorkspaces[0]?.id || 'portfolio';
+        closeModal('delete-ws-modal');
+        showToast(`Workspace "${ws.name}" dihapus.`, 'success');
+        await loadPostsForCurrentWorkspace();
       });
 
-      // Pillars Modal Events
-      on('open-pillars-ws-btn', 'click', openPillarsModal);
-      on('planner-pillars-btn', 'click', openPillarsModal);
+      function handleOpenPillarsModal() {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengatur pilar.', 'warning');
+          return;
+        }
+        renderPillarsModalList();
+        openModal('pillars-modal');
+      }
+      on('open-pillars-ws-btn', 'click', handleOpenPillarsModal);
+      on('planner-pillars-btn', 'click', handleOpenPillarsModal);
       on('close-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
       on('done-pillars-modal-btn', 'click', () => closeModal('pillars-modal'));
 
       on('add-pillar-form', 'submit', async (e) => {
         e.preventDefault();
         const input = $('new-pillar-input');
-        const val = (input ? input.value : '').trim();
+        const val = input?.value.trim();
         if (!val) return;
         const current = getActivePillars();
         if (current.some(p => p.toLowerCase() === val.toLowerCase())) {
           showToast('Nama pilar tersebut sudah ada.', 'warning');
           return;
         }
-        if (input) input.value = '';
-        await saveWorkspacePillars([...current, val]);
-        showToast(`Pilar "${val}" ditambahkan!`, 'success');
-      });
-
-      on('pillars-list-container', 'click', async (e) => {
-        const btn = e.target.closest('.remove-pillar-btn');
-        if (!btn) return;
-        const targetPillar = btn.dataset.removePillar;
-        const current = getActivePillars();
-        if (current.length <= 1) return;
-        const updated = current.filter(p => p !== targetPillar);
-        await saveWorkspacePillars(updated);
-        showToast(`Pilar "${targetPillar}" dihapus.`, 'info');
-      });
-
-      // Login / Logout Events
-      on('open-login-btn', 'click', () => {
-        toggleHidden('login-error-box', true);
-        const keyInput = $('login-sb-key');
-        const hasHardcodedKey = typeof SUPABASE_ANON_KEY === 'string' && !SUPABASE_ANON_KEY.startsWith('TEMPEL_') && SUPABASE_ANON_KEY.length > 20;
-        toggleHidden('login-sb-key-wrap', hasHardcodedKey);
-        if (keyInput && !hasHardcodedKey) {
-          keyInput.value = getEffectiveSupabaseKey();
-        }
-        openModal('login-modal');
-      });
-      on('close-login-btn', 'click', () => closeModal('login-modal'));
-      on('cancel-login-btn', 'click', () => closeModal('login-modal'));
-
-      on('login-form', 'submit', async (e) => {
-        e.preventDefault();
-        const email = (($('login-email') || {}).value || '').trim();
-        const password = ($('login-password') || {}).value || '';
-        const enteredKey = (($('login-sb-key') || {}).value || '').trim();
-        const submitBtn = $('submit-login-btn');
-
-        toggleHidden('login-error-box', true);
-
-        if (enteredKey.length > 20) {
-          try {
-            localStorage.setItem(STORAGE_SB_KEY, enteredKey);
-          } catch (_err) {
-            // ignore
-          }
-          initSupabaseClient(enteredKey);
-        } else if (!supabaseClient) {
-          initSupabaseClient();
-        }
-
-        if (!supabaseClient) {
-          setText('login-error-box', 'Masukkan Supabase Publishable Key (sb_publishable_...) pada kolom di atas atau tempel di file index.html.');
-          toggleHidden('login-error-box', false);
-          return;
-        }
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Memproses...';
-        }
-
-        try {
-          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-
-          state.user = data.user;
-          closeModal('login-modal');
-          showToast('Berhasil login ke akun cloud!', 'success');
-          updateCloudStatusUI();
-          await loadCloudWorkspaces();
-        } catch (err) {
-          setText('login-error-box', 'Login gagal: ' + (err.message || 'Periksa kembali email, kata sandi, dan Publishable Key.'));
-          toggleHidden('login-error-box', false);
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Masuk ke Cloud';
-          }
-        }
-      });
-
-      on('logout-btn', 'click', async () => {
-        if (!supabaseClient) return;
-        await supabaseClient.auth.signOut();
-        showToast('Berhasil keluar dari akun cloud.', 'info');
-      });
-
-      // Content Modal Events
-      on('open-new-modal-btn', 'click', () => openContentModal(null));
-      on('close-modal-btn', 'click', () => closeModal('content-modal'));
-      on('cancel-modal-btn', 'click', () => closeModal('content-modal'));
-
-      on('content-modal-form', 'submit', async (e) => {
-        e.preventDefault();
-        if (!guardEditable()) return;
-
-        const postId = ($('modal-post-id') || {}).value || '';
-        const payload = {
-          workspace_id: state.currentWorkspaceId,
-          title: (($('modal-post-title') || {}).value || '').trim(),
-          platform: ($('modal-post-platform') || {}).value || 'Instagram',
-          format: ($('modal-post-format') || {}).value || 'Reels / Short Video',
-          content_pillar: ($('modal-post-pillar') || {}).value || getActivePillars()[0],
-          status: ($('modal-post-status') || {}).value || 'Ide',
-          scheduled_date: ($('modal-post-date') || {}).value || null,
-          script_body: ($('modal-post-script') || {}).value || ''
-        };
-
-        try {
-          if (postId) {
-            const { error } = await supabaseClient
-              .from('content_posts')
-              .update(payload)
-              .eq('id', postId);
-            if (error) throw error;
-            showToast('Perubahan konten tersimpan!', 'success');
-          } else {
-            const { error } = await supabaseClient
-              .from('content_posts')
-              .insert(payload);
-            if (error) throw error;
-            showToast('Konten baru ditambahkan ke jadwal!', 'success');
-          }
-          closeModal('content-modal');
-          await loadWorkspacePosts(state.currentWorkspaceId);
-        } catch (err) {
-          showToast('Gagal menyimpan konten: ' + (err.message || 'Error'), 'error');
-        }
-      });
-
-      on('delete-post-btn', 'click', async () => {
-        if (!guardEditable()) return;
-        const postId = ($('modal-post-id') || {}).value || '';
-        if (!postId) return;
-
-        try {
-          const { error } = await supabaseClient
-            .from('content_posts')
-            .delete()
-            .eq('id', postId);
-          if (error) throw error;
-          closeModal('content-modal');
-          showToast('Konten berhasil dihapus.', 'info');
-          await loadWorkspacePosts(state.currentWorkspaceId);
-        } catch (err) {
-          showToast('Gagal menghapus konten: ' + (err.message || 'Error'), 'error');
-        }
-      });
-
-      // Planner Sub-view, Calendar Controls, Filters & Delegated Events
-      on('toggle-kanban-btn', 'click', () => {
-        state.plannerSubView = 'kanban';
-        renderPlanner();
-      });
-      on('toggle-calendar-btn', 'click', () => {
-        state.plannerSubView = 'calendar';
-        renderPlanner();
-      });
-      on('cal-prev-btn', 'click', () => {
-        state.calendarMonth -= 1;
-        if (state.calendarMonth < 0) {
-          state.calendarMonth = 11;
-          state.calendarYear -= 1;
-        }
-        renderPlanner();
-      });
-      on('cal-next-btn', 'click', () => {
-        state.calendarMonth += 1;
-        if (state.calendarMonth > 11) {
-          state.calendarMonth = 0;
-          state.calendarYear += 1;
-        }
-        renderPlanner();
-      });
-      on('cal-month-select', 'change', (e) => {
-        state.calendarMonth = Number(e.target.value);
-        renderPlanner();
-      });
-      on('cal-year-select', 'change', (e) => {
-        state.calendarYear = Number(e.target.value);
-        renderPlanner();
-      });
-      on('cal-today-btn', 'click', () => {
-        const d = new Date();
-        state.calendarYear = d.getFullYear();
-        state.calendarMonth = d.getMonth();
-        renderPlanner();
-      });
-      on('filter-platform', 'change', renderPlanner);
-      on('filter-pillar', 'change', renderPlanner);
-
-      on('view-planner', 'click', (e) => {
-        const editBtn = e.target.closest('.edit-post-btn');
-        if (editBtn) {
-          const post = state.currentPosts.find(p => p.id === editBtn.dataset.editId);
-          if (post) openContentModal(post);
-          return;
-        }
-        const addDateBtn = e.target.closest('.add-date-post-btn');
-        if (addDateBtn) {
-          openContentModal(null, addDateBtn.dataset.addDate);
-        }
-      });
-
-      on('view-planner', 'change', async (e) => {
-        const statusSelect = e.target.closest('.quick-status-select');
-        if (statusSelect) {
-          await updatePostStatusCloud(statusSelect.dataset.statusId, statusSelect.value);
-        }
+        input.value = '';
+        await updateWorkspacePillars([...current, val]);
       });
 
       // AI Metrics Extractor Events
-      on('media-upload-input', 'change', async (e) => {
-        if (e.target.files && e.target.files.length > 0) {
-          const file = e.target.files[0];
-          setText('uploaded-file-name', `File terpilih: ${file.name}`);
-          await extractMetricsWithGemini(file);
-        }
-      });
-      on('sim-ig-btn', 'click', () => runScanSimulation('Instagram'));
-      on('sim-tt-btn', 'click', () => runScanSimulation('TikTok'));
-
       document.querySelectorAll('.ext-num-input').forEach(inp => {
-        inp.addEventListener('input', updateLiveExtractorER);
+        inp.addEventListener('input', updateExtractorERPreview);
+      });
+      on('sim-ig-btn', 'click', () => runSimulatedScan('Instagram'));
+      on('sim-tt-btn', 'click', () => runSimulatedScan('TikTok'));
+      on('media-upload-input', 'change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleMediaUploadForExtraction(file);
       });
 
       on('extractor-form', 'submit', async (e) => {
         e.preventDefault();
-        if (!guardEditable()) return;
-        const postId = ($('ext-post-select') || {}).value || '';
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk menyimpan metrik.', 'warning');
+          return;
+        }
+        const postId = $('ext-post-select')?.value;
         if (!postId) {
           showToast('Pilih konten target terlebih dahulu.', 'warning');
           return;
@@ -2908,40 +2773,85 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
 
         const metricsPayload = {
           post_id: postId,
-          views: Number(($('ext-views') || {}).value) || 0,
-          reach: Number(($('ext-reach') || {}).value) || 0,
-          likes: Number(($('ext-likes') || {}).value) || 0,
-          comments: Number(($('ext-comments') || {}).value) || 0,
-          shares: Number(($('ext-shares') || {}).value) || 0,
-          saves: Number(($('ext-saves') || {}).value) || 0
+          views: Number($('ext-views')?.value) || 0,
+          reach: Number($('ext-reach')?.value) || 0,
+          likes: Number($('ext-likes')?.value) || 0,
+          comments: Number($('ext-comments')?.value) || 0,
+          shares: Number($('ext-shares')?.value) || 0,
+          saves: Number($('ext-saves')?.value) || 0
         };
 
-        try {
-          const { error: mErr } = await supabaseClient
-            .from('post_metrics')
-            .upsert(metricsPayload, { onConflict: 'post_id' });
-          if (mErr) throw mErr;
+        const { error } = await supabaseClient
+          .from('post_metrics')
+          .upsert([metricsPayload], { onConflict: 'post_id' });
 
-          const markPub = $('ext-mark-published');
-          if (markPub && markPub.checked) {
-            await supabaseClient
-              .from('content_posts')
-              .update({ status: 'Published' })
-              .eq('id', postId);
-          }
-
-          showToast('Metrik performa tersimpan ke Supabase!', 'success');
-          await loadWorkspacePosts(state.currentWorkspaceId);
-        } catch (err) {
-          showToast('Gagal menyimpan metrik: ' + (err.message || 'Error'), 'error');
+        if (error) {
+          showToast(`Gagal menyimpan metrik: ${error.message}`, 'error');
+          return;
         }
+
+        if ($('ext-mark-published')?.checked) {
+          await supabaseClient
+            .from('content_posts')
+            .update({ status: 'Published' })
+            .eq('id', postId);
+        }
+
+        showToast('Metrik berhasil disimpan & disinkronkan ke Analytics!', 'success');
+        await loadPostsForCurrentWorkspace();
       });
 
-      // Export CSV Report
+      // Analytics Period Filter Events
+      on('analytics-period-mode', 'change', (e) => {
+        state.analyticsPeriodMode = e.target.value;
+        renderAnalytics();
+      });
+      on('analytics-prev-month-btn', 'click', () => {
+        state.analyticsMonth -= 1;
+        if (state.analyticsMonth < 0) {
+          state.analyticsMonth = 11;
+          state.analyticsYear -= 1;
+        }
+        renderAnalytics();
+      });
+      on('analytics-next-month-btn', 'click', () => {
+        state.analyticsMonth += 1;
+        if (state.analyticsMonth > 11) {
+          state.analyticsMonth = 0;
+          state.analyticsYear += 1;
+        }
+        renderAnalytics();
+      });
+      on('analytics-month-select', 'change', (e) => {
+        state.analyticsMonth = Number(e.target.value);
+        renderAnalytics();
+      });
+      on('analytics-year-select', 'change', (e) => {
+        state.analyticsYear = Number(e.target.value);
+        renderAnalytics();
+      });
+      on('analytics-this-month-btn', 'click', () => {
+        const d = new Date();
+        state.analyticsYear = d.getFullYear();
+        state.analyticsMonth = d.getMonth();
+        renderAnalytics();
+      });
+      on('analytics-start-date', 'change', (e) => {
+        state.analyticsStartDate = e.target.value;
+        renderAnalytics();
+      });
+      on('analytics-end-date', 'change', (e) => {
+        state.analyticsEndDate = e.target.value;
+        renderAnalytics();
+      });
+
+      // Export CSV Report (Mengikuti Periode Terpilih)
       on('export-csv-btn', 'click', () => {
         const ws = getActiveWorkspace();
+        const filteredPosts = getAnalyticsFilteredPosts();
+        const periodSlug = getAnalyticsPeriodLabel().replace(/[^a-zA-Z0-9]+/g, '-');
         const headers = ['Judul Konten', 'Platform', 'Format', 'Pilar', 'Status', 'Tanggal', 'Views', 'Reach', 'Likes', 'Comments', 'Shares', 'Saves', 'ER (%)'];
-        const rows = state.currentPosts.map(p => {
+        const rows = filteredPosts.map(p => {
           const m = p.metrics || {};
           return [
             `"${(p.title || '').replace(/"/g, '""')}"`,
@@ -2965,75 +2875,231 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `Laporan-Performa-${ws.name.replace(/\s+/g, '-')}.csv`;
+        link.download = `Laporan-Performa-${ws.name.replace(/\s+/g, '-')}-${periodSlug}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast('Laporan CSV berhasil diunduh!', 'success');
+        showToast(`Laporan CSV (${getAnalyticsPeriodLabel()}) berhasil diunduh!`, 'success');
       });
 
       // AI Script Generator Events
-      on('autofill-best-pillar-btn', 'click', (e) => {
-        const best = e.currentTarget.dataset.bestPillar;
-        const sgSelect = $('sg-pillar');
-        if (sgSelect && best && Array.from(sgSelect.options).some(o => o.value === best)) {
-          sgSelect.value = best;
-        }
-        generateScriptWithGemini();
+      on('autofill-best-pillar-btn', 'click', () => {
+        const pillars = getActivePillars();
+        let best = pillars[0] || 'Problem-Solution';
+        let bestER = -1;
+        pillars.forEach(name => {
+          const measured = state.currentPosts.filter(p => p.content_pillar === name && p.metrics && Number(p.metrics.reach) > 0);
+          if (measured.length > 0) {
+            const avg = measured.reduce((s, p) => s + calcER(p.metrics), 0) / measured.length;
+            if (avg > bestER) {
+              bestER = avg;
+              best = name;
+            }
+          }
+        });
+        if ($('sg-pillar')) $('sg-pillar').value = best;
+        showToast(`Pilar "${best}" diterapkan ke formulir script!`, 'success');
       });
 
       on('script-gen-form', 'submit', async (e) => {
         e.preventDefault();
-        await generateScriptWithGemini();
+        const topic = $('sg-topic')?.value.trim() || 'Konten Edukasi Produk';
+        const platform = $('sg-platform')?.value || 'Instagram';
+        const pillar = $('sg-pillar')?.value || 'Problem-Solution';
+        const tone = $('sg-tone')?.value || 'friendly';
+        const goal = $('sg-goal')?.value || 'saves';
+
+        const submitBtn = $('sg-submit-btn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Menyusun Script dengan Gemini AI...';
+        }
+
+        try {
+          if (getEffectiveGeminiKey()) {
+            const topPosts = [...state.currentPosts]
+              .filter(p => p.metrics)
+              .sort((a, b) => calcER(b.metrics) - calcER(a.metrics))
+              .slice(0, 3)
+              .map(p => `${p.title} (${p.content_pillar}, ER ${calcER(p.metrics).toFixed(1)}%)`)
+              .join('; ');
+
+            const prompt = `Kamu adalah Senior Social Media Strategist Indonesia. Buat struktur script video pendek siap syuting.
+Parameter:
+- Topik/Produk: ${topic}
+- Platform: ${platform}
+- Content Pillar: ${pillar}
+- Gaya Bahasa: ${tone}
+- Tujuan CTA: ${goal}
+- Konten terbaik akun sebelumnya: ${topPosts || 'Belum ada data historis'}
+
+Keluarkan HANYA objek JSON valid tanpa markdown dengan format:
+{
+  "title": "judul ide konten singkat & menarik",
+  "hook": "kalimat hook 3 detik pertama yang memancing berhenti scroll",
+  "body": "poin-poin isi & arahan visual/audio per scene",
+  "cta": "kalimat penutup / call-to-action sesuai tujuan"
+}`;
+
+            const res = await callGeminiWithBackoff({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            });
+            const raw = res?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+            const parsed = JSON.parse(raw);
+            renderScriptOutput({
+              title: parsed.title || `[${pillar}] ${topic}`,
+              platform,
+              pillar,
+              hook: parsed.hook || '',
+              body: parsed.body || '',
+              cta: parsed.cta || ''
+            });
+            showToast('Script berhasil disusun oleh Gemini AI!', 'success');
+          } else {
+            renderScriptOutput(buildFallbackScript(topic, platform, pillar, tone, goal));
+            showToast('Draft script disusun dari template strategis (isi Gemini Key untuk hasil AI dinamis).', 'success');
+          }
+        } catch (err) {
+          renderScriptOutput(buildFallbackScript(topic, platform, pillar, tone, goal));
+          showToast(`Menggunakan template cadangan (${err.message})`, 'warning');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Generate Struktur Script Siap Syuting (Gemini AI)';
+          }
+        }
       });
 
       on('copy-script-btn', 'click', () => {
-        if (!state.lastGeneratedScript) return;
-        const tempArea = document.createElement('textarea');
-        tempArea.value = state.lastGeneratedScript.scriptBody;
-        document.body.appendChild(tempArea);
-        tempArea.select();
+        const s = state.lastGeneratedScript;
+        if (!s) return;
+        const fullText = `JUDUL: ${s.title}\nPLATFORM: ${s.platform} (${s.pillar})\n\nHOOK (0-3s):\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}`;
+        const ta = document.createElement('textarea');
+        ta.value = fullText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
         try {
           document.execCommand('copy');
-          showToast('Script disalin ke clipboard!', 'success');
-        } catch (_err) {
-          showToast('Gagal menyalin otomatis, blok teks secara manual.', 'warning');
+          showToast('Script berhasil disalin ke clipboard!', 'success');
+        } catch (_e) {
+          showToast('Gagal menyalin teks.', 'error');
         }
-        document.body.removeChild(tempArea);
+        document.body.removeChild(ta);
       });
 
-      on('send-to-kanban-btn', 'click', async () => {
-        if (!guardEditable()) return;
-        if (!state.lastGeneratedScript) renderFallbackScript();
-        const draft = state.lastGeneratedScript;
+      on('send-to-kanban-btn', async () => {
+        if (isReadOnlyMode()) {
+          showToast('Mode Portofolio bersifat Read-Only. Login Pemilik untuk mengirim script ke papan Ide.', 'warning');
+          return;
+        }
+        const s = state.lastGeneratedScript;
+        if (!s || !supabaseClient) return;
+
+        const { error } = await supabaseClient
+          .from('content_posts')
+          .insert([{
+            workspace_id: state.currentWorkspaceId,
+            title: s.title,
+            platform: s.platform,
+            format: 'Reels / Short Video',
+            content_pillar: s.pillar,
+            status: 'Ide',
+            scheduled_date: new Date().toISOString().slice(0, 10),
+            script_body: `HOOK:\n${s.hook}\n\nISI & VISUAL:\n${s.body}\n\nCTA:\n${s.cta}`
+          }]);
+
+        if (error) {
+          showToast(`Gagal mengirim ke papan Ide: ${error.message}`, 'error');
+          return;
+        }
+
+        showToast('Draft script masuk ke kolom "Ide" di Content Planner!', 'success');
+        await loadPostsForCurrentWorkspace();
+        switchView('planner');
+      });
+
+      // Login & Logout Modals
+      on('open-login-btn', 'click', () => {
+        toggleHidden('login-error-box', true);
+        openModal('login-modal');
+      });
+      on('close-login-btn', 'click', () => closeModal('login-modal'));
+      on('cancel-login-btn', 'click', () => closeModal('login-modal'));
+
+      on('login-form', 'submit', async (e) => {
+        e.preventDefault();
+        toggleHidden('login-error-box', true);
+
+        const email = $('login-email')?.value.trim();
+        const password = $('login-password')?.value || '';
+        const customKey = $('login-sb-key')?.value.trim() || '';
+
+        if (customKey) {
+          try {
+            localStorage.setItem(STORAGE_SB_KEY, customKey);
+          } catch (_e) {
+            // ignore storage error
+          }
+          initSupabaseClient(customKey);
+        }
+
+        if (!supabaseClient) {
+          setText('login-error-box', 'Koneksi Supabase belum siap. Masukkan Supabase Publishable Key di kolom di atas.');
+          toggleHidden('login-error-box', false);
+          return;
+        }
+
+        const btn = $('submit-login-btn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Memverifikasi...';
+        }
 
         try {
-          const { error } = await supabaseClient
-            .from('content_posts')
-            .insert({
-              workspace_id: state.currentWorkspaceId,
-              title: draft.title,
-              platform: draft.platform,
-              format: 'Reels / Short Video',
-              content_pillar: draft.pillar,
-              status: 'Ide',
-              scheduled_date: new Date().toISOString().slice(0, 10),
-              script_body: draft.scriptBody
-            });
-          if (error) throw error;
-          showToast('Script berhasil dikirim ke kolom Ide di Content Planner!', 'success');
-          await loadWorkspacePosts(state.currentWorkspaceId);
-          switchView('planner');
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) {
+            setText('login-error-box', `Login gagal: ${error.message}`);
+            toggleHidden('login-error-box', false);
+            return;
+          }
+
+          state.user = data.user;
+          closeModal('login-modal');
+          showToast('Berhasil login ke akun cloud!', 'success');
+          await refreshCloudWorkspaces();
+          await loadPostsForCurrentWorkspace();
         } catch (err) {
-          showToast('Gagal menyimpan script ke papan Ide: ' + (err.message || 'Error'), 'error');
+          setText('login-error-box', `Login gagal: ${err.message}`);
+          toggleHidden('login-error-box', false);
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Masuk ke Cloud';
+          }
         }
       });
 
-      // Gemini API Key Modal Events
+      on('logout-btn', 'click', async () => {
+        if (supabaseClient) {
+          await supabaseClient.auth.signOut();
+        }
+        state.user = null;
+        state.cloudWorkspaces = [];
+        state.currentWorkspaceId = 'portfolio';
+        state.currentPosts = PORTFOLIO_DEMO_WORKSPACE.posts;
+        renderAll();
+        showToast('Berhasil keluar. Kembali ke Mode Portofolio.', 'success');
+      });
+
+      // Gemini API Key Modal
       on('open-gemini-btn', 'click', () => {
-        const inp = $('gemini-api-key-input');
-        if (inp) inp.value = getEffectiveGeminiKey();
+        if ($('gemini-api-key-input')) {
+          $('gemini-api-key-input').value = getEffectiveGeminiKey();
+        }
         openModal('gemini-modal');
       });
       on('close-gemini-modal-btn', 'click', () => closeModal('gemini-modal'));
@@ -3041,39 +3107,66 @@ Susun hook 0-3 detik yang memancing rasa penasaran, breakdown adegan/audio per d
 
       on('gemini-key-form', 'submit', (e) => {
         e.preventDefault();
-        const val = (($('gemini-api-key-input') || {}).value || '').trim();
+        const key = $('gemini-api-key-input')?.value.trim() || '';
         try {
-          if (val) {
-            localStorage.setItem(STORAGE_GEMINI_KEY, val);
-            showToast('Gemini API Key tersimpan di perangkat ini!', 'success');
+          if (key) {
+            localStorage.setItem(STORAGE_GEMINI_KEY, key);
           } else {
             localStorage.removeItem(STORAGE_GEMINI_KEY);
-            showToast('Gemini API Key dikosongkan.', 'info');
           }
-        } catch (_err) {
-          showToast('Gagal menyimpan ke penyimpanan browser.', 'error');
+        } catch (_e) {
+          // ignore storage error
         }
         updateGeminiKeyIndicator();
         closeModal('gemini-modal');
+        showToast(key ? 'Gemini API Key tersimpan di browser perangkat ini!' : 'Gemini API Key dihapus.', 'success');
       });
 
-      on('clear-gemini-key-btn', () => {
+      on('clear-gemini-key-btn', 'click', () => {
         try {
           localStorage.removeItem(STORAGE_GEMINI_KEY);
-        } catch (_err) {
-          // ignore
+        } catch (_e) {
+          // ignore storage error
         }
         if ($('gemini-api-key-input')) $('gemini-api-key-input').value = '';
         updateGeminiKeyIndicator();
-        showToast('Gemini API Key dihapus dari browser.', 'info');
+        closeModal('gemini-modal');
+        showToast('Gemini API Key dihapus dari perangkat ini.', 'success');
       });
 
       // =========================================================================
-      // 10. BOOTSTRAP
+      // 14. INITIAL BOOTSTRAP
       // =========================================================================
-      updateGeminiKeyIndicator();
-      renderAll();
-      bindSupabaseAuthListener();
+      async function bootstrap() {
+        updateGeminiKeyIndicator();
+        renderScriptOutput(
+          buildFallbackScript(
+            'Sunscreen Gel Ringan Tanpa Whitecast',
+            'Instagram',
+            'Problem-Solution',
+            'friendly',
+            'saves'
+          )
+        );
+
+        if (supabaseClient) {
+          try {
+            const { data } = await supabaseClient.auth.getSession();
+            if (data?.session?.user) {
+              state.user = data.session.user;
+              await refreshCloudWorkspaces();
+              await loadPostsForCurrentWorkspace();
+              return;
+            }
+          } catch (err) {
+            console.warn('Sesi Supabase tidak ditemukan:', err);
+          }
+        }
+
+        renderAll();
+      }
+
+      bootstrap();
     })();
   </script>
 </body>
